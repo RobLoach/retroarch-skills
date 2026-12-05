@@ -142,6 +142,10 @@ Keep every value on one line. The validator does not parse multi-line YAML.
 python3 scripts/validate.py
 ```
 
+A weekly CI job also runs `python3 scripts/check_upstream.py`, which compares
+`KNOWN_TOOLS` and `DESTRUCTIVE` in the validator with the tools in RetroArch's
+`command.h` and fails when they drift.
+
 The validator checks names, frontmatter, duplicate games, and that every game
 is in the README's Games list. It also checks that `allowed-tools` names only
 tools RetroArch has, that no file still calls a tool RetroArch folded into
@@ -155,7 +159,3 @@ RetroArch adds or renames a tool, update `KNOWN_TOOLS` and `RETIRED` in
 `references/` file SKILL.md does not link to, and a broken `.md` link in
 README.md or CONTRIBUTING.md. CI runs it on every pull request, along with
 its tests: `python3 -m unittest discover -s scripts`.
-
-A weekly CI job runs `python3 scripts/check_upstream.py`, which compares
-`KNOWN_TOOLS` and `DESTRUCTIVE` with the tools in RetroArch's `command.h` and
-fails when they drift.
