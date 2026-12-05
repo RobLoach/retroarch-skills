@@ -38,12 +38,14 @@ bytes are, and why they hold in every mode.>
 - The read fails: run the CRC check. If it matches, go on to Setup to fix the
   core. Ask the user only if you can verify neither the memory nor the CRC.
 
-**CRC check**, when you can read files: find the loaded file's path in
-`GET_PLAYLIST "<system playlist>.lpl"` by the name `GET_STATUS` reported; if
-it isn't there, skip the check. For a `.zip#` path, read the file inside.
-<If the format has a header, how many bytes to skip first.> The CRC32 should
-be `metadata.crc32`. A mismatch means another dump, revision or hack: go on,
-and tell the user that addresses may differ.
+**CRC check**, when you can read files: find the loaded file's path. It is the
+first entry of `GET_PLAYLIST "content_history.lpl"`, the history, newest
+first, when that entry's file name is the one `GET_STATUS` reported; otherwise
+`GET_PLAYLIST "<system playlist>.lpl"` with `search` set to the name without
+its extension. If it is in neither, skip the check. For a `.zip#` path, read
+the file inside. <If the format has a header, how many bytes to skip first.>
+The CRC32 should be `metadata.crc32`. A mismatch means another dump, revision
+or hack: go on, and tell the user that addresses may differ.
 
 ## Setup
 
