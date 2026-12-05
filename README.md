@@ -42,8 +42,10 @@ options, and its menu.
 
 ### 1. Enable the MCP server in RetroArch
 
-Open **Settings > Network** and turn on **MCP Server**, or set these keys in
-`retroarch.cfg`:
+Open **Settings > Network**, turn on **MCP Server**, and restart RetroArch. On
+that first start it makes a random token and shows it under **MCP Server
+Token**; copy it for the next step. To choose your own, enter it there, or set
+it in `retroarch.cfg`:
 
 ```ini
 mcp_server_enable = "true"
@@ -56,8 +58,8 @@ mcp_server_token = "choose-a-secret"
 For Claude Code:
 
 ```sh
-claude mcp add --transport http retroarch http://localhost:55357/mcp \
-  --header "Authorization: Bearer choose-a-secret"
+claude mcp add --transport http retroarch http://127.0.0.1:55357/mcp \
+  --header "Authorization: Bearer <token>"
 ```
 
 Or edit within your `~/.claude.json` MCP configuration settings:
@@ -66,12 +68,23 @@ Or edit within your `~/.claude.json` MCP configuration settings:
   "mcpServers": {
     "retroarch": {
       "type": "http",
-      "url": "http://localhost:55357/mcp",
+      "url": "http://127.0.0.1:55357/mcp",
       "headers": {
-        "Authorization": "Bearer choose-a-secret"
+        "Authorization": "Bearer <token>"
       }
     }
   }
+```
+
+Use `127.0.0.1` rather than `localhost`: the server listens on IPv4 only, and
+`localhost` can resolve to the IPv6 `::1` first.
+
+Or let the client start RetroArch itself and talk to it over stdin and stdout,
+with no token and no need for the MCP Server setting. RetroArch quits when the
+client does:
+
+```sh
+claude mcp add retroarch -- /path/to/retroarch --mcp-stdio
 ```
 
 Name the server `retroarch`. The skills pre-approve tools such as
