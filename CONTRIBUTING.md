@@ -78,9 +78,10 @@ metadata:
   it from the template.
 - `allowed-tools`: the RetroArch tools the assistant may call without a
   prompt while the skill is active, separated by spaces. Copy the template's
-  list: reads, input and frame stepping. Never add a tool that can lose
-  progress, such as `RESET`, `WRITE_CORE_MEMORY`, `LOAD_CONTENT` or `STATE`;
-  the validator rejects them.
+  list: reads, input, frame stepping, and `OPTION` to turn rewind on. Never
+  add a tool that can lose progress, such as `RESET`, `WRITE_CORE_MEMORY`,
+  `LOAD_CONTENT` or `STATE`; the validator rejects them. `STATE rewind`
+  prompts, as a rollback does.
 - `metadata.game`: the exact No-Intro name.
 - `metadata.system`: the libretro-database system name, such as
   `Nintendo - Super Nintendo Entertainment System`.
@@ -121,6 +122,8 @@ Keep every value on one line. The validator does not parse multi-line YAML.
   `right`, `right+a`), not as the original console's button labels.
 - **Read state, don't guess it.** An addresses table beats screenshots. List
   each address with its size and meaning.
+- **Go back with rewind.** After a death, `STATE rewind` back before it,
+  rather than loading a state: the game skills turn rewind on in Setup.
 - **Save states use the AI Agent save slots, 990-999, only.** Skills share
   them, so the player's own slots are never touched.
 - **Test it as a newcomer.** Have an assistant with no other notes play a
@@ -149,10 +152,10 @@ another (`SET_INPUT` is now `INPUT set`) or repeats advice RetroArch has since
 made wrong, and that every link to a `.md` file resolves. A game skill must
 have the template's `##` sections in order, its `allowed-tools`, and its shared
 text word for word: the Confirm the game bullets, the Ask first paragraphs, and
-STEPS and WATCH under Pitfalls. To change shared text, change the template and
-every game skill together. When RetroArch adds or renames a tool, update
-`KNOWN_TOOLS` and `RETIRED` in `scripts/validate.py`; when it changes how one
-behaves, add the old advice to `STALE`. It also fails a SKILL.md over 500
-lines, a `references/` file SKILL.md does not link to, and a broken `.md` link
-in README.md or CONTRIBUTING.md. CI runs it on every pull request, along with
-its tests: `python3 -m unittest discover -s scripts`.
+STEPS and WATCH and Going back under Pitfalls. To change shared text, change
+the template and every game skill together. When RetroArch adds or renames a
+tool, update `KNOWN_TOOLS` and `RETIRED` in `scripts/validate.py`; when it
+changes how one behaves, add the old advice to `STALE`. It also fails a
+SKILL.md over 500 lines, a `references/` file SKILL.md does not link to, and a
+broken `.md` link in README.md or CONTRIBUTING.md. CI runs it on every pull
+request, along with its tests: `python3 -m unittest discover -s scripts`.

@@ -3,7 +3,7 @@ name: gb-pokemon-red-version-usa-europe-sgb-enhanced
 description: Plays Pokemon - Red Version (USA, Europe) (SGB Enhanced) on the Game Boy through RetroArch's MCP server. Use when GET_STATUS reports Pokemon - Red Version (USA, Europe) (SGB Enhanced) or the user asks to play Pokémon Red.
 license: MIT
 compatibility: Requires RetroArch with the MCP server enabled, added to the client as "retroarch", and a core that publishes a memory map.
-allowed-tools: mcp__retroarch__GET_STATUS mcp__retroarch__GET_MEMORY_MAP mcp__retroarch__READ_CORE_MEMORY mcp__retroarch__RUN_FRAMES mcp__retroarch__PRESS mcp__retroarch__INPUT mcp__retroarch__LIST_CORES mcp__retroarch__LIST_PLAYLISTS mcp__retroarch__GET_PLAYLIST mcp__retroarch__WATCH mcp__retroarch__RUN_UNTIL mcp__retroarch__STEPS mcp__retroarch__GET_FRAME
+allowed-tools: mcp__retroarch__GET_STATUS mcp__retroarch__GET_MEMORY_MAP mcp__retroarch__READ_CORE_MEMORY mcp__retroarch__RUN_FRAMES mcp__retroarch__PRESS mcp__retroarch__INPUT mcp__retroarch__LIST_CORES mcp__retroarch__LIST_PLAYLISTS mcp__retroarch__GET_PLAYLIST mcp__retroarch__WATCH mcp__retroarch__RUN_UNTIL mcp__retroarch__STEPS mcp__retroarch__GET_FRAME mcp__retroarch__OPTION
 metadata:
   game: "Pokemon - Red Version (USA, Europe) (SGB Enhanced)"
   system: "Nintendo - Game Boy"
@@ -30,8 +30,9 @@ earn the eight gym badges.
 5. Battles take two calls a turn: pick the move, then press A until
    `stop c4c0 == 124; stop d057 == 0` (Battles). Pick moves with
    [moves](references/moves.md) and [types](references/types.md).
-6. A `checkpoint` step before a trainer or gym battle; `STATE rollback`
-   after a loss.
+6. `STATE rewind` back before a bad turn or a step into the wrong place; a
+   `checkpoint` step before a trainer or gym battle, and `STATE rollback`
+   after a loss (Checkpoints).
 
 ## Confirm the game
 
@@ -74,6 +75,10 @@ Any Game Boy core works if it publishes a memory map with work RAM at
   the map is missing or short, or lists only space `core` (RAM a core hands
   over without a map, at offsets that need not match the addresses here), tell
   the user and suggest one of the cores above.
+
+Turn rewind on once with `OPTION set rewind on`, so a death can be undone
+with `STATE rewind` (Going back). It is RetroArch's own setting, and stays
+on: tell the user you turned it on.
 
 Save states are per core: a state saved under Gambatte doesn't load under
 mGBA. mGBA also runs the game in Super Game Boy mode, so `GET_FRAME` returns
@@ -275,9 +280,13 @@ new battle starts with the cursor on FIGHT.
 type and power, [types](references/types.md) what it does against the
 enemy. Skip moves with 0 PP at `0xD02D`.
 
-**Checkpoints.** Start the call before a trainer or gym battle with a
-`checkpoint` step; after a loss, `STATE rollback`, heal and try again. Save
-to slots 990-999 after each badge.
+**Going back.** After a bad turn, a wild battle you didn't want or a wrong
+step, `STATE rewind` the seconds back before it and try again (Going back).
+
+**Checkpoints.** A whole trainer or gym battle can run longer than the rewind
+buffer holds, so start the call before one with a `checkpoint` step; after a
+loss, `STATE rollback`, heal and try again. Save to slots 990-999 after each
+badge.
 
 ### Not yet tested (†)
 
@@ -361,6 +370,22 @@ Both are in Places above.
 - `WATCH` takes 16 labels at most, counted on the list a call leaves: one
   call can turn a label `off` and add another. Watched values come back in
   decimal.
+
+### Going back
+
+- Go back with `STATE rewind <seconds>`, not a save slot: after a death, a
+  missed jump, or to try a stretch another way. It goes back through what
+  has run since rewind was turned on, `STEPS` and `RUN_FRAMES` included, in
+  whole seconds, and answers how far it went. A reply's frames say how long
+  its call ran: divide them by the frame rate, round up, and add a second to
+  stand before the call began.
+- Asked for more than the buffer holds, it goes back as far as it can. With
+  rewind off it says so: `OPTION set rewind on`. Under netplay or with a
+  replay open it is refused; then `STATE rollback` returns to a `checkpoint`
+  step instead.
+- A rewind ends a queued `STEPS`, as any state load does. What `INPUT set`
+  holds stays held. While paused, `GET_FRAME` shows the screen from before
+  the rewind until a frame runs.
 
 ## Ask first
 

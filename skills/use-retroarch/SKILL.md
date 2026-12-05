@@ -49,6 +49,17 @@ state it already has changes nothing. Some only report, and say so.
 description; with a key, the values it takes. `CORE_OPTION set <key>
 <value>` picks one.
 
+## Go back in a game
+
+`STATE rewind <seconds>` takes the running game back that far, in one call:
+after a death, a mistake, or when the user asks to go back. Prefer it to
+loading a state slot, which loses everything since that save. It needs
+`OPTION set rewind on` first, and goes back only through what has run since;
+tell the user you turned it on, as it stays on. Asked for more than the
+buffer holds, it goes back as far as it can and answers how far. It is
+refused under netplay, with a replay open, and in hardcore mode. `STATE`
+asks before it runs, since a rewind loses the seconds it goes back.
+
 ## The menu
 
 Every `MENU` call answers with what the menu shows once the action has

@@ -3,7 +3,7 @@ name: create-game-skill
 description: Creates a new game skill by working out a game's controls and memory addresses through experiment in RetroArch's MCP server. Use only when the user explicitly asks to create or learn a skill for a game.
 license: MIT
 compatibility: Requires RetroArch with the MCP server enabled, added to the client as "retroarch", and a core that publishes a memory map.
-allowed-tools: mcp__retroarch__GET_STATUS mcp__retroarch__GET_MEMORY_MAP mcp__retroarch__READ_CORE_MEMORY mcp__retroarch__RUN_FRAMES mcp__retroarch__PRESS mcp__retroarch__INPUT mcp__retroarch__LIST_CORES mcp__retroarch__LIST_PLAYLISTS mcp__retroarch__GET_PLAYLIST mcp__retroarch__WATCH mcp__retroarch__RUN_UNTIL mcp__retroarch__STEPS mcp__retroarch__GET_FRAME
+allowed-tools: mcp__retroarch__GET_STATUS mcp__retroarch__GET_MEMORY_MAP mcp__retroarch__READ_CORE_MEMORY mcp__retroarch__RUN_FRAMES mcp__retroarch__PRESS mcp__retroarch__INPUT mcp__retroarch__LIST_CORES mcp__retroarch__LIST_PLAYLISTS mcp__retroarch__GET_PLAYLIST mcp__retroarch__WATCH mcp__retroarch__RUN_UNTIL mcp__retroarch__STEPS mcp__retroarch__GET_FRAME mcp__retroarch__OPTION
 ---
 
 # Create a game skill
@@ -80,6 +80,11 @@ them.
 - **CRC** for the CRC check: if you can read the ROM file, compute its CRC32
   after any header (16 bytes for `.nes`) and compare it with the No-Intro
   entry in libretro-database, which settles the exact revision.
+
+- **Going back:** `OPTION set rewind on` at the start, and tell the user.
+  `STATE rewind <seconds>` then undoes a death while you play, as the skill
+  you write will (Going back in the template). For an experiment you repeat
+  from one exact point, `checkpoint` and `STATE rollback` are more precise.
 
 Rules:
 
@@ -159,7 +164,7 @@ Follow the [template](assets/template.md), and in the repository also
 and `metadata` (`game`, `system`, `cores`, optional `crc32`), then the
 sections Quick start, Confirm the game, Setup, Controls, Memory, Playing,
 Pitfalls and Ask first. Keep the template's shared text word for word: the
-Confirm the game bullets, Ask first, and STEPS and WATCH.
+Confirm the game bullets, Ask first, STEPS and WATCH, and Going back.
 
 - Name the directory, and the `name` field, with the system's code, a `-`, and
   the slug of the game's No-Intro name, such as `nes-super-mario-bros-world`.
