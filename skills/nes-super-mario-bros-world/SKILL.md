@@ -44,14 +44,14 @@ RAM reads `FF` everywhere until the first frame has run.
 - The read fails: run the CRC check. If it matches, go on to Setup to fix the
   core. Ask the user only if you can verify neither the memory nor the CRC.
 
-**CRC check**, when you can read files: find the loaded file's path. It is the
-first entry of `GET_PLAYLIST "content_history.lpl"`, the history, newest
-first, when that entry's file name is the one `GET_STATUS` reported; otherwise
+**CRC check**, when you can read files: find the loaded file's path. The first
+entry of `GET_PLAYLIST "content_history.lpl"` is the last game loaded: use it
+when its file is named as `GET_STATUS` reported. Otherwise
 `GET_PLAYLIST "Nintendo - Nintendo Entertainment System.lpl"` with `search`
-set to the name without its extension. If it is in neither, skip the check.
-For a `.zip#` path, read the `.nes` inside. Skip the 16-byte iNES header; the
-CRC32 of the rest should be `metadata.crc32`. A mismatch means another dump,
-revision or hack: go on, and tell the user that addresses may differ.
+set to that name finds it. If neither has it, skip the check. For a `.zip#`
+path, read the `.nes` inside. Skip the 16-byte iNES header; the CRC32 of the
+rest should be `metadata.crc32`. A mismatch means another dump, revision or
+hack: go on, and tell the user that addresses may differ.
 
 ## Setup
 
