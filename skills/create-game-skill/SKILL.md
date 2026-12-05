@@ -81,10 +81,12 @@ them.
   after any header (16 bytes for `.nes`) and compare it with the No-Intro
   entry in libretro-database, which settles the exact revision.
 
-- **Going back:** `OPTION set rewind on` at the start, and tell the user.
-  `STATE rewind <seconds>` then undoes a death while you play, as the skill
-  you write will (Going back in the template). For an experiment you repeat
-  from one exact point, `checkpoint` and `STATE rollback` are more precise.
+- **Going back:** `OPTION show rewind`. When it is on, `STATE rewind
+  <seconds>` undoes a death while you play, as the skill you write will
+  (Going back in the template); when off, `checkpoint` and `STATE rollback`.
+  Don't turn it on: it is the user's setting. For an experiment you repeat
+  from one exact point, `checkpoint` and `STATE rollback` are more precise
+  either way.
 
 Rules:
 

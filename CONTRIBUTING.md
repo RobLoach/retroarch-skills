@@ -78,7 +78,7 @@ metadata:
   it from the template.
 - `allowed-tools`: the RetroArch tools the assistant may call without a
   prompt while the skill is active, separated by spaces. Copy the template's
-  list: reads, input, frame stepping, and `OPTION` to turn rewind on. Never
+  list: reads, input, frame stepping, and `OPTION` to see if rewind is on. Never
   add a tool that can lose progress, such as `RESET`, `WRITE_CORE_MEMORY`,
   `LOAD_CONTENT` or `STATE`; the validator rejects them. `STATE rewind`
   prompts, as a rollback does.
@@ -122,8 +122,9 @@ Keep every value on one line. The validator does not parse multi-line YAML.
   `right`, `right+a`), not as the original console's button labels.
 - **Read state, don't guess it.** An addresses table beats screenshots. List
   each address with its size and meaning.
-- **Go back with rewind.** After a death, `STATE rewind` back before it,
-  rather than loading a state: the game skills turn rewind on in Setup.
+- **Go back with rewind when it is on.** After a death, `STATE rewind` back
+  before it rather than loading a state; with rewind off, a `checkpoint`
+  step and `STATE rollback`. Never turn rewind on: it is the user's setting.
 - **Save states use the AI Agent save slots, 990-999, only.** Skills share
   them, so the player's own slots are never touched.
 - **Test it as a newcomer.** Have an assistant with no other notes play a

@@ -54,8 +54,9 @@ description; with a key, the values it takes. `CORE_OPTION set <key>
 `STATE rewind <seconds>` takes the running game back that far, in one call:
 after a death, a mistake, or when the user asks to go back. Prefer it to
 loading a state slot, which loses everything since that save. It needs
-`OPTION set rewind on` first, and goes back only through what has run since;
-tell the user you turned it on, as it stays on. Asked for more than the
+rewind on: check `OPTION show rewind`. If it is off, ask the user before
+`OPTION set rewind on`, as it is their setting and stays on; it goes back
+only through what has run since. Asked for more than the
 buffer holds, it goes back as far as it can and answers how far. It is
 refused under netplay, with a replay open, and in hardcore mode. `STATE`
 asks before it runs, since a rewind loses the seconds it goes back.

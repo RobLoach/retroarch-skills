@@ -31,8 +31,9 @@ beaten; then the scene scrolls on to the next.
 4. Fight each wave in short `STEPS` calls: line up, face, step in, chain
    three swings, twice. Stop on a health drop (`stop 568 < <hp - 4>`), not
    only on `== 0`: a hold drained 38 health inside one call. Then walk right.
-5. After a death or a costly hit, `STATE rewind` back before it (Going
-   back). Save to slots 990-999 at each cleared wave.
+5. After a death or a costly hit, `STATE rewind` back before it, or with
+   rewind off `STATE rollback` to a `checkpoint` step that starts each call
+   before a wave (Going back). Save to slots 990-999 at each cleared wave.
 6. Each scene in detail, read when it starts: Scene 1 - bombs, route,
    boss: [references/scene-1.md](references/scene-1.md). Scene 2 - route,
    manhole covers, firebombs, the way past the street's dead ends, and
@@ -77,9 +78,9 @@ places system RAM at `0x0000`-`0x07FF`.
   skill doesn't use. If the map is missing or short, or lists only space
   `core`, tell the user.
 
-Turn rewind on once with `OPTION set rewind on`, so a death can be undone
-with `STATE rewind` (Going back). It is RetroArch's own setting, and stays
-on: tell the user you turned it on.
+Check `OPTION show rewind` once. When it is `on`, a death is undone with
+`STATE rewind`; when `off`, with `checkpoint` steps and `STATE rollback`
+(Going back). It is the user's setting: don't turn it on.
 
 `0x0018` tells the screens apart: `01` title, `04` turtle select, `05` intro
 and play. Within `05`, `0x003C` is `01` during the intro text, `06` as the
@@ -345,19 +346,19 @@ nothing hurts him: walk in and chain.
 
 ### Going back
 
-- Go back with `STATE rewind <seconds>`, not a save slot: after a death, a
-  missed jump, or to try a stretch another way. It goes back through what
-  has run since rewind was turned on, `STEPS` and `RUN_FRAMES` included, in
-  whole seconds, and answers how far it went. A reply's frames say how long
-  its call ran: divide them by the frame rate, round up, and add a second to
-  stand before the call began.
-- Asked for more than the buffer holds, it goes back as far as it can. With
-  rewind off it says so: `OPTION set rewind on`. Under netplay or with a
-  replay open it is refused; then `STATE rollback` returns to a `checkpoint`
-  step instead.
-- A rewind ends a queued `STEPS`, as any state load does. What `INPUT set`
+- With rewind on (`OPTION show rewind`), go back with
+  `STATE rewind <seconds>`, not a save slot: after a death, a missed jump,
+  or to try a stretch another way. It goes back through what has run,
+  `STEPS` and `RUN_FRAMES` included, in whole seconds, and answers how far
+  it went. A reply's frames say how long its call ran: divide them by the
+  frame rate, round up, and add a second to stand before the call began.
+  Asked for more than the buffer holds, it goes back as far as it can.
+- With rewind off, or refused (under netplay, or with a replay open), start
+  each risky list with a `checkpoint` step; `STATE rollback` returns to it.
+  Don't turn rewind on: it is the user's setting.
+- Either ends a queued `STEPS`, as any state load does. What `INPUT set`
   holds stays held. While paused, `GET_FRAME` shows the screen from before
-  the rewind until a frame runs.
+  until a frame runs.
 
 ## Ask first
 
