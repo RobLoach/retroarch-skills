@@ -133,7 +133,11 @@ Keep every value on one line. The validator does not parse multi-line YAML.
   reach play, `WATCH`, and the shape of a stretch of play.
 - **Keep it short.** Keep `SKILL.md` under about 500 lines. Put long material
   used only sometimes, such as full level routes, in `references/` next to it
-  and link to it; the assistant reads it only when it needs it.
+  and link to it; the assistant reads it only when it needs it. For a game
+  in stages, give each its own file, numbered in the order they are played:
+  `references/zone-1.md`, `zone-2.md` (or `world-`, `level-`, as the game
+  calls them), each covering all of that stage's acts, its boss, and what
+  was tested there apart from what was only read elsewhere.
 - **Don't include ROMs or links to ROMs.**
 
 ## Validation

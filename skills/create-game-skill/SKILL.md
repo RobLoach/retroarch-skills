@@ -29,6 +29,16 @@ verified as a new game skill.
      offset into that RAM, not the console's address, and can differ from
      another core's. Tell the user, and suggest a core from
      `LIST_CORES <content path>` that publishes a map.
+   - Each region also has an `order`. On a console whose CPU is
+     big-endian, `little` there means the core keeps each 16-bit word in
+     the host's byte order, so the two bytes of every pair read swapped:
+     the byte a published map has at `$xxxx` is at `xxxx XOR 1`, and a word
+     at an even address has its high byte one above its low. The Mega Drive
+     cores (`genesis_plus_gx_libretro`, `picodrive_libretro`,
+     `blastem_libretro`) all do this, in space `core`. A known text marker
+     shows it at once: Sega games keep `init` at `$FFFC`, which reads
+     `6E 69 74 69`, "niti". Write the skill's addresses as the offsets that
+     read correctly, say how they convert, and give words as `high:low`.
    - An error saying the core has no map and hands over no RAM means memory
      can't be read at all with that core. Some cores `LIST_CORES` offers do
      this (`jgenesis_libretro` for NES); suggest another.
@@ -44,6 +54,13 @@ Treat these as guesses until tested in the game.
   descriptions say what the byte holds ("Infinite Lives"). Letter codes such as
   Game Genie patch the ROM; skip them.
 - **Your own knowledge** of published RAM maps for the game.
+- **The game's own button codes.** A level select or a debug mode, entered
+  with the pad on the title screen, is not a memory write, and can turn a
+  play-through into seconds: Sonic The Hedgehog's level select reached
+  every zone and the special stage, and its debug mode flew Sonic to two
+  bosses in 20 seconds each. Try the known ones early, and confirm each by
+  the RAM flag it sets. Record in the skill what a code changes about the
+  controls (in Sonic's debug mode `b` stops being the jump).
 
 ## Find state by experiment
 
@@ -65,6 +82,12 @@ them.
   the rest (`"4a2 18 568 18"`).
 - **Terrain:** look for a block of RAM whose bytes repeat where the screen shows
   ground, and whose gaps line up with pits.
+- **A grid in RAM** (a maze, a tile map, a board): read all of it once,
+  work out the row and column of the player's cell from his position, and
+  turn it into a text map, one character a cell. Plan from the map, not
+  from the screen, and put the map and the position formula in the skill.
+  Check how many cells the player collides with: Sonic in his special
+  stage takes up 2 by 2, so a gap one cell wide is a wall to him.
 - **Video memory:** some cores also map the console's video memory, in
   regions with a `space` such as `OAM` or `PPUOAM` (sprites), `NTARAM` or
   `PPUNTA` (the NES tile map) and `PALRAM` or `PPUPAL`. The sprite table
@@ -136,12 +159,29 @@ Rules:
 
 ## STEPS and WATCH in practice
 
-Learned the hard way while writing the TMNT II skill; they apply to any
+Learned the hard way while writing the TMNT II and Sonic skills; they apply to any
 game, so check a new skill's lists against them.
 
 - A `STEPS` call takes 4 `stop`s at most, and runs 540 frames at most in
   total: a `run 300` and eight `press ... 10; run 30` pairs don't fit one
   call.
+- A list cut short at 540 frames answers `waiting`, and whatever is sent
+  next then starts some frames early. Where timing matters, wait on what
+  the game reports (`until f781:f780 == 448`), not on a count of frames
+  (`run 440`), and give a long wait a call of its own.
+- A `press` straight after a `press` lets go for a frame first, in a list
+  or across two calls, so `press 1 right 22; press 1 right 10` is 33
+  frames with a gap, not 32 held. To hold a button without a gap, give
+  one `press` the whole count, or hold it with `INPUT` and use `run`. To
+  hold one button while another is tapped (a menu that opens on Start with
+  A held), hold the first with `INPUT`: inside a list its fresh press
+  counts as a new one.
+- A stretch that depends on exact frames replays exactly from the same
+  state. Save it to an AI Agent slot at the start, steer in calls of 6 to
+  12 frames with a `checkpoint` first, and after a failure load the slot
+  and send the same lists again up to the last good point. Then join them
+  into as few calls as fit, and run the joined lists once more from the
+  start: joining is where the frames shift.
 - Every `stop` is checked from the first frame, wherever it sits in the
   list, and one that is already true ends the call at once. A stop on the
   player being hit (`412 == 4`) sent while he is still reeling stops at
@@ -186,6 +226,13 @@ Confirm the game bullets, Ask first, STEPS and WATCH, and Going back.
   `###` heading with its `metadata.system` name, in alphabetical order. Link
   the No-Intro name to the new `SKILL.md`.
 - In the repository, run `python3 scripts/validate.py`.
+- Play the skill's lists on every core named in `metadata.cores`, or name
+  only the ones you played. Cores differ in more than addresses: BlastEm
+  puts the Mega Drive's A, B and C on other RetroPad buttons than Genesis
+  Plus GX does, so a button code failed there until the game's held-button
+  byte showed the mapping; boot takes a different number of frames; and a
+  route's exact numbers held on one other core and not on the next. Save
+  states don't cross cores, so start each from a boot.
 - Before calling it done, play a stretch following only the written skill,
   as an assistant without your notes would, and fix whatever it had you
   guess.
