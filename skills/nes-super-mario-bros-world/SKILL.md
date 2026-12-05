@@ -25,8 +25,8 @@ enemies, clear pits and pipes, and touch the flagpole at the end.
 4. `INPUT set 1 right+b 1`, then play each obstacle as one `STEPS` call with
    `stop e == 11; stop b5 > 1`, queued with `queue: on`, or follow the
    [1-1 route](references/route-1-1.md).
-5. After a death, `STATE rewind` back before the obstacle, and try it again
-   (Going back).
+5. After a death, `STATE rewind` back before the obstacle, or with rewind
+   off `STATE rollback` to a `checkpoint` step, and try again (Going back).
 
 ## Confirm the game
 
@@ -70,9 +70,9 @@ Any NES core works if it publishes a memory map with system RAM at `0x0000`.
   offsets that need not match the addresses here), tell the user and suggest
   one of the cores above.
 
-Turn rewind on once with `OPTION set rewind on`, so a death can be undone
-with `STATE rewind` (Going back). It is RetroArch's own setting, and stays
-on: tell the user you turned it on.
+Check `OPTION show rewind` once. When it is `on`, a death is undone with
+`STATE rewind`; when `off`, with `checkpoint` steps and `STATE rollback`
+(Going back). It is the user's setting: don't turn it on.
 
 To start: `RUN_FRAMES 120`, `PRESS 1 start 4`, `RUN_FRAMES 200`, then read
 `0x0770`. The first Start after loading is often dropped; if it is still `00`,
@@ -179,15 +179,15 @@ until 6d:86 >= 412; press 1 a 20; until 1d == 0; stop e == 11; stop b5 > 1
   a few frames instead of running on.
 - `stop f == 1` (or `10 == 1` and so on) stops when an enemy slot spawns. It's
   a cheap way to learn where the next enemies are before committing.
-- Several obstacles can go in one list, and a replay after a rewind is
-  deterministic.
+- Several obstacles can go in one list, and a replay after a rewind or a
+  rollback is deterministic.
 - Hold or release `right+b` with `INPUT set` and `INPUT release`, not inside
   `STEPS`. It stays held through `STATE rewind` and `STATE rollback`.
-- After a death, `STATE rewind` the call's frames over 60, rounded up, plus
-  one: Mario is back before the obstacle, with no checkpoint planned and no
-  save slot touched. The rewind and one replay cost two calls. Where rewind
-  is refused, a `checkpoint` step at the start of each list and
-  `STATE rollback` do the same.
+- With rewind on, after a death `STATE rewind` the call's frames over 60,
+  rounded up, plus one: Mario is back before the obstacle, with no
+  checkpoint planned and no save slot touched. With it off, a `checkpoint`
+  step at the start of each list and `STATE rollback` do the same. Either
+  way, going back and one replay cost two calls.
 
 **Queued, the game plays on between calls.** With `queue: on`, `STEPS`
 answers at once with `queued` (steps left) and runs after whatever is still
@@ -197,7 +197,7 @@ shorter than writing the next call. A reply with `idle` says the queue ran dry
 and for how many milliseconds; send two at once to get ahead again. A stop
 ends the whole queue, lists behind it too. The next reply, from any call,
 says how it ended (`previous`: which stop, on which step), and a queued call
-then drops its own steps (`discarded`): rewind and queue again. A rewind, a
+then drops its own steps (`discarded`): go back and queue again. A rewind, a
 rollback, a state load or `RESET` also ends the queue. Empty `steps` with `queue: on`
 only asks where it got to.
 
@@ -264,7 +264,8 @@ World 1-1 has a tested route of five queued calls, 18 calls in all against
 - 2-3 is a chain of bridges between brick pillars, with gaps up to about
   100 pixels. Mario can't jump once `0x001D` is `02` (walked off), so take
   off from the very end of the bridge. A miss costs a `STATE rewind` back to
-  the last landing, not the level.
+  the last landing, or with rewind off a `STATE checkpoint` taken at each
+  landing, not the level.
 
 ### STEPS and WATCH
 
@@ -287,19 +288,19 @@ Only when the user asks: memory writes that load any level, in
 
 ### Going back
 
-- Go back with `STATE rewind <seconds>`, not a save slot: after a death, a
-  missed jump, or to try a stretch another way. It goes back through what
-  has run since rewind was turned on, `STEPS` and `RUN_FRAMES` included, in
-  whole seconds, and answers how far it went. A reply's frames say how long
-  its call ran: divide them by the frame rate, round up, and add a second to
-  stand before the call began.
-- Asked for more than the buffer holds, it goes back as far as it can. With
-  rewind off it says so: `OPTION set rewind on`. Under netplay or with a
-  replay open it is refused; then `STATE rollback` returns to a `checkpoint`
-  step instead.
-- A rewind ends a queued `STEPS`, as any state load does. What `INPUT set`
+- With rewind on (`OPTION show rewind`), go back with
+  `STATE rewind <seconds>`, not a save slot: after a death, a missed jump,
+  or to try a stretch another way. It goes back through what has run,
+  `STEPS` and `RUN_FRAMES` included, in whole seconds, and answers how far
+  it went. A reply's frames say how long its call ran: divide them by the
+  frame rate, round up, and add a second to stand before the call began.
+  Asked for more than the buffer holds, it goes back as far as it can.
+- With rewind off, or refused (under netplay, or with a replay open), start
+  each risky list with a `checkpoint` step; `STATE rollback` returns to it.
+  Don't turn rewind on: it is the user's setting.
+- Either ends a queued `STEPS`, as any state load does. What `INPUT set`
   holds stays held. While paused, `GET_FRAME` shows the screen from before
-  the rewind until a frame runs.
+  until a frame runs.
 
 ## Ask first
 

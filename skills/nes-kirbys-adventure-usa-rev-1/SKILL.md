@@ -26,7 +26,8 @@ abilities. Stages scroll right; each ends at a door.
 3. `WATCH x 95:83 y b9 act 62c7 hp 597 lives 599 pow 5e3 clear 521`, once;
    again after loading content.
 4. Play each stretch as one `STEPS` call with `stop 597 == 255`; after a
-   death, `STATE rewind` back before it (Going back).
+   death, `STATE rewind` back before it, or with rewind off `STATE rollback`
+   to a `checkpoint` step that starts each risky room (Going back).
 
 ## Confirm the game
 
@@ -70,9 +71,9 @@ places system RAM at `0x0000`-`0x07FF` and cartridge RAM at
   over without a map, at offsets that need not match the addresses here), tell
   the user.
 
-Turn rewind on once with `OPTION set rewind on`, so a death can be undone
-with `STATE rewind` (Going back). It is RetroArch's own setting, and stays
-on: tell the user you turned it on.
+Check `OPTION show rewind` once. When it is `on`, a death is undone with
+`STATE rewind`; when `off`, with `checkpoint` steps and `STATE rollback`
+(Going back). It is the user's setting: don't turn it on.
 
 Left running, an attract demo shows Kirby playing after a few seconds. Don't
 take that for gameplay.
@@ -151,8 +152,9 @@ it: `x 95:83 y b9 act 62c7 hp 597 lives 599 pow 5e3 clear 521`. `95:83` reads
 page and X as one value, which conditions take too: `until 95:83 >= 500`.
 Watched values are decimal, while the tables here are hex. Then play each
 stretch as one `STEPS` call, with `stop 597 == 255` to end it on a death, and
-`STATE rewind` back before the danger after one. Times are in frames at 60 per
-second.
+go back before the danger after one: `STATE rewind`, or with rewind off a
+`checkpoint` step before a risky room and `STATE rollback`. Times are in
+frames at 60 per second.
 
 - Stages are lined with steps. When holding `right` stops changing X, Kirby
   is against one: `PRESS 1 right+a 16` clears a low step. For a tall wall,
@@ -212,19 +214,19 @@ belongs in this section.
 
 ### Going back
 
-- Go back with `STATE rewind <seconds>`, not a save slot: after a death, a
-  missed jump, or to try a stretch another way. It goes back through what
-  has run since rewind was turned on, `STEPS` and `RUN_FRAMES` included, in
-  whole seconds, and answers how far it went. A reply's frames say how long
-  its call ran: divide them by the frame rate, round up, and add a second to
-  stand before the call began.
-- Asked for more than the buffer holds, it goes back as far as it can. With
-  rewind off it says so: `OPTION set rewind on`. Under netplay or with a
-  replay open it is refused; then `STATE rollback` returns to a `checkpoint`
-  step instead.
-- A rewind ends a queued `STEPS`, as any state load does. What `INPUT set`
+- With rewind on (`OPTION show rewind`), go back with
+  `STATE rewind <seconds>`, not a save slot: after a death, a missed jump,
+  or to try a stretch another way. It goes back through what has run,
+  `STEPS` and `RUN_FRAMES` included, in whole seconds, and answers how far
+  it went. A reply's frames say how long its call ran: divide them by the
+  frame rate, round up, and add a second to stand before the call began.
+  Asked for more than the buffer holds, it goes back as far as it can.
+- With rewind off, or refused (under netplay, or with a replay open), start
+  each risky list with a `checkpoint` step; `STATE rollback` returns to it.
+  Don't turn rewind on: it is the user's setting.
+- Either ends a queued `STEPS`, as any state load does. What `INPUT set`
   holds stays held. While paused, `GET_FRAME` shows the screen from before
-  the rewind until a frame runs.
+  until a frame runs.
 
 ## Ask first
 

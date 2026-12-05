@@ -30,7 +30,7 @@ earn the eight gym badges.
 5. Battles take two calls a turn: pick the move, then press A until
    `stop c4c0 == 124; stop d057 == 0` (Battles). Pick moves with
    [moves](references/moves.md) and [types](references/types.md).
-6. `STATE rewind` back before a bad turn or a step into the wrong place; a
+6. With rewind on, `STATE rewind` back before a bad turn or a wrong step; a
    `checkpoint` step before a trainer or gym battle, and `STATE rollback`
    after a loss (Checkpoints).
 
@@ -78,9 +78,9 @@ Any Game Boy core works if it publishes a memory map with work RAM at
   over without a map, at offsets that need not match the addresses here), tell
   the user and suggest one of the cores above.
 
-Turn rewind on once with `OPTION set rewind on`, so a death can be undone
-with `STATE rewind` (Going back). It is RetroArch's own setting, and stays
-on: tell the user you turned it on.
+Check `OPTION show rewind` once. When it is `on`, a death is undone with
+`STATE rewind`; when `off`, with `checkpoint` steps and `STATE rollback`
+(Going back). It is the user's setting: don't turn it on.
 
 Save states are per core: a state saved under Gambatte doesn't load under
 mGBA. mGBA also runs the game in Super Game Boy mode, so `GET_FRAME` returns
@@ -282,10 +282,11 @@ new battle starts with the cursor on FIGHT.
 type and power, [types](references/types.md) what it does against the
 enemy. Skip moves with 0 PP at `0xD02D`.
 
-**Going back.** After a bad turn, a wild battle you didn't want or a wrong
-step, `STATE rewind` the seconds back before it and try again (Going back).
+**Going back.** With rewind on, after a bad turn, a wild battle you didn't
+want or a wrong step, `STATE rewind` the seconds back before it and try again
+(Going back). With it off, use the checkpoints below.
 
-**Checkpoints.** A whole trainer or gym battle can run longer than the rewind
+**Checkpoints.** A whole trainer or gym battle can run longer than a rewind
 buffer holds, so start the call before one with a `checkpoint` step; after a
 loss, `STATE rollback`, heal and try again. Save to slots 990-999 after each
 badge.
@@ -371,19 +372,19 @@ Both are in Places above.
 
 ### Going back
 
-- Go back with `STATE rewind <seconds>`, not a save slot: after a death, a
-  missed jump, or to try a stretch another way. It goes back through what
-  has run since rewind was turned on, `STEPS` and `RUN_FRAMES` included, in
-  whole seconds, and answers how far it went. A reply's frames say how long
-  its call ran: divide them by the frame rate, round up, and add a second to
-  stand before the call began.
-- Asked for more than the buffer holds, it goes back as far as it can. With
-  rewind off it says so: `OPTION set rewind on`. Under netplay or with a
-  replay open it is refused; then `STATE rollback` returns to a `checkpoint`
-  step instead.
-- A rewind ends a queued `STEPS`, as any state load does. What `INPUT set`
+- With rewind on (`OPTION show rewind`), go back with
+  `STATE rewind <seconds>`, not a save slot: after a death, a missed jump,
+  or to try a stretch another way. It goes back through what has run,
+  `STEPS` and `RUN_FRAMES` included, in whole seconds, and answers how far
+  it went. A reply's frames say how long its call ran: divide them by the
+  frame rate, round up, and add a second to stand before the call began.
+  Asked for more than the buffer holds, it goes back as far as it can.
+- With rewind off, or refused (under netplay, or with a replay open), start
+  each risky list with a `checkpoint` step; `STATE rollback` returns to it.
+  Don't turn rewind on: it is the user's setting.
+- Either ends a queued `STEPS`, as any state load does. What `INPUT set`
   holds stays held. While paused, `GET_FRAME` shows the screen from before
-  the rewind until a frame runs.
+  until a frame runs.
 
 ## Ask first
 
