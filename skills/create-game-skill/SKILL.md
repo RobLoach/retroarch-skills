@@ -59,7 +59,10 @@ them.
 - **Modes and states:** compare the same byte on the title screen, in play,
   while dying, and at the end of a level.
 - **Enemies and objects:** usually parallel arrays, one byte per slot at
-  consecutive addresses for active, type, X, Y and state.
+  consecutive addresses for active, type, X, Y and state. Read them in one
+  request, a range each: `READ_CORE_MEMORY` takes up to sixteen ranges, as
+  `address` and `bytes` for the first and `more` for the rest
+  (`"4a2 18 568 18"`).
 - **Terrain:** look for a block of RAM whose bytes repeat where the screen shows
   ground, and whose gaps line up with pits.
 - **Video memory:** some cores also map the console's video memory, in
@@ -116,6 +119,10 @@ Rules:
   steps do the same inside `STEPS`. Conditions take decimal or `0x` values,
   `high:low` for two bytes, and `& <mask>` after the address to compare only
   some bits: `until 776 & 0x01 == 0` waits for bit 0 to clear.
+- Distances are a condition too: `<address> - <address>` compares the
+  first's value less the second's, signed. `until 485 - 47e <= 32` walks in
+  until an enemy at `485` is 32 or less to the right of a player at `47e`,
+  however both move. Record the common distances this way in the skill.
 - Start each experiment with a `checkpoint` step and `STATE rollback` to
   repeat it; neither touches a save slot.
 - Once a stretch plays reliably, queue it (`queue: on`): the game plays on

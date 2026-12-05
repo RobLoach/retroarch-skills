@@ -117,8 +117,9 @@ boss. After the chain:
 The clean jumps came while the boss walked in (`0x0419` `02`); against the
 left wall it shot as the turtle jumped (1 each) and threw him back to about
 X 197. After every two exchanges or so the boss backs off 80-130 px and
-shoots: walk straight back in to 35 px (`stop 47e <= <boss X + 35>; press 1
-left 140`, which cost about 2 to shots each time) and chain the moment the
+shoots: walk straight back in to 35 px (`stop 47e - 485 <= 35; press 1 left
+140`, the boss's X in slot 7 at `0x0485`; it cost about 2 to shots each
+time) and chain the moment the
 walk stops. Waiting at range for a charge got shot instead, so jump the
 charge only when it comes. By those costs, 16 exchanges from full health
 would cost about 20-25 (an estimate, not a run); Raphael won it on his last life from 31 the first time, by
