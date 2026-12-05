@@ -94,8 +94,10 @@ out its 540 frames into the next demo; press twice instead:
 ## Memory
 
 Read these with `READ_CORE_MEMORY`. Addresses are system addresses, as listed by
-`GET_MEMORY_MAP`. Read each array in one call (`0x0087`, 5 bytes), not as one
-large dump.
+`GET_MEMORY_MAP`. Read each array as a range of its own (`0x0087`, 5 bytes),
+not as one large dump. One request reads up to sixteen ranges: `address`
+`6e`, `bytes` 5 and `more` `"87 5 cf 5 f 5"` reads every enemy's page, X, Y
+and active flag.
 
 Better, `WATCH` the ones you need once, so every step answers with them and
 needs no reads after it. One call covers Mario and four enemy slots:
@@ -151,7 +153,10 @@ advances.
 ## Playing
 
 Times are in frames at 60 per second. Gap = enemy absolute X - Mario
-absolute X.
+absolute X. A condition takes it as it is: `6e:87 - 6d:86` is the gap to
+the enemy in slot 0 (`6f:88 - 6d:86` slot 1, and so on), below zero once the
+enemy is behind Mario. `until 6e:87 - 6d:86 <= 50` runs until it is 50 or
+less, with no arithmetic on a value read a moment ago.
 
 With the `WATCH` above, `INPUT set 1 right+b 1` once to keep running right,
 and play each obstacle as one `STEPS` call. Its reply carries the watched
@@ -192,6 +197,8 @@ World 1-1 has a tested route of five queued calls, 18 calls in all against
 
 - **Stomp:** stand still, with `0x0057` at `00`. When an approaching enemy's
   gap is 18-22, `STEPS press 1 a 12; run 24`, then check its state is `04`.
+  For the enemy in slot 0: `STEPS until 6e:87 - 6d:86 <= 22; press 1 a 12;
+  run 24`.
   The stomp lands when Mario's hitbox bottom (y2) reaches the enemy's top (y1)
   while they overlap in X and `0x009F` is positive (falling). For two Goombas
   close together, a running jump over both is safer than stomping.

@@ -164,8 +164,11 @@ matters, not the weapon.
 
 Read these with `READ_CORE_MEMORY`. Addresses are system addresses, as listed by
 `GET_MEMORY_MAP`. Objects are parallel arrays of 18 slots: an object's byte is
-at the array's address plus its slot. Read each array in one call (`0x047E`,
-18 bytes) rather than one large dump.
+at the array's address plus its slot. Read each array as a range of its own
+(`0x047E`, 18 bytes) rather than one large dump. One request reads up to
+sixteen ranges: `address` `47e`, `bytes` 18 and `more`
+`"4a2 18 556 18 568 18"` reads every slot's X, ground line, side and
+health.
 
 | Address | Bytes | Meaning |
 | ------- | ----- | ------- |
@@ -202,8 +205,9 @@ new soldier.
 
 `WATCH` once: `px 47e gy 4a2 act 412 face 436 hp 568 lives 4d score 3f0`,
 plus X, ground line and health for the enemy slots in use. Sixteen bytes
-fit, so watch two or three slots and read the others in one call each
-(`0x047E`, `0x04A2`, `0x0556` and `0x0568`, 18 bytes) when a wave starts.
+fit, so watch two or three slots and read the others when a wave starts,
+in one request of four ranges (`0x047E`, `0x04A2`, `0x0556` and `0x0568`,
+18 bytes each).
 Watched values come back in decimal.
 
 A wave: soldiers walk or drop in, and the screen stops scrolling until each

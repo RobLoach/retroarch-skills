@@ -111,8 +111,10 @@ Measured at 60 frames per second.
 ## Memory
 
 Read these with `READ_CORE_MEMORY`. Addresses are system addresses, as listed by
-`GET_MEMORY_MAP`. Read each array in one call (`0x0083`, 16 bytes), not as one
-large dump.
+`GET_MEMORY_MAP`. Read each array as a range of its own (`0x0083`, 16 bytes),
+not as one large dump. One request reads up to sixteen ranges: `address`
+`627f`, `bytes` 16 and `more` `"83 16 95 16 b9 16"` reads every slot's use,
+X, page and Y.
 
 | Address | Bytes | Meaning |
 | ------- | ----- | ------- |
