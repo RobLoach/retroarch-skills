@@ -15,7 +15,9 @@ a game once it runs, use that game's skill, or `create-game-skill`.
 
 1. `GET_STATUS`: `PLAYING`, `PAUSED` or `CONTENTLESS`, with the system and
    the content's file name.
-2. A game: `LIST_PLAYLISTS`, `GET_PLAYLIST`, then `LOAD_CONTENT`.
+2. A game: `LIST_PLAYLISTS`, `GET_PLAYLIST` with `search`, then
+   `LOAD_CONTENT`. The last game played: the first entry of
+   `content_history.lpl`.
 3. A setting: `OPTION show` first; the menu only for what it doesn't list.
 4. The menu: `MENU open`, pick entries by their label, `MENU close`.
 
@@ -23,10 +25,15 @@ a game once it runs, use that game's skill, or `create-game-skill`.
 
 - `LIST_PLAYLISTS` names the playlists, `.lpl` and all.
 - `GET_PLAYLIST` with that name lists its entries, 200 at a time: index,
-  label, content path and core path. `first` asks for the next 200, from
-  the `next` the reply gives. A full system playlist can hold thousands of
-  entries; they come in the playlist's order, usually alphabetical by
-  label, so jump ahead with `first` rather than paging from the start.
+  label, content path and core path. `search` gives only the entries whose
+  label holds the text, in any case: `search: "mario"` finds a game in one
+  call, where a system playlist can hold thousands of entries. The rows
+  keep their index in the playlist. `first` asks for the next 200, from
+  the `next` the reply gives.
+- The history and the favourites are playlists too. `LIST_PLAYLISTS` lists
+  them last, as `content_history.lpl` and `content_favorites.lpl`, once
+  they exist. The history is newest first and names the core each game ran
+  with, so its first entry and `LOAD_CONTENT` resume the last game played.
 - `LOAD_CONTENT` with the entry's content and core paths. A core of
   `DETECT` picks one that supports the content; `LIST_CORES` with the
   content path lists the installed ones that can. `paused` on stops the game
@@ -41,9 +48,11 @@ where the menu takes four or five calls per setting: `pause`,
 `runahead`, `preempt`, `turbo_fire`, `grab_mouse`, `game_focus`,
 `recording`, `streaming`, `cheevos_enable`, `cheevos_hardcore`, the state
 and replay slots, the frame count, the running `system` and `content`,
-`netplay_nickname`, and the configured directories. `OPTION show <option>`
-reads just one. `OPTION set <option> on|off` changes one; asking for the
-state it already has changes nothing. Some only report, and say so.
+`netplay_nickname`, `volume`, and the configured directories.
+`OPTION show <option>` reads just one. `OPTION set <option> on|off` changes
+one; asking for the state it already has changes nothing. Some only report,
+and say so. `OPTION set volume` takes a `value` in decibels instead, from
+-80 to 12, halves and all: 0 leaves the game as loud as it is.
 
 `CORE_OPTION show` lists the running core's own options - key, value and
 description; with a key, the values it takes. `CORE_OPTION set <key>
@@ -89,9 +98,9 @@ Moving:
 - Username is the netplay nickname too: changing one changes the other.
   `OPTION show netplay_nickname` reads it without the menu.
 - With `cheevos_hardcore` on, RetroArch's achievements hardcore mode
-  disables save states, rewind and slow motion, which the game skills rely
-  on. If `STATE` calls fail, check it and tell the user; don't turn it off
-  without asking, since they may be playing for hardcore achievements.
+  refuses every tool: each answers `achievements hardcore mode is on; the
+  player can turn it off`. Tell the user; only they can turn it off, in
+  RetroArch, and they may be playing for hardcore achievements.
 - `MENU` acts on the menu's next frame. A second `MENU` sent before the
   first answers replaces it.
 
