@@ -60,9 +60,9 @@ them.
   while dying, and at the end of a level.
 - **Enemies and objects:** usually parallel arrays, one byte per slot at
   consecutive addresses for active, type, X, Y and state. Read them in one
-  request, a range each: `READ_CORE_MEMORY` takes up to sixteen ranges, as
-  `address` and `bytes` for the first and `more` for the rest
-  (`"4a2 18 568 18"`).
+  request, a range each: `READ_CORE_MEMORY` takes up to sixteen ranges and
+  16384 bytes in all, as `address` and `bytes` for the first and `more` for
+  the rest (`"4a2 18 568 18"`).
 - **Terrain:** look for a block of RAM whose bytes repeat where the screen shows
   ground, and whose gaps line up with pits.
 - **Video memory:** some cores also map the console's video memory, in
