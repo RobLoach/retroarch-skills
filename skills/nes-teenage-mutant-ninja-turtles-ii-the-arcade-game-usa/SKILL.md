@@ -27,7 +27,7 @@ beaten; then the scene scrolls on to the next.
    e7x 485 e7g 4a9 e7h 56f e9x 487 e9g 4ab e9h 571`, once; again after
    loading content. Labels from
    an earlier session survive a state load and count toward the 16: turn
-   any others off first (`<label> off`).
+   any others off (`<label> off`) in the same call.
 4. Fight each wave in short `STEPS` calls: line up, face, step in, chain
    three swings, twice. Stop on a health drop (`stop 568 < <hp - 4>`), not
    only on `== 0`: a hold drained 38 health inside one call. Then walk right.
