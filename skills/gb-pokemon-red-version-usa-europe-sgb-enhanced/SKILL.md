@@ -51,12 +51,14 @@ moment the game loads, before any frame has run. Pokémon Blue reads
 - The read fails: run the CRC check. If it matches, go on to Setup to fix the
   core. Ask the user only if you can verify neither the memory nor the CRC.
 
-**CRC check**, when you can read files: find the loaded file's path in
-`GET_PLAYLIST "Nintendo - Game Boy.lpl"` by the name `GET_STATUS` reported;
-if it isn't there, skip the check. For a `.zip#` path, read the `.gb` inside.
-There is no header to skip: the CRC32 of the whole 1 MB file should be
-`metadata.crc32`. A mismatch means another dump, revision or hack: go on, and
-tell the user that addresses may differ.
+**CRC check**, when you can read files: find the loaded file's path. It is the
+first entry of `GET_PLAYLIST "content_history.lpl"`, the history, newest
+first, when that entry's file name is the one `GET_STATUS` reported; otherwise
+`GET_PLAYLIST "Nintendo - Game Boy.lpl"` with `search` set to the name without
+its extension. If it is in neither, skip the check. For a `.zip#` path, read
+the `.gb` inside. There is no header to skip: the CRC32 of the whole 1 MB file
+should be `metadata.crc32`. A mismatch means another dump, revision or hack:
+go on, and tell the user that addresses may differ.
 
 ## Setup
 
