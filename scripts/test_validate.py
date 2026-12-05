@@ -87,6 +87,10 @@ class Check(unittest.TestCase):
         self.edit("# Super Mario Bros.", "# Super Mario Bros.\n\nCall `SET_INPUT`.")
         self.assertError("SET_INPUT is gone; call INPUT set")
 
+    def test_stale_advice(self):
+        self.edit("# Super Mario Bros.", "# Super Mario Bros.\n\n`WATCH` takes 16, counting the\nones a call turns `off`.")
+        self.assertError("is out of date: WATCH counts the list a call leaves")
+
     def test_broken_link(self):
         self.edit("# Super Mario Bros.", "# Super Mario Bros.\n\n[x](references/nope.md)")
         self.assertError("links to references/nope.md, which does not exist")

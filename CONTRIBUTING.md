@@ -145,13 +145,14 @@ python3 scripts/validate.py
 The validator checks names, frontmatter, duplicate games, and that every game
 is in the README's Games list. It also checks that `allowed-tools` names only
 tools RetroArch has, that no file still calls a tool RetroArch folded into
-another (`SET_INPUT` is now `INPUT set`), and that every link to a `.md` file
-resolves. A game skill must have the template's `##` sections in order,
+another (`SET_INPUT` is now `INPUT set`) or repeats advice RetroArch has since
+made wrong, and that every link to a `.md` file resolves. A game skill must have the template's `##` sections in order,
 its `allowed-tools`, and its shared text word for word: the Confirm the game
 bullets, the Ask first paragraphs, and STEPS and WATCH under Pitfalls. To
 change shared text, change the template and every game skill together. When
 RetroArch adds or renames a tool, update `KNOWN_TOOLS` and `RETIRED` in
-`scripts/validate.py`. It also fails a SKILL.md over 500 lines, a
+`scripts/validate.py`; when it changes how one behaves, add the old advice to
+`STALE`. It also fails a SKILL.md over 500 lines, a
 `references/` file SKILL.md does not link to, and a broken `.md` link in
 README.md or CONTRIBUTING.md. CI runs it on every pull request, along with
 its tests: `python3 -m unittest discover -s scripts`.

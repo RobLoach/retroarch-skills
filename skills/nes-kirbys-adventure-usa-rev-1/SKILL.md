@@ -190,19 +190,20 @@ belongs in this section.
 
 ### STEPS and WATCH
 
-- A `STEPS` or `RUN_UNTIL` request runs 540 frames at most; send it again
-  while the reply says `waiting`. A queued list (`queue: on`) has no such
-  limit, only each step.
+- A `STEPS` or `RUN_UNTIL` request runs nine seconds of frames at most:
+  540 at 60 frames a second, 450 at 50. Send it again while the reply says
+  `waiting`. A queued list (`queue: on`) has no such limit, only each step.
 - A `STEPS` call takes 4 `stop`s at most. Each is checked after every step
   from the first, wherever it sits in the list, and ends the whole call. One
   already true ends it after step 1, unless that step makes it false: start
-  from a state where the stops are false.
+  from a state where the stops are false, or write `stop becomes
+  <condition>`, which ends the call only once the condition starts to hold.
 - Put a `checkpoint` step first. Placed after an `until`, it may never run
   when a stop fires during the `until`, and `STATE rollback` then goes to an
   older checkpoint.
-- `WATCH` takes 16 labels at most, counting the ones a call turns `off`:
-  send the `off` pairs in a call of their own first. Watched values come
-  back in decimal.
+- `WATCH` takes 16 labels at most, counted on the list a call leaves: one
+  call can turn a label `off` and add another. Watched values come back in
+  decimal.
 
 ## Ask first
 

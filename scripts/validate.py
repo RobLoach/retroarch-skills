@@ -86,6 +86,17 @@ RETIRED = {
     "SAVE_STATE_SLOT": "STATE save", "LOAD_STATE_SLOT": "STATE load",
 }
 
+# Advice RetroArch has since made wrong, and what is true now. Matched with
+# runs of whitespace as one space, so a phrase is found across a line break.
+STALE = {
+    "counting the ones a call turns `off`":
+        "WATCH counts the list a call leaves, so one call can turn a label off and add another",
+    "turns any `off`":
+        "WATCH counts the list a call leaves, so one call can turn a label off and add another",
+    "Wait the state out first":
+        "write `stop becomes <condition>`, which ends a call only once the condition starts to hold",
+}
+
 RETIRED_RE = re.compile(r"`(" + "|".join(RETIRED) + r")\b")
 LINK_RE = re.compile(r"\]\(([^)#:]+\.md)\)")
 TEMPLATE = SKILLS / "create-game-skill" / "assets" / "template.md"
@@ -195,6 +206,9 @@ def check(skill, seen, listed, shared):
         for link in LINK_RE.findall(text):
             if not (path.parent / link).is_file():
                 errors.append(f"{where}links to {link}, which does not exist")
+        for phrase, now in STALE.items():
+            if phrase in flat(text):
+                errors.append(f"{where}says {phrase!r}, which is out of date: {now}")
 
     # every reference is linked from SKILL.md, which stays under the limit
     text = skill.read_text(encoding="utf-8")
