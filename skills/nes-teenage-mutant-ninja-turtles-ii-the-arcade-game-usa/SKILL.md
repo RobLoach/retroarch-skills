@@ -27,7 +27,7 @@ beaten; then the scene scrolls on to the next.
    e7x 485 e7g 4a9 e7h 56f e9x 487 e9g 4ab e9h 571`, once; again after
    loading content. Labels from
    an earlier session survive a state load and count toward the 16: turn
-   any others off first (`<label> off`).
+   any others off (`<label> off`).
 4. Fight each wave in short `STEPS` calls: line up, face, step in, chain
    three swings, twice. Stop on a health drop (`stop 568 < <hp - 4>`), not
    only on `== 0`: a hold drained 38 health inside one call. Then walk right.
@@ -329,19 +329,17 @@ nothing hurts him: walk in and chain.
 
 ### STEPS and WATCH
 
-- A `STEPS` or `RUN_UNTIL` request runs 540 frames at most; send it again
-  while the reply says `waiting`. A queued list (`queue: on`) has no such
-  limit, only each step.
-- A `STEPS` call takes 4 `stop`s at most. Each is checked after every step
-  from the first, wherever it sits in the list, and ends the whole call. One
-  already true ends it after step 1, unless that step makes it false: start
-  from a state where the stops are false.
+- A `STEPS` or `RUN_UNTIL` request runs 540 frames at most (450 at 50fps);
+  send it again while the reply says `waiting`. A queued list
+  (`queue: on`) has no such limit, only each step.
+- A `STEPS` call takes 4 `stop`s at most. Each is checked after every frame,
+  wherever it sits in the list, and ends the whole call. One already true
+  ends it at once: write `stop becomes <condition>` to wait for it to start
+  holding.
 - Put a `checkpoint` step first. Placed after an `until`, it may never run
   when a stop fires during the `until`, and `STATE rollback` then goes to an
   older checkpoint.
-- `WATCH` takes 16 labels at most, counting the ones a call turns `off`:
-  send the `off` pairs in a call of their own first. Watched values come
-  back in decimal.
+- `WATCH` takes 16 labels at most. Watched values come back in decimal.
 
 ## Ask first
 
