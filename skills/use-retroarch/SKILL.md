@@ -65,10 +65,10 @@ after a death, a mistake, or when the user asks to go back. Prefer it to
 loading a state slot, which loses everything since that save. It needs
 rewind on: check `OPTION show rewind`. If it is off, ask the user before
 `OPTION set rewind on`, as it is their setting and stays on; it goes back
-only through what has run since. Asked for more than the
-buffer holds, it goes back as far as it can and answers how far. It is
-refused under netplay, with a replay open, and in hardcore mode. `STATE`
-asks before it runs, since a rewind loses the seconds it goes back.
+only through what has run since. Asked for more than the buffer holds, it
+goes back as far as it can and answers how far. It is refused under netplay,
+with a replay open, and in hardcore mode. `STATE` asks before it runs, since
+a rewind loses the seconds it goes back.
 
 ## The menu
 

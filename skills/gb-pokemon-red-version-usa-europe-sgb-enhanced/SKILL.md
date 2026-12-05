@@ -282,9 +282,9 @@ new battle starts with the cursor on FIGHT.
 type and power, [types](references/types.md) what it does against the
 enemy. Skip moves with 0 PP at `0xD02D`.
 
-**Going back.** With rewind on, after a bad turn, a wild battle you didn't
+**Rewinding.** With rewind on, after a bad turn, a wild battle you didn't
 want or a wrong step, `STATE rewind` the seconds back before it and try again
-(Going back). With it off, use the checkpoints below.
+(Going back, under Pitfalls). With it off, use the checkpoints below.
 
 **Checkpoints.** A whole trainer or gym battle can run longer than a rewind
 buffer holds, so start the call before one with a `checkpoint` step; after a

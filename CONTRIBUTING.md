@@ -78,10 +78,10 @@ metadata:
   it from the template.
 - `allowed-tools`: the RetroArch tools the assistant may call without a
   prompt while the skill is active, separated by spaces. Copy the template's
-  list: reads, input, frame stepping, and `OPTION` to see if rewind is on. Never
-  add a tool that can lose progress, such as `RESET`, `WRITE_CORE_MEMORY`,
-  `LOAD_CONTENT` or `STATE`; the validator rejects them. `STATE rewind`
-  prompts, as a rollback does.
+  list: reads, input, frame stepping, and `OPTION` to see if rewind is on.
+  Never add a tool that can lose progress, such as `RESET`,
+  `WRITE_CORE_MEMORY`, `LOAD_CONTENT` or `STATE`; the validator rejects them.
+  `STATE rewind` prompts, as a rollback does.
 - `metadata.game`: the exact No-Intro name.
 - `metadata.system`: the libretro-database system name, such as
   `Nintendo - Super Nintendo Entertainment System`.

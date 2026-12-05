@@ -198,8 +198,8 @@ and for how many milliseconds; send two at once to get ahead again. A stop
 ends the whole queue, lists behind it too. The next reply, from any call,
 says how it ended (`previous`: which stop, on which step), and a queued call
 then drops its own steps (`discarded`): go back and queue again. A rewind, a
-rollback, a state load or `RESET` also ends the queue. Empty `steps` with `queue: on`
-only asks where it got to.
+rollback, a state load or `RESET` also ends the queue. Empty `steps` with
+`queue: on` only asks where it got to.
 
 World 1-1 has a tested route of five queued calls, 18 calls in all against
 48 one stretch at a time: [references/route-1-1.md](references/route-1-1.md).
@@ -263,9 +263,9 @@ World 1-1 has a tested route of five queued calls, 18 calls in all against
   12 pixels reloads straight into a death.
 - 2-3 is a chain of bridges between brick pillars, with gaps up to about
   100 pixels. Mario can't jump once `0x001D` is `02` (walked off), so take
-  off from the very end of the bridge. A miss costs a `STATE rewind` back to
-  the last landing, or with rewind off a `STATE checkpoint` taken at each
-  landing, not the level.
+  off from the very end of the bridge. With rewind off, take a
+  `STATE checkpoint` at each landing; either way a miss costs seconds, not
+  the level.
 
 ### STEPS and WATCH
 
@@ -280,11 +280,6 @@ World 1-1 has a tested route of five queued calls, 18 calls in all against
   when a stop fires during the `until`, and `STATE rollback` then goes to an
   older checkpoint.
 - `WATCH` takes 16 labels at most. Watched values come back in decimal.
-
-## Warping to a level
-
-Only when the user asks: memory writes that load any level, in
-[references/warping.md](references/warping.md). See Ask first.
 
 ### Going back
 
@@ -301,6 +296,11 @@ Only when the user asks: memory writes that load any level, in
 - Either ends a queued `STEPS`, as any state load does. What `INPUT set`
   holds stays held. While paused, `GET_FRAME` shows the screen from before
   until a frame runs.
+
+## Warping to a level
+
+Only when the user asks: memory writes that load any level, in
+[references/warping.md](references/warping.md). See Ask first.
 
 ## Ask first
 
