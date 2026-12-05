@@ -126,21 +126,17 @@ Load a game in RetroArch, then ask the assistant to play it:
 
 ```text
 skills/
-  create-game-skill/
+  <system>-<slug>/        one game, such as nes-super-mario-bros-world
+    SKILL.md
+    references/           optional: long material read only when needed
+  create-game-skill/      general skills, with no game metadata
     SKILL.md
     assets/
-      template.md
-  gb-pokemon-red-version-usa-europe-sgb-enhanced/
-    SKILL.md
-  nes-kirbys-adventure-usa-rev-1/
-    SKILL.md
-  nes-super-mario-bros-world/
-    SKILL.md
-    references/
-      route-1-1.md
-      warping.md
+      template.md         the template every game skill follows
   use-retroarch/
     SKILL.md
+scripts/
+  validate.py             checks every skill; CI runs it
 ```
 
 Directory names are a short system code (`nes`, `snes`, `gba`, ...) and a slug
