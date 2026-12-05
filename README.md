@@ -76,7 +76,7 @@ Or edit within your `~/.claude.json` MCP configuration settings:
   }
 ```
 
-Use `127.0.0.1` rather than `localhost`: the server listens on IPv4 only, and
+Use `127.0.0.1` rather than `localhost`: the server listens on `127.0.0.1`, and
 `localhost` can resolve to the IPv6 `::1` first.
 
 Or let the client start RetroArch itself and talk to it over stdin and stdout,
