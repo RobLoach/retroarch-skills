@@ -147,11 +147,13 @@ def flat(text):
 
 def shared_text():
     """The template's text every game skill repeats word for word: the
-    Confirm the game bullets, each Ask first paragraph, and STEPS and WATCH."""
+    Confirm the game bullets, each Ask first paragraph, STEPS and WATCH, and
+    Going back."""
     parts = sections(TEMPLATE.read_text(encoding="utf-8"))
     confirm = re.findall(r"^- .+(?:\n  .+)*", parts["Confirm the game"], re.M)
     ask = parts["Ask first"].strip().split("\n\n")
-    return [flat(t) for t in confirm + ask + [parts["STEPS and WATCH"]]]
+    return [flat(t) for t in confirm + ask
+            + [parts["STEPS and WATCH"], parts["Going back"]]]
 
 
 def check(skill, seen, listed, shared):
