@@ -158,7 +158,9 @@ Times are in frames at 60 per second. Gap = enemy absolute X - Mario
 absolute X. A condition takes it as it is: `6e:87 - 6d:86` is the gap to
 the enemy in slot 0 (`6f:88 - 6d:86` slot 1, and so on), below zero once the
 enemy is behind Mario. `until 6e:87 - 6d:86 <= 50` runs until it is 50 or
-less, with no arithmetic on a value read a moment ago.
+less, with no arithmetic on a value read a moment ago. Check the slot is
+active (`0x000F` `01`) first: an empty slot's stale X never comes nearer,
+and the call waits out its 540 frames.
 
 With the `WATCH` above, `INPUT set 1 right+b 1` once to keep running right,
 and play each obstacle as one `STEPS` call. Its reply carries the watched
