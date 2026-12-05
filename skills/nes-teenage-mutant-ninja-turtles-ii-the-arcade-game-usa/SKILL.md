@@ -3,7 +3,7 @@ name: nes-teenage-mutant-ninja-turtles-ii-the-arcade-game-usa
 description: Plays Teenage Mutant Ninja Turtles II - The Arcade Game (USA) on the Nintendo Entertainment System through RetroArch's MCP server. Use when GET_STATUS reports Teenage Mutant Ninja Turtles II - The Arcade Game (USA) or the user asks to play it.
 license: MIT
 compatibility: Requires RetroArch with the MCP server enabled, added to the client as "retroarch", and a core that publishes a memory map.
-allowed-tools: mcp__retroarch__GET_STATUS mcp__retroarch__GET_MEMORY_MAP mcp__retroarch__READ_CORE_MEMORY mcp__retroarch__RUN_FRAMES mcp__retroarch__PRESS mcp__retroarch__INPUT mcp__retroarch__LIST_CORES mcp__retroarch__LIST_PLAYLISTS mcp__retroarch__GET_PLAYLIST mcp__retroarch__WATCH mcp__retroarch__RUN_UNTIL mcp__retroarch__STEPS mcp__retroarch__GET_FRAME
+allowed-tools: mcp__retroarch__GET_STATUS mcp__retroarch__GET_MEMORY_MAP mcp__retroarch__READ_CORE_MEMORY mcp__retroarch__RUN_FRAMES mcp__retroarch__PRESS mcp__retroarch__INPUT mcp__retroarch__LIST_CORES mcp__retroarch__LIST_PLAYLISTS mcp__retroarch__GET_PLAYLIST mcp__retroarch__WATCH mcp__retroarch__RUN_UNTIL mcp__retroarch__STEPS mcp__retroarch__GET_FRAME mcp__retroarch__OPTION
 metadata:
   game: "Teenage Mutant Ninja Turtles II - The Arcade Game (USA)"
   system: "Nintendo - Nintendo Entertainment System"
@@ -31,8 +31,8 @@ beaten; then the scene scrolls on to the next.
 4. Fight each wave in short `STEPS` calls: line up, face, step in, chain
    three swings, twice. Stop on a health drop (`stop 568 < <hp - 4>`), not
    only on `== 0`: a hold drained 38 health inside one call. Then walk right.
-5. A `checkpoint` step first in each call before a wave; `STATE rollback`
-   after a death. Save to slots 990-999 at each cleared wave.
+5. After a death, go back (Going back). Save to slots 990-999 at each
+   cleared wave.
 6. Each scene in detail, read when it starts: Scene 1 - bombs, route,
    boss: [references/scene-1.md](references/scene-1.md). Scene 2 - route,
    manhole covers, firebombs, the way past the street's dead ends, and
@@ -340,6 +340,14 @@ nothing hurts him: walk in and chain.
   when a stop fires during the `until`, and `STATE rollback` then goes to an
   older checkpoint.
 - `WATCH` takes 16 labels at most. Watched values come back in decimal.
+
+### Going back
+
+- With rewind on (`OPTION show rewind`), go back after a death or a misstep
+  with `STATE rewind <seconds>`: the seconds the call ran, rounded up, plus
+  one. Don't turn rewind on; it is the user's setting.
+- With rewind off, start risky lists with a `checkpoint` step, and
+  `STATE rollback` to it.
 
 ## Ask first
 

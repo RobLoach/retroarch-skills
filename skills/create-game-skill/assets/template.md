@@ -3,7 +3,7 @@ name: system-game-title-region
 description: Plays <Game Title> on the <System> through RetroArch's MCP server. Use when GET_STATUS reports <Game Title> or the user asks to play it.
 license: MIT
 compatibility: Requires RetroArch with the MCP server enabled, added to the client as "retroarch", and a core that publishes a memory map.
-allowed-tools: mcp__retroarch__GET_STATUS mcp__retroarch__GET_MEMORY_MAP mcp__retroarch__READ_CORE_MEMORY mcp__retroarch__RUN_FRAMES mcp__retroarch__PRESS mcp__retroarch__INPUT mcp__retroarch__LIST_CORES mcp__retroarch__LIST_PLAYLISTS mcp__retroarch__GET_PLAYLIST mcp__retroarch__WATCH mcp__retroarch__RUN_UNTIL mcp__retroarch__STEPS mcp__retroarch__GET_FRAME
+allowed-tools: mcp__retroarch__GET_STATUS mcp__retroarch__GET_MEMORY_MAP mcp__retroarch__READ_CORE_MEMORY mcp__retroarch__RUN_FRAMES mcp__retroarch__PRESS mcp__retroarch__INPUT mcp__retroarch__LIST_CORES mcp__retroarch__LIST_PLAYLISTS mcp__retroarch__GET_PLAYLIST mcp__retroarch__WATCH mcp__retroarch__RUN_UNTIL mcp__retroarch__STEPS mcp__retroarch__GET_FRAME mcp__retroarch__OPTION
 metadata:
   game: "Game Title (Region)"
   system: "Manufacturer - System Name"
@@ -21,7 +21,7 @@ metadata:
 2. <The one `STEPS` call that goes from a paused load to play.>
 3. `WATCH <the line under Memory>`, once; again after loading content.
 4. <How each stretch is played: the `STEPS` shape and its death `stop`.>
-5. A `checkpoint` step before a hard stretch; `STATE rollback` after a death.
+5. After a death, go back and try again (Going back).
 
 ## Confirm the game
 
@@ -112,6 +112,14 @@ frames at the game's frame rate.>
   when a stop fires during the `until`, and `STATE rollback` then goes to an
   older checkpoint.
 - `WATCH` takes 16 labels at most. Watched values come back in decimal.
+
+### Going back
+
+- With rewind on (`OPTION show rewind`), go back after a death or a misstep
+  with `STATE rewind <seconds>`: the seconds the call ran, rounded up, plus
+  one. Don't turn rewind on; it is the user's setting.
+- With rewind off, start risky lists with a `checkpoint` step, and
+  `STATE rollback` to it.
 
 ## Ask first
 
