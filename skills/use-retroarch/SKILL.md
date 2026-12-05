@@ -58,6 +58,12 @@ and say so. `OPTION set volume` takes a `value` in decibels instead, from
 description; with a key, the values it takes. `CORE_OPTION set <key>
 <value>` picks one.
 
+## Go back in a game
+
+`STATE rewind <seconds>` takes the game back that far, where loading a slot
+loses everything since that save. It needs rewind on (`OPTION show rewind`);
+if it is off, ask the user before turning it on.
+
 ## The menu
 
 Every `MENU` call answers with what the menu shows once the action has

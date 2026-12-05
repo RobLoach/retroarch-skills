@@ -3,7 +3,7 @@ name: nes-kirbys-adventure-usa-rev-1
 description: Plays Kirby's Adventure (USA) (Rev 1) on the Nintendo Entertainment System through RetroArch's MCP server. Use when GET_STATUS reports Kirby's Adventure (USA) (Rev 1) or the user asks to play it.
 license: MIT
 compatibility: Requires RetroArch with the MCP server enabled, added to the client as "retroarch", and a core that publishes a memory map.
-allowed-tools: mcp__retroarch__GET_STATUS mcp__retroarch__GET_MEMORY_MAP mcp__retroarch__READ_CORE_MEMORY mcp__retroarch__RUN_FRAMES mcp__retroarch__PRESS mcp__retroarch__INPUT mcp__retroarch__LIST_CORES mcp__retroarch__LIST_PLAYLISTS mcp__retroarch__GET_PLAYLIST mcp__retroarch__WATCH mcp__retroarch__RUN_UNTIL mcp__retroarch__STEPS mcp__retroarch__GET_FRAME
+allowed-tools: mcp__retroarch__GET_STATUS mcp__retroarch__GET_MEMORY_MAP mcp__retroarch__READ_CORE_MEMORY mcp__retroarch__RUN_FRAMES mcp__retroarch__PRESS mcp__retroarch__INPUT mcp__retroarch__LIST_CORES mcp__retroarch__LIST_PLAYLISTS mcp__retroarch__GET_PLAYLIST mcp__retroarch__WATCH mcp__retroarch__RUN_UNTIL mcp__retroarch__STEPS mcp__retroarch__GET_FRAME mcp__retroarch__OPTION
 metadata:
   game: "Kirby's Adventure (USA) (Rev 1)"
   system: "Nintendo - Nintendo Entertainment System"
@@ -25,8 +25,8 @@ abilities. Stages scroll right; each ends at a door.
    the level card, then the stage 1 door.
 3. `WATCH x 95:83 y b9 act 62c7 hp 597 lives 599 pow 5e3 clear 521`, once;
    again after loading content.
-4. Play each stretch as one `STEPS` call with `stop 597 == 255`, starting a
-   risky room with a `checkpoint` step; `STATE rollback` after a death.
+4. Play each stretch as one `STEPS` call with `stop 597 == 255`; after a
+   death, go back (Going back).
 
 ## Confirm the game
 
@@ -147,8 +147,7 @@ it: `x 95:83 y b9 act 62c7 hp 597 lives 599 pow 5e3 clear 521`. `95:83` reads
 page and X as one value, which conditions take too: `until 95:83 >= 500`.
 Watched values are decimal, while the tables here are hex. Then play each
 stretch as one `STEPS` call, with `stop 597 == 255` to end it on a death, and
-`STATE checkpoint` (or a `checkpoint` step) before a risky room. Times are in
-frames at 60 per second.
+go back after one (Going back). Times are in frames at 60 per second.
 
 - Stages are lined with steps. When holding `right` stops changing X, Kirby
   is against one: `PRESS 1 right+a 16` clears a low step. For a tall wall,
@@ -205,6 +204,14 @@ belongs in this section.
   when a stop fires during the `until`, and `STATE rollback` then goes to an
   older checkpoint.
 - `WATCH` takes 16 labels at most. Watched values come back in decimal.
+
+### Going back
+
+- With rewind on (`OPTION show rewind`), go back after a death or a misstep
+  with `STATE rewind <seconds>`: the seconds the call ran, rounded up, plus
+  one. Don't turn rewind on; it is the user's setting.
+- With rewind off, start risky lists with a `checkpoint` step, and
+  `STATE rollback` to it.
 
 ## Ask first
 

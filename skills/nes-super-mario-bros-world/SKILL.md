@@ -3,7 +3,7 @@ name: nes-super-mario-bros-world
 description: Plays Super Mario Bros. (World) on the Nintendo Entertainment System through RetroArch's MCP server. Use when GET_STATUS reports Super Mario Bros. (World) or the user asks to play it.
 license: MIT
 compatibility: Requires RetroArch with the MCP server enabled, added to the client as "retroarch", and a core that publishes a memory map.
-allowed-tools: mcp__retroarch__GET_STATUS mcp__retroarch__GET_MEMORY_MAP mcp__retroarch__READ_CORE_MEMORY mcp__retroarch__RUN_FRAMES mcp__retroarch__PRESS mcp__retroarch__INPUT mcp__retroarch__LIST_CORES mcp__retroarch__LIST_PLAYLISTS mcp__retroarch__GET_PLAYLIST mcp__retroarch__WATCH mcp__retroarch__RUN_UNTIL mcp__retroarch__STEPS mcp__retroarch__GET_FRAME
+allowed-tools: mcp__retroarch__GET_STATUS mcp__retroarch__GET_MEMORY_MAP mcp__retroarch__READ_CORE_MEMORY mcp__retroarch__RUN_FRAMES mcp__retroarch__PRESS mcp__retroarch__INPUT mcp__retroarch__LIST_CORES mcp__retroarch__LIST_PLAYLISTS mcp__retroarch__GET_PLAYLIST mcp__retroarch__WATCH mcp__retroarch__RUN_UNTIL mcp__retroarch__STEPS mcp__retroarch__GET_FRAME mcp__retroarch__OPTION
 metadata:
   game: "Super Mario Bros. (World)"
   system: "Nintendo - Nintendo Entertainment System"
@@ -25,7 +25,7 @@ enemies, clear pits and pipes, and touch the flagpole at the end.
 4. `INPUT set 1 right+b 1`, then play each obstacle as one `STEPS` call with
    `stop e == 11; stop b5 > 1`, queued with `queue: on`, or follow the
    [1-1 route](references/route-1-1.md).
-5. A `checkpoint` step before a hard stretch; `STATE rollback` after a death.
+5. After a death, go back and try again (Going back).
 
 ## Confirm the game
 
@@ -174,13 +174,12 @@ until 6d:86 >= 412; press 1 a 20; until 1d == 0; stop e == 11; stop b5 > 1
   a few frames instead of running on.
 - `stop f == 1` (or `10 == 1` and so on) stops when an enemy slot spawns. It's
   a cheap way to learn where the next enemies are before committing.
-- Several obstacles can go in one list, and a replay after a rollback is
+- Several obstacles can go in one list, and a replay after going back is
   deterministic.
 - Hold or release `right+b` with `INPUT set` and `INPUT release`, not inside
-  `STEPS`. It stays held through `STATE rollback`.
-- A `checkpoint` step at the start of a list keeps the state `STATE rollback`
-  returns to, with no call of its own. `STATE rollback` and one replay then
-  cost two calls after a death, and touch no save slot.
+  `STEPS`. It stays held through `STATE rewind` and `STATE rollback`.
+- Going back and one replay cost two calls after a death, and touch no save
+  slot.
 
 **Queued, the game plays on between calls.** With `queue: on`, `STEPS`
 answers at once with `queued` (steps left) and runs after whatever is still
@@ -190,8 +189,8 @@ shorter than writing the next call. A reply with `idle` says the queue ran dry
 and for how many milliseconds; send two at once to get ahead again. A stop
 ends the whole queue, lists behind it too. The next reply, from any call,
 says how it ended (`previous`: which stop, on which step), and a queued call
-then drops its own steps (`discarded`): roll back and queue again. A rollback,
-a state load or `RESET` also ends the queue. Empty `steps` with `queue: on`
+then drops its own steps (`discarded`): go back and queue again. A rewind, a
+rollback, a state load or `RESET` also ends the queue. Empty `steps` with `queue: on`
 only asks where it got to.
 
 World 1-1 has a tested route of five queued calls, 18 calls in all against
@@ -272,6 +271,14 @@ World 1-1 has a tested route of five queued calls, 18 calls in all against
   when a stop fires during the `until`, and `STATE rollback` then goes to an
   older checkpoint.
 - `WATCH` takes 16 labels at most. Watched values come back in decimal.
+
+### Going back
+
+- With rewind on (`OPTION show rewind`), go back after a death or a misstep
+  with `STATE rewind <seconds>`: the seconds the call ran, rounded up, plus
+  one. Don't turn rewind on; it is the user's setting.
+- With rewind off, start risky lists with a `checkpoint` step, and
+  `STATE rollback` to it.
 
 ## Warping to a level
 

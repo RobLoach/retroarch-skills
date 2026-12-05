@@ -78,9 +78,9 @@ metadata:
   it from the template.
 - `allowed-tools`: the RetroArch tools the assistant may call without a
   prompt while the skill is active, separated by spaces. Copy the template's
-  list: reads, input and frame stepping. Never add a tool that can lose
-  progress, such as `RESET`, `WRITE_CORE_MEMORY`, `LOAD_CONTENT` or `STATE`;
-  the validator rejects them.
+  list: reads, input, frame stepping, and `OPTION`. Never add a tool that can
+  lose progress, such as `RESET`, `WRITE_CORE_MEMORY`, `LOAD_CONTENT` or
+  `STATE`; the validator rejects them.
 - `metadata.game`: the exact No-Intro name.
 - `metadata.system`: the libretro-database system name, such as
   `Nintendo - Super Nintendo Entertainment System`.
@@ -148,7 +148,8 @@ tools RetroArch has, that no file still calls a tool RetroArch folded into
 another (`SET_INPUT` is now `INPUT set`), and that every link to a `.md` file
 resolves. A game skill must have the template's `##` sections in order,
 its `allowed-tools`, and its shared text word for word: the Confirm the game
-bullets, the Ask first paragraphs, and STEPS and WATCH under Pitfalls. To
+bullets, the Ask first paragraphs, and STEPS and WATCH and Going back under
+Pitfalls. To
 change shared text, change the template and every game skill together. When
 RetroArch adds or renames a tool, update `KNOWN_TOOLS` and `RETIRED` in
 `scripts/validate.py`. It also fails a SKILL.md over 500 lines, a
