@@ -52,7 +52,7 @@ and replay slots, the frame count, the running `system` and `content`,
 `OPTION show <option>` reads just one. `OPTION set <option> on|off` changes
 one; asking for the state it already has changes nothing. Some only report,
 and say so. `OPTION set volume` takes a `value` in decibels instead, from
--80 to 12, halves and all: 0 leaves the game as loud as it is.
+-80 to 12, fractions too (`-6.5`): 0 leaves the game as loud as it is.
 
 `CORE_OPTION show` lists the running core's own options - key, value and
 description; with a key, the values it takes. `CORE_OPTION set <key>
