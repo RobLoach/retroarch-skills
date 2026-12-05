@@ -93,6 +93,10 @@ STALE = {
         "WATCH counts the list a call leaves, so one call can turn a label off and add another",
     "turns any `off`":
         "WATCH counts the list a call leaves, so one call can turn a label off and add another",
+    "is checked after every step":
+        "a stop is checked after every frame, not every step",
+    "checked from the first step":
+        "a stop is checked after every frame, not every step",
     "Wait the state out first":
         "write `stop becomes <condition>`, which ends a call only once the condition starts to hold",
 }

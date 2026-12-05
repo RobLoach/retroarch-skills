@@ -130,8 +130,8 @@ game, so check a new skill's lists against them.
 - A `STEPS` call takes 4 `stop`s at most, and runs nine seconds of frames
   at most in total (540 at 60 frames a second, 450 at 50): a `run 300` and
   eight `press ... 10; run 30` pairs don't fit one call.
-- Every `stop` is checked from the first step, wherever it sits in the
-  list, and one that is already true ends the call at once. A stop on the
+- Every `stop` is checked after every frame from the first, wherever it
+  sits in the list, and one that is already true ends the call at once. A stop on the
   player being hit (`412 == 4`) sent while he is still reeling stops at
   step 1. Write it `stop becomes 412 == 4`: that ends the call only once
   the condition starts to hold, so a hit already under way doesn't count.
