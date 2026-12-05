@@ -151,4 +151,6 @@ its `allowed-tools`, and its shared text word for word: the Confirm the game
 bullets, the Ask first paragraphs, and STEPS and WATCH under Pitfalls. To
 change shared text, change the template and every game skill together. When
 RetroArch adds or renames a tool, update `KNOWN_TOOLS` and `RETIRED` in
-`scripts/validate.py`. CI runs it on every pull request.
+`scripts/validate.py`. It also fails a SKILL.md over 500 lines, a
+`references/` file SKILL.md does not link to, and a broken `.md` link in
+README.md or CONTRIBUTING.md. CI runs it on every pull request.

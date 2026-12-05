@@ -196,6 +196,16 @@ def check(skill, seen, listed, shared):
             if not (path.parent / link).is_file():
                 errors.append(f"{where}links to {link}, which does not exist")
 
+    # every reference is linked from SKILL.md, which stays under the limit
+    text = skill.read_text(encoding="utf-8")
+    linked = {(skill.parent / link).resolve() for link in LINK_RE.findall(text)}
+    for path in sorted((skill.parent / "references").rglob("*.md")):
+        if path.resolve() not in linked:
+            errors.append(f"{path.relative_to(skill.parent)} is not linked from SKILL.md")
+    lines = len(text.splitlines())
+    if lines > 500:
+        errors.append(f"SKILL.md is {lines} lines, the limit is 500")
+
     metadata = data.get("metadata")
     if metadata is None:
         return errors
@@ -275,6 +285,12 @@ def main():
         if not (directory / "SKILL.md").is_file():
             print(f"{directory.relative_to(ROOT)}: missing SKILL.md")
             failed += 1
+    # README.md and CONTRIBUTING.md link only to files that exist
+    for doc in ("README.md", "CONTRIBUTING.md"):
+        for link in LINK_RE.findall((ROOT / doc).read_text(encoding="utf-8")):
+            if not (ROOT / link).is_file():
+                print(f"{doc}: links to {link}, which does not exist")
+                failed += 1
     print(f"{len(skills)} skill(s) checked, {failed} with problems")
     return 1 if failed else 0
 
