@@ -155,3 +155,7 @@ RetroArch adds or renames a tool, update `KNOWN_TOOLS` and `RETIRED` in
 `references/` file SKILL.md does not link to, and a broken `.md` link in
 README.md or CONTRIBUTING.md. CI runs it on every pull request, along with
 its tests: `python3 -m unittest discover -s scripts`.
+
+A weekly CI job runs `python3 scripts/check_upstream.py`, which compares
+`KNOWN_TOOLS` and `DESTRUCTIVE` with the tools in RetroArch's `command.h` and
+fails when they drift.
