@@ -88,6 +88,16 @@ them.
   from the screen, and put the map and the position formula in the skill.
   Check how many cells the player collides with: Sonic in his special
   stage takes up 2 by 2, so a gap one cell wide is a wall to him.
+- **A block too large to read** (a whole bank of RAM, a level's map):
+  where RetroArch has `DUMP_CORE_MEMORY`, `address`, `bytes` and
+  `file: "maze"` write up to 1048576 bytes raw to `maze.bin` in
+  RetroArch's screenshot directory, and answer with the file's path
+  instead of the bytes. The name always ends `.bin`, and a dump replaces
+  an earlier one of the same name, so use one name again rather than
+  leaving a file for each try. Read the file from that path with your own
+  tools: if that directory is outside what you may read, ask the user to
+  allow it. Unlike `READ_CORE_MEMORY` it writes a file, so it is not in
+  a skill's `allowed-tools`, and the client may ask first.
 - **Video memory:** some cores also map the console's video memory, in
   regions with a `space` such as `OAM` or `PPUOAM` (sprites), `NTARAM` or
   `PPUNTA` (the NES tile map) and `PALRAM` or `PPUPAL`. The sprite table
