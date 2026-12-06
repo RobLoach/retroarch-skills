@@ -328,7 +328,8 @@ it again while it answers `waiting`). Rings start again from 0.
 the types from `d800`; its record is not at a fixed address (Marble's was
 at `d880`, Spring Yard's at `da80`, and a published cheat puts them
 elsewhere). Put `stop <B+20> < <hits left>` on each list,
-so a call ends on the hit. After the last, `f7a6` is `01`; run right to the
+so a call ends on the hit. `B+21` reads `00` while he flashes after a
+hit (39 frames on Marble's). After the last, `f7a6` is `01`; run right to the
 capsule (type `3E`), push against its side and `press 1 b 30` to land on
 the button on top. `fe1f` turns `00`, and the next zone loads about 1,070
 frames later: `until f601 == 12; until fe1f == 1`, sent again while it
@@ -348,7 +349,8 @@ order: [1 Green Hill](references/zone-1.md),
 [7 Final Zone](references/zone-7.md). Read a zone's file on entering it.
 Green Hill was played through: Act 1 has a route of 12 calls, and
 Acts 2 and 3 and the boss have notes from one clear each. Marble Act 1
-was cleared once and has its lists; nothing past it was played.
+was cleared once, Act 2 twice, the second time from its file, and Act 3
+and its boss once; all have their lists. Nothing past Marble was played.
 
 ## Pitfalls
 
@@ -380,6 +382,18 @@ was cleared once and has its lists; nothing past it was played.
 - The run-and-climb list jumps blind. After the spring at X 3968 in Green
   Hill Act 1 it jumped a step onto spikes at X 4660; hopping along passed
   the same stretch unhurt.
+- After `STATE rollback` the game can still see `b` as held, and a fresh
+  `press 1 b` then does not jump: use `press 1 a` in the first list after
+  a rollback. Seen many times in Marble, and once there with no rollback.
+- A `press` straight after a `press` lets every button go for a frame,
+  and letting go of the jump button cuts the jump: `press 1 left+a 3;
+  press 1 a 20` rises as a 3-frame hop. For a full jump whose direction
+  changes on the way, hold the button with `INPUT set 1 a 1`, send the
+  directions as `press` steps, and `INPUT release` after.
+- Pressed hard against a wall under an overhang, the jump button did
+  nothing (Marble Act 3, X 4981): step back a few pixels first.
+- `fe05:fe04` counts the act's frames from 0. Moving hazards keep time by
+  it, so `WATCH` it where a jump has to be timed.
 - `GET_FRAME` right after `STATE rollback` or a load can show a black or old
   screen. `RUN_FRAMES 1` first.
 - Save states belong to the core that made them. One saved under
