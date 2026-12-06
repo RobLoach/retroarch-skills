@@ -47,9 +47,12 @@ verified as a new game skill.
 
 Treat these as guesses until tested in the game.
 
-- **Cheat files.** RetroArch keeps them under
-  `database/cht/<system>/<game>.cht` in its config directory, from
+- **Cheat files.** `<system>/<game>.cht`, from
   [libretro-database](https://github.com/libretro/libretro-database/tree/master/cht).
+  `OPTION show cheat_database_path`, where RetroArch has that option,
+  gives the directory the user has set. Look there first, then under
+  `database/cht` in RetroArch's config directory: the set directory can
+  be empty while the database's copy holds the files.
   Only `ADDR:VALUE` codes such as `075A:09` are RAM addresses, and their
   descriptions say what the byte holds ("Infinite Lives"). Letter codes such as
   Game Genie patch the ROM; skip them.
