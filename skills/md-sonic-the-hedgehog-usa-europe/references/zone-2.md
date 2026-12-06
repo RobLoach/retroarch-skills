@@ -579,12 +579,12 @@ under 20 frames.
 - A fresh `press 1 b` sometimes does not jump: every time in the first
   list after `STATE rollback`, and once with no rollback (section 9).
   The game seems to see `b` as still held. Jump with `a` then.
-- A list that ends with Sonic moving is not finished. Four of the
-  replay's hits came from landing with speed and the next list starting
-  from somewhere else: brake (`press 1 left 4`, or `right`) and say so.
+- A list that ends with Sonic moving is not finished (now in SKILL.md,
+  Playing). Four of the replay's hits came from landing with speed and
+  the next list starting from somewhere else.
 - A list that says "from X" needs the call that puts Sonic at that X.
-- A full jump was taken to rise 99 pixels here; measured in Act 3 it
-  rose 93. A ledge of ground about that high cannot
+- A full jump lifts Sonic's feet 100 pixels (SKILL.md, Controls). A
+  ledge of ground 99 high or more cannot
   be mounted from a standstill; an object can, by rising beside it and
   steering in once above its underside.
 - Low ceilings cut jumps short all through the act. Where a list's jump
@@ -616,7 +616,7 @@ surface at X 4985, and right over lava to the boss at X 6144.
 Hold `a` with `INPUT set 1 a 1` for any jump that has to rise in full
 while a direction changes, and `INPUT release` after: a `press` after a
 `press` lets go for a frame, which cuts the jump. "`a` held" below means
-that. A full jump rose 93 pixels here every time it was measured.
+that.
 
 ### 1. Surface and back, X 48 to 1537
 
@@ -865,7 +865,8 @@ Beaten once, with the shield lost after the last hit and no rings lost.
   his stop, which is about 55 frames after he stops over the other
   ledge.
 - A jump straight up from the ledge reaches him: the hit comes at the
-  top, Sonic's Y 591, with Sonic within about 24 pixels of his X.
+  top, Sonic's Y 590 or 591 (a full jump from Y 684 tops out at 589),
+  with Sonic within about 24 pixels of his X.
   Jumping under him 55 frames after he stopped met the falling ball.
   A hurt Sonic is thrown about 96 pixels: off the ledge, from most of it.
 

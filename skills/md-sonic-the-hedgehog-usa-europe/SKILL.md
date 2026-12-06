@@ -115,7 +115,7 @@ other lets Sonic fly through an act to scout it.
 | Action | RetroPad | Notes |
 | ------ | -------- | ----- |
 | Move   | `left`, `right` | Speeds up slowly: about 128 frames from a stand to top speed. |
-| Jump   | `b` | On every core. `a` and `y` jump too, except on BlastEm. Hold longer to jump higher: 2 frames rises 40 pixels, 30 frames about 95. Sonic is a ball in the air and destroys badniks he touches. |
+| Jump   | `b` | On every core. `a` and `y` jump too, except on BlastEm. Hold longer to jump higher, up to 12 frames; the table under Playing (Jump height) has the numbers. A tap rises 39 pixels and a full jump 100. Sonic is a ball in the air and destroys badniks he touches. |
 | Roll   | `down` while moving | Only with `left` and `right` let go; holding `right+down` does nothing. A rolling Sonic destroys badniks too. |
 | Duck   | `down` while standing | |
 | Pause  | `start` | `f63a` is `01` while paused. |
@@ -185,8 +185,8 @@ words: a value over 32767 is negative (65024 is -512, moving left or up).
 | `d03c` | 1 | Record number of the object Sonic stands on, counted from `d000`: its record is at `d000` + this * `0x40`. Only current while `d023` has `08` set |
 | `d01d` | 1 | Animation: `05` standing, `08` ducking, `02` rolling, `1A` hurt, `18` dying |
 | `f701:f700`, `f705:f704` | 2, 2 | Camera's left and top edge. Screen X = X - left; the screen is 320 by 224 |
-| `f72f:f72e` | 2 | The lowest the camera may go. Sonic dies when his Y passes this + 224, the bottom of the screen, rings or not. It changes along an act: 768 at the start of Green Hill Act 2, 512 from about X 3950 |
-| `f72b:f72a` | 2 | The furthest right the camera may go: 9407 in Green Hill Act 1, where the signpost stands at about X 9570; 7871 in Act 2 (signpost passed at X 8032); 10592 in Act 3, growing once the boss is beaten |
+| `f72f:f72e` | 2 | The lowest the camera may go. Sonic dies when his Y passes this + 224, the bottom of the screen, rings or not. It changes along an act |
+| `f72b:f72a` | 2 | The furthest right the camera may go: 9407 in Green Hill Act 1, where the signpost stands at about X 9570. It grows once a boss is beaten |
 | `f761:f760`, `f763:f762`, `f765:f764` | 2 each | Sonic's top speed `0600`, acceleration `000C` a frame, and braking `0080`. Speed shoes double the first two, to `0C00` and `0018` |
 
 **Objects** are records of `0x40` bytes from `d800`: badniks, rings, springs,
@@ -219,7 +219,7 @@ from `dc00`; a busy screen uses about 30 records.
 
 **Not tested.** The rest of the published RAM map is in
 [references/ram-map.md](references/ram-map.md), converted to these offsets
-but not checked in the game: the other game modes, the level layout and
+but not checked in the game: the other game modes, the loop chunks and
 the other cheat flags. [references/rules.md](references/rules.md)
 has what a published walkthrough says of the game's rules and hazards,
 also not checked. Read both before playing past Green Hill, and
@@ -229,6 +229,22 @@ confirm a value or a tip the first time you rely on it.
 
 Times are in frames at 60 per second. Hold right with `INPUT set 1 right 1`
 and leave it held; lists below assume it.
+
+**Read the layout first** in an act with no route. `a400` holds it, one
+byte for each chunk of 256 by 256 pixels, in rows of `0x80` bytes of which
+the first `0x40` are the foreground. The chunk at column X / 256, row
+Y / 256 is at `a400` + row * `0x80` + column, and that offset XOR 1,
+since bytes are swapped in pairs: read whole rows and swap each pair.
+`00` is empty space; the other numbers differ by zone, so match a few
+to the screen (in Marble `20` was solid wall and `16` a staircase). A
+row of chunks that ends in wall is a dead end: in Marble Act 3 this
+showed the lower of two roads led nowhere, after many tries on it.
+
+**End every list standing still.** A list that ends with Sonic moving
+is not finished: the next one starts from somewhere else. Brake with a
+few frames of the other direction (`press 1 left 6; run 8`) and check
+`xv` reads 0. Braking takes off half a pixel a frame of speed each
+frame: 8 frames from 4 pixels a frame.
 
 **Run and climb.** The default, and the fastest. It runs until Sonic pushes
 against a step, wall or rock, jumps it, and goes on:
@@ -266,13 +282,11 @@ since a held `right` fights the `left`:
 checkpoint; press 1 left 50; press 1 right 170; stop d025 != 2
 ```
 
-Then `INPUT set 1 right 1` again. Backing up 50 frames cleared the ramp at
-X 1880 in Green Hill Act 1. The loop near X 5500 depends on where Sonic
-stalled: from the foot of its ramp (X 5486) `left 150` cleared it and
-`left 70` slid back; from higher on the ramp (X 5567) `left 90` cleared it,
-and `left 150` rolled him 800 pixels back into a badnik. Add `stop
-d009:d008 >= <past it>` to see it worked, and `STATE rollback` to try
-another length.
+Then `INPUT set 1 right 1` again. Backing up 50 frames cleared a ramp in
+Green Hill Act 1; its loop took 90 to 150, by where Sonic had stalled,
+and too long a run-back rolled him into a badnik
+([zone-1.md](references/zone-1.md)). Add `stop d009:d008 >= <past it>` to
+see it worked, and `STATE rollback` to try another length.
 
 **One badnik.** Find its record, then jump when it is near, so Sonic is in
 the air as he crosses it. For a badnik in the record at `dac0`:
@@ -284,6 +298,44 @@ checkpoint; until dac9:dac8 - d009:d008 <= 110; press 1 b 30; until d023 & 2 == 
 A gap of 70 to 110 at running speed cleared a Motobug and a Chopper. A
 running jump at top speed lasts about 61 frames and carries 300 pixels.
 
+**Jump height.** The jump starts at 6.5 pixels a frame upward
+(`d013:d012` 63872), and letting go of the button while Sonic is still
+rising faster than 4 cuts him to 4. So each frame held adds about 6
+pixels, and from 12 frames on it makes no difference:
+
+| Frames held | Y at the top, less than standing | Feet rise | Frames in the air |
+| ----------- | -------------------------------- | --------- | ----------------- |
+| 1 | 34 | 39 | 39 |
+| 2 | 40 | 45 | |
+| 3 | 47 | 52 | 44 |
+| 5 | 59 | 64 | 49 |
+| 7 | 70 | 75 | 53 |
+| 9 | 80 | 85 | 56 |
+| 11 | 89 | 94 | 60 |
+| 13 or more | 95 | 100 | 62 |
+
+Sonic's Y is his middle, and it reads 5 more the frame he curls up (684
+standing, 689 as a ball on the same floor), so his feet rise 5 more than
+his Y shows. A ledge of ground has to be lower than the feet rise to be
+mounted from a stand. Use a short jump under a low ceiling or a hazard
+overhead, and where a long time in the air would carry him too far.
+
+**Gaps from a stand.** With the jump button held (Pitfalls: hold it with
+`INPUT`), how long the direction is held sets how far a level jump
+carries: 9 frames 29 pixels, 17 frames 52, 26 frames 81, 36 frames 101,
+the whole jump about 106. Sonic slows near the top of a jump, so a short
+tap of the direction does little. A run-up of 20 to 30 pixels with the
+direction held throughout carried 146, and 70 pixels of run-up over 200:
+then let go, or hold the other way, for the last 15 frames to land
+short. A low ceiling cuts a jump: where one comes up short, look at the
+frame for an overhang before changing the timing.
+
+**Moving platforms.** `d023 & 8` is set while Sonic stands on an object.
+`stop becomes d023 & 8 == 8` ends a list as he lands on one, and
+`stop becomes d023 & 2 == 0` as he lands on anything. Wait on the
+platform's own X or Y (`until <B+d:B+c> >= ...`) before the jump, not
+on a count of frames.
+
 **Spikes** hurt from above only; Sonic can push against their side. From a
 stand against them, with right held, how long `b` is held sets how far the
 jump carries: `press 1 b 3` 40 pixels, `b 7` about 75, `b 12` 107.
@@ -292,7 +344,8 @@ jump carries: `press 1 b 3` 40 pixels, `b 7` about 75, `b 12` 107.
 side only sets the pushing bit, and the run-and-climb list then jumps onto it.
 A yellow spring's launch reads `d013` = 246: `stop d013 == 246` ends a
 list as it fires, to steer the flight with `INPUT` from there. From a stand
-against its side, `press 1 left+b 8` (or `right+b`) hops onto it.
+against its side, `press 1 left+b 8` (or `rinished: the next one starts from somewhere else. Brake with a
+few framght+b`) hops onto it.
 
 **Breakable walls** (type `3C`) stop a run and a jump alike. Back up far
 enough to reach top speed (`xv` 1536) before the wall, `INPUT release`,
@@ -307,7 +360,10 @@ number ends the call for nothing.
 his footing on a slope, rather than after he has slid back.
 
 **Rings** are the health. With any rings a hit sets `d025` to `04`, throws
-Sonic back, scatters them and gives 120 frames of safety (`d031:d030`);
+Sonic back, scatters them and gives 120 frames of safety (`d031:d030`).
+The throw is away from what hit him and about 96 pixels long, with no
+control: on a ledge that is often into the pit or the lava, so stand
+where a hit would throw him onto ground or against a wall;
 control returns (`d025` `02`) when he lands. With none it kills. After a
 hit, pick up one ring before the next badnik, or go back. The safety does
 not cover spikes: landing on them with 7 of its frames left took all 10
@@ -325,9 +381,7 @@ it again while it answers `waiting`). Rings start again from 0.
 
 **Bosses.** `f7ab` turns `01` as the fight starts. Find the boss's records
 (type `3D` in Green Hill, `73` in Marble, `75` in Spring Yard) by reading
-the types from `d800`; its record is not at a fixed address (Marble's was
-at `d880`, Spring Yard's at `da80`, and a published cheat puts them
-elsewhere). Put `stop <B+20> < <hits left>` on each list,
+the types from `d800`; its record is not at a fixed address. Put `stop <B+20> < <hits left>` on each list,
 so a call ends on the hit. `B+21` reads `00` while he flashes after a
 hit (39 frames on Marble's). After the last, `f7a6` is `01`; run right to the
 capsule (type `3E`), push against its side and `press 1 b 30` to land on
@@ -366,32 +420,28 @@ and its boss once; all have their lists. Nothing past Marble was played.
   80 about 340 frames later; `f601` passes through `8C` again. Wait with
   `until fe13 != <lives before>; until f601 == 12; until fe1f == 1`.
   With a lamppost touched (`fe31` nonzero) the restart is at the lamppost,
-  with the clock as it was there and no rings: after the one at X 9896 in
-  Green Hill Act 3, just before the boss, Sonic came back with 0 rings where
-  it had saved 29. Before a boss, a lamppost makes a retry harder; prefer
-  going back (Going back) to dying.
-- Being crushed kills with rings in hand: a glass pillar in Marble Act 1
-  came down on Sonic holding 19. Lava does not: it hurts like a badnik.
-  From Marble on, the general lists are not enough; read the zone's file.
-- A fall off the bottom of the screen kills with rings in hand. Green Hill
-  Act 2 has pits from X 4160 to 4760: Sonic died there twice holding 16
-  rings, at Y 732 with `f72f:f72e` at 512. Use the pit stop under Playing.
+  with the clock as it was there and no rings (seen before the Green Hill
+  boss). Prefer going back (Going back) to dying.
+- Being crushed kills with rings in hand, and so does a fall off the
+  bottom of the screen (use the pit stop under Playing). Lava does not:
+  it hurts like a badnik.
+- From Marble on, the general lists are not enough: they walk into lava
+  and under crushers. Read the zone's file.
 - Landing within a few pixels of a platform's edge at speed, the next jump
   may not register before Sonic runs off. Land slower, or back up on the
   platform first.
-- The run-and-climb list jumps blind. After the spring at X 3968 in Green
-  Hill Act 1 it jumped a step onto spikes at X 4660; hopping along passed
-  the same stretch unhurt.
+- The run-and-climb list jumps blind, and has jumped a step onto spikes.
+  Hop along where the way ahead is not known.
 - After `STATE rollback` the game can still see `b` as held, and a fresh
   `press 1 b` then does not jump: use `press 1 a` in the first list after
-  a rollback. Seen many times in Marble, and once there with no rollback.
+  a rollback. It happened once with no rollback too.
 - A `press` straight after a `press` lets every button go for a frame,
   and letting go of the jump button cuts the jump: `press 1 left+a 3;
   press 1 a 20` rises as a 3-frame hop. For a full jump whose direction
   changes on the way, hold the button with `INPUT set 1 a 1`, send the
   directions as `press` steps, and `INPUT release` after.
-- Pressed hard against a wall under an overhang, the jump button did
-  nothing (Marble Act 3, X 4981): step back a few pixels first.
+- Pressed against a wall, the jump button once did nothing: step back a
+  few pixels and jump from there.
 - `fe05:fe04` counts the act's frames from 0. Moving hazards keep time by
   it, so `WATCH` it where a jump has to be timed.
 - `GET_FRAME` right after `STATE rollback` or a load can show a black or old

@@ -64,6 +64,9 @@ What went wrong off this route:
 - A second HOPS from X 5516 slid back down the loop's ramp. The loop needs
   the run-up of call 10, with no jump.
 - In call 10, `left 150` from X 5567 rolled back to X 4777 into a badnik.
+  From the foot of the ramp (X 5486) `left 150` cleared the loop and
+  `left 70` slid back.
+- Backing up 50 frames (call 5) cleared the ramp at X 1880.
 
 ## Act 2
 
@@ -82,8 +85,9 @@ Starts at X 80; the right boundary (`f72b:f72a`) is 7871.
 | 5262 | HOPS, sent until X 7200. CLIMB here was hurt at X 5400 | X 7200 |
 | 7200 | CLIMB | `fe1f` turns `00` at X 8032, 35 rings |
 
-**The pits, X 4160 to 4760.** `f72f:f72e` is 512 here, and a fall is a
-death. The ledge ends at about X 4160. A platform (type `18`) at X 4256
+**The pits, X 4160 to 4760.** `f72f:f72e` is 512 here (768 at the
+start of the act, 512 from about X 3950), and a fall is a
+death: Sonic died twice holding 16 rings, at Y 732. The ledge ends at about X 4160. A platform (type `18`) at X 4256
 moves up and down between about Y 617 and 700; a small island of ground
 runs from about X 4400 to 4490 at Y 620; two more platforms hang at X 4576
 and 4704; land starts again at about X 4790. Spikes lie below at X 4192,
@@ -115,6 +119,10 @@ Starts at X 80; the right boundary is 10592 until the boss is beaten.
 | 7186 | HOPS again runs into breakable walls (type `3C`) at X 7504, 7568, 7600 and 7632 and stops at X 7477. Go back left of the steps at X 6997 and 7093, come forward jumping each (`press 1 right+b 30; press 1 right 300`) so that `xv` is 1536 by X 7410, then with nothing held `press 1 down 4; run 60` | X 7680, through all four |
 | 7680 | Right held; HOPS, sent until X 10153. It touches the lamppost (`fe31` becomes `04`) | X 10153 |
 | 10153 | Run right | `f7ab` turns `01` at X 10752: the boss |
+
+The lamppost touched on the way is at X 9896. After a death at the boss
+Sonic came back there with 0 rings where it had saved 29, so it makes a
+retry harder: go back with a rollback or a save instead of dying.
 
 ## The boss
 

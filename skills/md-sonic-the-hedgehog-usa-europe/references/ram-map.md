@@ -97,6 +97,7 @@ sensor.
   rows of `0x80` bytes: `0x40` of foreground, then `0x40` of background. Its
   bytes are swapped in pairs like all the rest, so the chunk the map has at
   `$A400 + n` is at offset `(a400 + n) XOR 1`.
+  Tested in Marble Act 3: SKILL.md, Playing, says how to read it.
 - `f7ad`, `f7ac`: the two chunk numbers that are loops in this act; `f7af`,
   `f7ae`: the two that are S-tubes. Green Hill and Star Light only. With the
   layout row, these say where the loops are before Sonic reaches them.
