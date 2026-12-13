@@ -66,7 +66,11 @@ Speed is how fast he walks and how high he jumps, going by the guide.
 | Leg throw | close, `right` + `r` | |
 | Uppercut | `down+l` | A normal move; the guide's anti-air. |
 
-Ken's moves are Ryu's.
+Ken's moves are Ryu's. The game's own skills menu (SKILL.md, Speed and
+button codes) lists a fourth special for both, Air Hurricane Kick, which
+the guide leaves out: presumably the spinning kick's motion during a
+jump. That menu shows any fighter's special moves by name, so it is the
+way to check the lists below.
 
 ### E. Honda
 

@@ -31,7 +31,8 @@ their moves are kept as untested leads in
 2. From a paused load, three `STEPS` lists reach the first fight as Ryu
    (Setup).
 3. `WATCH` the line under Playing, once; again after loading content.
-4. Fight in short lists that wait on the distance between the fighters,
+4. For a slower game, lower the Turbo stars on the title menu first
+   (Speed and button codes). Fight in short lists that wait on the distance between the fighters,
    each with `stop`s on a drop in health and on the opponent jumping
    (Playing).
 5. After a lost exchange, go back and try again (Going back).
@@ -175,6 +176,44 @@ dizziness and the ladder of opponents work, are in
 guide and were not tested: confirm an input in the practice room the
 first time you rely on it. Ken's moves are Ryu's.
 
+## Speed and button codes
+
+**Speed.** On the title menu, with the cursor on TURBO, `left` and `right`
+change the stars beside it, from none to four; `1c88` holds twice the
+count. Everything measured in this skill is at the three stars the game
+starts with. With no stars the game is slower, which leaves more frames
+to react in: Ryu's fireball took 82 frames rather than 48, a jump 56
+rather than 44, and he walked about 1.2 pixels a frame rather than 1.5.
+The 3-frame motions still worked. To play that way, after Setup's first
+list send `run 300; press 1 start 4; run 90`, which opens the menu (the
+stars don't change before it is open), then `press 1 left 4; run 20`
+until `1c88` is `0`, then Setup's second list. The menu was opened about
+950 frames after loading when this was tested.
+
+The game's three button codes are each the same six presses, `down`, `r`,
+`up`, `l`, `y`, `b`, at a different moment. All three were entered and
+confirmed by the byte they set.
+
+- **Mega Turbo**, on player 2's pad as the Street Fighter II logo comes
+  in, about 660 frames after loading with nothing pressed:
+  `press 2 down 4; press 2 r 4; press 2 up 4; press 2 l 4; press 2 y 4; press 2 b 4`.
+  `1c87` turns `32`, and the stars then go up to eight. The same presses
+  40 and 100 frames earlier, on the black screen after the Capcom logo,
+  did nothing: the game was not reading the pad yet.
+- **No Special Moves**, the same list on player 1's pad while the Capcom
+  logo is up, 400 frames after loading. `1c83` turns `32`, and in the
+  fight Ryu's fireball motion threw a plain punch (state `10`). Whether
+  the computer loses its special moves too was not checked. Keep clear of
+  this window when booting: the boot lists press only Start.
+- **Skills menu**, in V.S. Battle on the stage select, on player 2's pad:
+  `run 40; press 2 down 6; run 4; press 2 r 6; run 4; press 2 up 6; run 4; press 2 l 6; run 4; press 2 y 6; run 4; press 2 b 6`.
+  `1f3d` turns `10` and each fighter's special moves are listed by name
+  with ON beside them. Each player's `up` and `down` choose a move and `y`
+  or `b` turns it off or on. Pressed 4 frames each with no wait, as soon
+  as the screen opened, the code did not take. The menu is also the
+  game's own list of a fighter's special moves: for Ryu and Ken it shows
+  Fireball, Dragon Punch, Hurricane Kick and Air Hurricane Kick.
+
 ## Memory
 
 Read these with `READ_CORE_MEMORY`. Addresses are offsets into the work RAM
@@ -191,6 +230,10 @@ Player 2, or the computer's fighter, has the same bytes `200` higher:
 | `0x00C5` | 1 | `0` player select, `4` in a match, `8` continue screen, `12` player select after continuing. |
 | `0x00C6` | 1 | Stage of a match: `4` the VS screen, `6` and `8` the stage and "ROUND n", `10` the fighters can move (it stays `10` through the knockout), `12` the round's tally, `18` the win quote, `0` between. `16` showed once, after a round lost on time. |
 | `0x00B3` | 1 | `4` while the title screen is up, `0` after. |
+| `0x1C88` | 1 | Turbo speed, two for each star on the title menu: `6` is the three stars it starts with, `0` none, `16` eight. |
+| `0x1C87` | 1 | `32` once the Mega Turbo code is in, `0` before. |
+| `0x1C83` | 1 | `32` once the No Special Moves code is in, `0` before. |
+| `0x1F3D` | 1 | `10` once the V.S. Battle skills menu is open. |
 | `0x18F3` | 1 | Round timer, as two decimal digits: `0x99` is 99. On Turbo it drops one about every 36 frames. |
 | `0x0503` | 1 | Player 1's state: `0` standing or walking, `2` crouching, `4` jumping, `8` blocking, `10` a normal attack, `12` a special move, `14` hit and reeling, `16` win pose, `18` lost on time, `20` thrown or knocked down. |
 | `0x0506` | 1 | X, fraction of a pixel. |
