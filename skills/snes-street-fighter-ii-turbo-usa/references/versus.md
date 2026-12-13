@@ -52,7 +52,7 @@ Vega, M. Bison and Sagat. `up` and `down`
 switch rows and wrap. A stage is a background: the same lists played the
 same on Ryu's stage and on Zangief's, with the floor at 192 on both.
 
-The skills menu (the button code in `SKILL.md`) is entered on this same
+The skills menu (the button code in [options.md](options.md)) is entered on this same
 screen, on player 2's pad.
 
 ## Playing against a person

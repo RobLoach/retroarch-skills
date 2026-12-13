@@ -1,13 +1,56 @@
-# Street Fighter II Turbo: the other fighters' moves, not tested
+# Street Fighter II Turbo: the other fighters' moves
 
-Everything here is a summary, in this skill's own words, of what a
-player's guide to the console Street Fighter II games says about Turbo:
-only the inputs and the facts that help in a fight, as RetroPad buttons. None of it was checked in the running game,
-except the lines marked tested: Ryu's moves that were are in
-[SKILL.md](../SKILL.md#controls) instead. Treat an input here as a lead,
-confirm it in the practice room the first time you rely on it (state `12`
-at `503` means a special move came out, `10` a plain attack), and move it
-to SKILL.md once it holds.
+Two kinds of thing are here, kept apart. **Tested** is what was tried in
+the running game, in the practice room against a standing Ken, on
+`snes9x_libretro`. Everything after it is a summary, in this skill's own
+words, of what a player's guide to the console Street Fighter II games
+says about Turbo: only the inputs and the facts that help in a fight, as
+RetroPad buttons. None of that was checked, except the lines marked
+tested. Treat an untested input as a lead, confirm it in the practice
+room the first time you rely on it (state `12` at `503` means a special
+move came out, `10` a plain attack), and move it up to Tested once it
+holds. Ryu's own moves are in [SKILL.md](../SKILL.md#controls).
+
+## Tested
+
+These came out (state `12`) and hit, for a fighter on the left:
+
+| Fighter | Move | Input | Damage |
+| ------- | ---- | ----- | ------ |
+| Guile | Sonic Boom | `press 1 down+left 60; press 1 right 2; press 1 right+l 4` | 20; a projectile |
+| Guile | Flash Kick | `press 1 down 60; press 1 up 2; press 1 up+r 4`, close | 41 |
+| Balrog | Dash Punch | `press 1 down+left 60; press 1 right 2; press 1 right+l 4` | 30 |
+| Balrog | Dash Uppercut | the same with `r` | 30 |
+| Balrog | Turn Punch | `press 1 y+x+l 90`, then let go | 26 |
+| Vega | Rolling Claw | `press 1 down+left 90; press 1 right 2; press 1 right+l 4` | 50 |
+| Vega | Claw Dive | `press 1 down 90; press 1 up 2; press 1 up+r 4; until 503 == 12; run 40; until 708:707 - 508:507 <= 60; press 1 l 4` | 30 |
+| Vega | Air Suplex | the same, ending `until 708:707 - 508:507 <= 24; press 1 right+l 4` | 37, and a throw (state `20`) |
+| M. Bison | Psycho Crusher | `press 1 down+left 90; press 1 right 2; press 1 right+l 4` | 33; carries him to the far wall |
+| M. Bison | Scissor Kick | the same with `r` | 54 |
+| M. Bison | Head Stomp | `INPUT set 1 down 1`, `run 90`, `INPUT release`, `INPUT set 1 up 1`, `run 1; press 1 r 4`, `INPUT release` | 22; he lands behind the opponent |
+| Sagat | Tiger Shot | `press 1 down 4; press 1 down+right 4; press 1 right+l 4` | 23; a projectile |
+| Sagat | Ground Tiger Shot | the same with `b` or `a` | 22 |
+| Sagat | Tiger Uppercut | `press 1 right 4; press 1 down 4; press 1 down+right+l 4`, close | 44 |
+
+- **Charge time.** 60 frames was enough for Guile and Balrog and not for
+  Vega, who needed 90; M. Bison was only tried at 90.
+- **Vega's leap** goes back to the wall behind him first (X about 90
+  after 30 frames), then high across toward the opponent. The punch is
+  pressed on the way: 60 pixels short for the claw, 24 for the suplex.
+- **M. Bison's Head Stomp** did not come out of a list in five tries
+  (charges of 90 to 200 frames, `r`, `a` and `b`): he jumped or kicked.
+  A list lets go for a frame between two presses, and `INPUT` does not.
+- **Sagat's Tiger Knee was not found.** It is in the game's skills menu
+  and not in the guide. Tried, each with 4 frames a direction: `down`,
+  `down+right`, `up+right` + `a` (a plain kick); the same through `right`
+  with `r` (a jump); `down`, `down+right`, then `up+right` held by
+  `INPUT` with `r` a frame later (a jump) or with it (a plain kick); and
+  `down`, `down+right`, `right`, then `up+right` held with a kick a frame
+  later, which threw a Ground Tiger Shot.
+- The fighter numbers in the table below were all read on the player
+  select.
+
+## The guide
 
 **The guide is not reliable on directions.** Checked against the game, two
 of its three motions for Ryu were wrong: it gives the fireball as `down`,
@@ -66,8 +109,7 @@ Speed is how fast he walks and how high he jumps, going by the guide.
 | Leg throw | close, `right` + `r` | |
 | Uppercut | `down+l` | A normal move; the guide's anti-air. |
 
-Ken's moves are Ryu's. The game's own skills menu (SKILL.md, Speed and
-button codes) lists a fourth special for both, Air Hurricane Kick, which
+Ken's moves are Ryu's. The game's own skills menu ([options.md](options.md)) lists a fourth special for both, Air Hurricane Kick, which
 the guide leaves out: presumably the spinning kick's motion during a
 jump. That menu shows any fighter's special moves by name, so it is the
 way to check the lists below.
@@ -94,8 +136,8 @@ way to check the lists below.
 
 ### Guile
 
-The game's skills menu lists Sonic Boom and Flash Kick. Both tested: the
-inputs and damage are in SKILL.md.
+The game's skills menu lists Sonic Boom and Flash Kick. Both tested
+(Tested, above).
 
 | Move | Input | Notes |
 | ---- | ----- | ----- |
@@ -144,7 +186,7 @@ She has no fireball in this version.
 ### Balrog
 
 The game's skills menu lists Turn Punch, Dash Punch and Dash Uppercut.
-All three tested (SKILL.md).
+All three tested.
 
 | Move | Input | Notes |
 | ---- | ----- | ----- |
@@ -160,8 +202,8 @@ The game's skills menu lists Rolling Claw, Claw Dive and Air Suplex.
 | Move | Input | Notes |
 | ---- | ----- | ----- |
 | Rolling Claw | charge `left`, `right` + punch | Tested: 50, with a 90-frame charge. 60 frames gave a plain punch. |
-| Claw Dive | charge `down`, `up` + kick, then a direction + punch in the air | The leap came out (state `12`) on a 90-frame charge with `r`. `l` pressed four times after it, 30 to 60 frames in, hit nothing. |
-| Air Suplex | the same leap, then `right` + punch beside the opponent | Not tried. |
+| Claw Dive | charge `down`, `up` + kick, then punch in the air | Tested. |
+| Air Suplex | the same leap, then `right` + punch beside the opponent | Tested. |
 | Throw | close, `right` + `x` or `l` | |
 | Slide | `down+r` | |
 | Wall jump | as Chun-Li's | |
@@ -172,14 +214,14 @@ reach until the next round.
 ### Sagat
 
 The game's skills menu lists Tiger Shot, Ground Tiger Shot, Tiger
-Uppercut and Tiger Knee. He needs 4 frames a direction, not 3 (SKILL.md).
+Uppercut and Tiger Knee. He needs 4 frames a direction, not 3.
 
 | Move | Input | Notes |
 | ---- | ----- | ----- |
 | Tiger Shot | `down`, `down+right`, `right` + punch | Tested. A projectile. The guide: crouch under it. |
 | Ground Tiger Shot | `down`, `down+right`, `right` + kick | Tested with `b` and `a`. `r` gave a plain kick the once it was tried. The guide: jump it. |
 | Tiger Uppercut | `right`, `down`, `down+right` + punch | Tested: 44, against Ryu's Dragon Punch at 20 to 36. |
-| Tiger Knee | not found | In the game's skills menu, not in the guide. `down`, `down+right`, `up+right` + `a` gave a plain kick, and the same through `right` with `r` a plain jump. |
+| Tiger Knee | not found | See Tested. |
 | Throw | close, `right` + `x` or `l` | |
 
 ### M. Bison
@@ -190,7 +232,7 @@ The game's skills menu lists Psycho Crusher, Scissor Kick and Head Stomp.
 | ---- | ----- | ----- |
 | Psycho Crusher | charge `left`, `right` + punch | Tested: 33. He ends at the far wall, behind the opponent. |
 | Scissor Kick | charge `left`, `right` + kick | Tested: 54. |
-| Head Stomp | charge `down`, `up` + kick | Did not come out: three tries, charges of 90 and 120 frames, with `r`, `a` and `b`, gave a plain jump or a plain kick. |
+| Head Stomp | charge `down`, `up` + kick | Tested, with `INPUT` holding the directions. |
 | Throw | close, `right` + `x` or `l` | |
 | Slide | `down+r` | |
 
