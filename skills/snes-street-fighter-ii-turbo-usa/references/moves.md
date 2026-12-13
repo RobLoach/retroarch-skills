@@ -42,7 +42,7 @@ Speed is how fast he walks and how high he jumps, going by the guide.
 | ------- | ----- | ----- | --- |
 | Ryu | `0` | fast | Japanese martial artist. Fireball, Dragon Punch, spinning kick. |
 | E. Honda | `1` | slow | Japanese sumo wrestler. Flying headbutt and rapid slaps. |
-| Blanka | not read | medium | Brazilian beast-man. Rolling attacks and an electric shield. |
+| Blanka | `2` | medium | Brazilian beast-man. Rolling attacks and an electric shield. |
 | Guile | not read | medium | American soldier. Charge moves only: Sonic Boom and a flip kick. |
 | Ken | `4` | fast | American martial artist. Ryu's moves. |
 | Chun-Li | `5` | fastest | Chinese policewoman. Rapid kicks, wall jump. |

@@ -244,6 +244,13 @@ game, so check a new skill's lists against them.
 - A queued list (`queue: on`) has no limit on the whole, but each step
   keeps one: `run 600` is refused there too, so write `run 300; run 300`.
   The queue holds 64 steps and stops.
+- A queued `until` that runs out of its 540 frames ends the queue, and the
+  lists queued behind it are dropped (`discarded`); the game then pauses,
+  as it does whenever the queue runs dry. A person playing along sees it
+  freeze. Cover a wait of known length (an intermission, a round's
+  opening) with `run` steps, which cannot run out, and end on one short
+  `until`. A queued list cannot branch either: it plays what was written
+  whatever the game did meanwhile.
 - `WATCH` takes 16 labels at most, and answers in decimal where the
   skill's tables are in hex.
 - A `press` straight after a `press` lets go for a frame first, in a list

@@ -19,7 +19,9 @@ timer runs out.
 
 What was played: the boot to a fight, every button, a whole match as Ryu
 against Zangief (won 2-0), a lost match and the continue screen, and
-V.S. Battle as a practice room. Only Ryu's moves were measured. The other
+V.S. Battle as a practice room, and a V.S. match against a person
+([references/versus.md](references/versus.md)). Only Ryu's moves were
+measured. The other
 eleven fighters, the bonus stages and the four bosses were not played;
 their moves are kept as untested leads in
 [references/moves.md](references/moves.md).
@@ -126,9 +128,12 @@ unless player 2's pad is pressed, which is the place to measure a move.
 From the title menu: `press 1 start 4; run 60; press 1 down 4; run 20;
 press 1 start 4; run 200; press 1 start 4; run 30; press 2 start 4; run 120;
 press 1 start 6; until c6 == 10`, from a title menu that has been up a few
-seconds. The Starts choose TURBO, V.S. BATTLE,
-player 1's fighter, player 2's, and the stage. The last Start was dropped
-once at 4 frames; send it again if `c6` stays `0`.
+seconds. The Starts choose TURBO, V.S. BATTLE, player 1's fighter and
+player 2's, and the last one leaves the handicap and stage screen with
+what it shows: Ryu against Ken on Ryu's stage. That screen takes Start
+once `1885` is `2`, about 30 frames after it opens; one sent sooner was
+lost. Choosing fighters and a stage there, and playing a person, are in
+[references/versus.md](references/versus.md).
 
 ## Controls
 
@@ -228,7 +233,7 @@ Player 2, or the computer's fighter, has the same bytes `200` higher:
 | `0x1C8B` | 21 | `Street Fighter2 Turbo`, the signature. |
 | `0x00C4` | 1 | `0` on the title screen and its menus, `2` from the player select on. |
 | `0x00C5` | 1 | `0` player select, `4` in a match, `8` continue screen, `12` player select after continuing. |
-| `0x00C6` | 1 | Stage of a match: `4` the VS screen, `6` and `8` the stage and "ROUND n", `10` the fighters can move (it stays `10` through the knockout), `12` the round's tally, `18` the win quote, `0` between. `16` showed once, after a round lost on time. |
+| `0x00C6` | 1 | Stage of a match: `4` the VS screen, `6` and `8` the stage and "ROUND n", `10` the fighters can move (it stays `10` through the knockout), `12` the round's tally, `18` the win quote, `0` between. `16` showed twice after a round player 1 lost, once on time and once by knockout. |
 | `0x00B3` | 1 | `4` while the title screen is up, `0` after. |
 | `0x1C88` | 1 | Turbo speed, two for each star on the title menu: `6` is the three stars it starts with, `0` none, `16` eight. |
 | `0x1C87` | 1 | `32` once the Mega Turbo code is in, `0` before. |
@@ -241,14 +246,20 @@ Player 2, or the computer's fighter, has the same bytes `200` higher:
 | `0x050A` | 2 | Y: 192 on the ground, less in the air (133 ten frames into a jump). |
 | `0x0514` | 1 | Facing: `0x40` right, `0` left. |
 | `0x0530` | 1 | Health: 176 full, and `255` once knocked out. |
+| `0x058D` | 1 | Dizzy time left: 210 as the fighter turns dizzy, counting down to `0`. |
+| `0x058E` | 1 | Dizzy meter. A heavy punch added 15, and it emptied 63 frames after the hit. A second heavy punch inside that time made Ken dizzy. |
+| `0x059C` | 1 | `255` while held in a throw, from the frame the grab connects to the frame the fighter is let go (34 frames in Ryu's and Ken's throws); `0` otherwise. The thrower's own reads `1` for a moment. |
+| `0x05B3` | 1 | `1` while dizzy, `0` otherwise. Ken stood dizzy for about 195 frames with nothing pressed, in state `14`. |
 | `0x05D0` | 1 | Rounds won in this match. Counted about 240 frames after the knockout, when `c6` turns `12`. |
-| `0x05D1` | 1 | The fighter: `0` Ryu, `1` E. Honda, `4` Ken, `5` Chun-Li, `6` Zangief, `7` Dhalsim. On the player select it follows the cursor. |
+| `0x05D1` | 1 | The fighter: `0` Ryu, `1` E. Honda, `2` Blanka, `4` Ken, `5` Chun-Li, `6` Zangief, `7` Dhalsim. On the player select it follows the cursor. |
 
-The other fighters' numbers (Blanka, Guile and the four bosses) were not
-read; from the order of the six that were, Blanka is probably `2` and
-Guile `3`. Cheat codes for this game name more bytes, none of them tested here:
-`18F8` (which opponent comes next), `58D` and `5B3` (dizziness), `517`
-(a faster "hyper" mode).
+Guile's number and the four bosses' were not read as fighters. The stage
+numbers in [references/versus.md](references/versus.md) follow the same
+order, which makes Guile `3`, M. Bison `8`, Sagat `9`, Balrog `10` and
+Vega `11`, untested. The grab and dizzy bytes were found on player 2 in
+the practice room (`79c`, `78d`, `78e`, `7b3`) and the grab byte on both
+players. Cheat codes for this game name more bytes, not tested here:
+`18F8` (which opponent comes next) and `517` (a faster "hyper" mode).
 
 ## Playing
 
@@ -267,13 +278,16 @@ is a condition: `708:707 - 508:507` while player 1 is on the left.
 **Stops for every list.** Set the first to the health in the last reply
 less 4:
 
-`stop 530 < <hp1 - 4>; stop 730 > 176; stop becomes 703 == 4; stop becomes 50a != 192`
+`stop 530 < <hp1 - 4>; stop 730 > 176; stop becomes 703 == 4; stop becomes 59c == 255`
 
 The first ends the list when the fighter is hurt, the second when the
 opponent is knocked out, the third when the opponent leaves the ground,
-and the fourth when the fighter leaves it, which in a list with no jump
-means he has been grabbed (Pitfalls). Leave the fourth out of a list with
-a jump or a Dragon Punch in it.
+and the fourth when the fighter is grabbed (Pitfalls).
+
+**A dizzy opponent** (`7b3` is `1`) stands open for about three seconds:
+walk in and use the heaviest move. Two heavy punches 47 frames apart made
+Ken dizzy: `press 1 l 6; run 26; press 1 right 15; press 1 l 6`, from
+33 pixels away.
 
 **Sweep and step back.** Waits for the opponent to walk into range, sweeps
 him, and walks away while he is down:
@@ -314,8 +328,9 @@ took was from being grabbed (Pitfalls).
   a list ran through all its steps in a few frames. The signs were `st2`
   at 10 with the fighters under 30 pixels apart, and `y1` at 191 rather
   than 192; about 100 frames later `st` was 20 and 45 health was gone.
-  The `50a != 192` stop catches it, too late to escape: go back (Going
-  back) and step away instead of standing beside him.
+  `59c` is the byte that tells: `255` from the frame the grab connects.
+  The stop on it comes too late to escape: go back (Going back) and step
+  away instead of standing beside him.
 - **`until 503 == 0` after a sweep waits too long.** With `down` held the
   state goes back to 2, not 0: wait on `503 != 10`.
 - **A stop on a knockout** is `730 > 176`, not `730 == 0`: health goes
