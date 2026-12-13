@@ -77,8 +77,11 @@ lost 2-1. What it taught:
   (`previous`).
 - **Write the lists for the pad and the side.** On pad 2, starting on the
   right and facing left, Ken's fireball is
-  `press 2 down 3; press 2 down+left 3; press 2 left+y 3` and his Dragon
-  Punch `press 2 left 2; press 2 down 2; press 2 down+left+l 3`. His
+  `press 2 down 4; press 2 down+left 4; press 2 left 2; press 2 left+y 4`
+  and his Dragon Punch
+  `press 2 left 4; press 2 down 4; press 2 down+left 2; press 2 down+left+l 4`.
+  The match was played with shorter motions, which fail on some frames
+  (`SKILL.md`, Controls). His
   health is `730`, the person's `530`, and the distance
   `708:707 - 508:507`.
 - **Check the sides before every list.** A person jumps over more than

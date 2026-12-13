@@ -13,10 +13,32 @@ holds. Ryu's own moves are in [SKILL.md](../SKILL.md#controls).
 
 ## Tested
 
-These came out (state `12`) and hit, for a fighter on the left:
+These came out (state `12`) and hit, for a fighter on the left. `QCF` is
+`press 1 down 4; press 1 down+right 4; press 1 right 2;` and `CHARGE n`
+is `press 1 down+left n; press 1 right 2;`, each followed by the last
+press shown. The game's skills menu was read for all twelve fighters, and
+the move names are its own.
 
 | Fighter | Move | Input | Damage |
 | ------- | ---- | ----- | ------ |
+| E. Honda | Sumo Head-Butt | `CHARGE 60` `press 1 right+l 4` | 23 |
+| E. Honda | Super Sumo Press | `press 1 down 60; press 1 up 2; press 1 up+r 4`, close | 32 |
+| E. Honda | Hundred Hand Slap | `press 1 l 3; run 2`, nine times | not measured |
+| Blanka | Rolling Attack | `CHARGE 60` `press 1 right+l 4` | 32 |
+| Blanka | Vertical Rolling Attack | `press 1 down 60; press 1 up 2; press 1 up+r 4`, close | 25 |
+| Blanka | Electricity | `press 1 l 3; run 2`, nine times | not measured |
+| Chun-Li | Whirlwind Kick | `INPUT set 1 down 1`, `run 70`, `INPUT release`, `INPUT set 1 up 1`, `run 1; press 1 r 4`, `INPUT release` | 66; carries her 140 pixels |
+| Chun-Li | Kikoken | `press 1 left 3; press 1 down+left 3; press 1 down 3; press 1 down+right 3; press 1 right 2; press 1 right+l 4` | 22; a projectile |
+| Chun-Li | Lightning Kick | `press 1 r 3; run 2`, nine times | not measured |
+| Zangief | Spinning Clothesline | `press 1 y+x+l 4`, close | 26 |
+| Zangief | Super Double Lariat | `press 1 b+a+r 4`, close | 28 |
+| Dhalsim | Yoga Fire | `QCF` `press 1 right+l 4` | 22; a projectile |
+| Dhalsim | Yoga Flame | the Kikoken's list | 18 close; nothing from 106 pixels |
+| Dhalsim | Yoga Teleport | `press 1 right 3; press 1 down 3; press 1 down+right+y+x+l 4` | none; from 205 to 361, behind an opponent at 307 |
+| Ken | Fireball | `QCF` `press 1 right+l 4` | 22 |
+| Ken | Dragon Punch | `press 1 right 4; press 1 down 4; press 1 down+right 2; press 1 down+right+l 4`, close | 60 |
+| Ken | Hurricane Kick | `press 1 down 4; press 1 down+left 4; press 1 left 2; press 1 left+r 4` | 9 from 102 pixels; carries him 124 |
+| Ken | Air Hurricane Kick | `press 1 up+right 4; run 8;` then the Hurricane Kick's list | came out in the air; not aimed at anyone |
 | Guile | Sonic Boom | `press 1 down+left 60; press 1 right 2; press 1 right+l 4` | 20; a projectile |
 | Guile | Flash Kick | `press 1 down 60; press 1 up 2; press 1 up+r 4`, close | 41 |
 | Balrog | Dash Punch | `press 1 down+left 60; press 1 right 2; press 1 right+l 4` | 30 |
@@ -47,6 +69,20 @@ These came out (state `12`) and hit, for a fighter on the left:
   `INPUT` with `r` a frame later (a jump) or with it (a plain kick); and
   `down`, `down+right`, `right`, then `up+right` held with a kick a frame
   later, which threw a Ground Tiger Shot.
+- **Chun-Li's Whirlwind Kick** is the guide's Spinning Bird Kick. From a
+  list, charge `down` then `up` + `r` gave a jump and an air kick.
+- **Chun-Li has a fireball**, the Kikoken; the guide says she has none.
+- **Chun-Li's Air Spinning Bird Kick** is in the skills menu and was not
+  tried.
+- **Zangief's Spinning Pile Driver was not found.** Three tries at 39
+  pixels and closer: `right`, `down`, `left`, `up+l` at 3 frames each;
+  `left`, `down`, `right`, `up`, `up+y` at 2; and `left`, `down`, `right`,
+  `up+l` at 2 from closer in. The first and last gave an ordinary throw
+  (41 damage, state `10`, Ken held overhead on the ground) and the second
+  nothing.
+- **Motions fail on some frames when entered short** (3 frames a
+  direction, button on the last): Ken's fireball failed from one frame
+  and worked a frame later, and Sagat's and Dhalsim's short lists failed too. `QCF` as written worked from three frames running.
 - The fighter numbers in the table below were all read on the player
   select.
 
@@ -73,8 +109,9 @@ gives them.
 - **Mash** means press the button over and over.
 - **Close** means touching the opponent. Most throws are `right` with `x`
   or `l` from there.
-- As a `STEPS` motion, 3 frames a direction worked for Ryu:
-  `press 1 down 3; press 1 down+right 3; press 1 right+y 3`.
+- As a `STEPS` motion, give each direction 4 frames and the last one 2
+  frames before the button:
+  `press 1 down 4; press 1 down+right 4; press 1 right 2; press 1 right+y 4`.
 
 ## The fighters
 
@@ -109,18 +146,19 @@ Speed is how fast he walks and how high he jumps, going by the guide.
 | Leg throw | close, `right` + `r` | |
 | Uppercut | `down+l` | A normal move; the guide's anti-air. |
 
-Ken's moves are Ryu's. The game's own skills menu ([options.md](options.md)) lists a fourth special for both, Air Hurricane Kick, which
-the guide leaves out: presumably the spinning kick's motion during a
-jump. That menu shows any fighter's special moves by name, so it is the
+Ken's moves are Ryu's, tested as Ken (Tested, above). The game's own
+skills menu ([options.md](options.md)) lists a fourth special for both,
+Air Hurricane Kick, which the guide leaves out: the spinning kick's
+motion during a jump. That menu shows any fighter's special moves by name, so it is the
 way to check the lists below.
 
 ### E. Honda
 
 | Move | Input | Notes |
 | ---- | ----- | ----- |
-| Flying headbutt | charge `left`, `right` + punch | Open to a fireball from far off. |
-| Vertical strike | charge `down`, `up` + kick | Best close. |
-| Rapid slaps | mash `y` or `x`, then `l` | Does a lot even through a block. |
+| Sumo Head-Butt | charge `left`, `right` + punch | Tested. The guide: open to a fireball from far off. |
+| Super Sumo Press | charge `down`, `up` + kick | Tested. |
+| Hundred Hand Slap | mash a punch | Tested with `l`. |
 | Grip lock | close, `right` + `l`; mash for more | Kick buttons work too. |
 | Butt stomp, belly flop | in a forward or back jump, `down+b`, `down+a` | |
 
@@ -128,9 +166,9 @@ way to check the lists below.
 
 | Move | Input | Notes |
 | ---- | ----- | ----- |
-| Electric shield | mash a punch | Stops anyone touching him; fireballs still hit. |
-| Rolling attack | charge `left`, `right` + punch | |
-| Vertical roll | charge `down`, `up` + kick | |
+| Electricity | mash a punch | Tested with `l`. The guide: fireballs still hit him. |
+| Rolling Attack | charge `left`, `right` + punch | Tested. |
+| Vertical Rolling Attack | charge `down`, `up` + kick | Tested. |
 | Bite | close, `right` + `l`; mash for more | |
 | Double hits | close, `right` + `x` or `right` + `a` | Two hits if not blocked. |
 
@@ -151,21 +189,24 @@ The game's skills menu lists Sonic Boom and Flash Kick. Both tested
 
 | Move | Input | Notes |
 | ---- | ----- | ----- |
-| Lightning kicks | mash `b` or `a` | Cannot be started with `r`. Works crouching. |
-| Spinning Bird Kick | charge `down`, `up` + kick | Heavier kick travels further. |
+| Lightning Kick | mash a kick | Tested with `r`, which the guide says cannot start it. |
+| Whirlwind Kick | charge `down`, `up` + kick | Tested, with `INPUT` holding the directions. The guide calls it the Spinning Bird Kick. |
+| Kikoken | `left`, `down+left`, `down`, `down+right`, `right` + punch | Tested. Not in the guide. |
+| Air Spinning Bird Kick | not known | In the skills menu; not tried. |
 | Throw | close, `right` + `x` or `l` | |
 | Head stomp | in the air, `down+a` | |
 | Wall jump | jump into the wall, then press away from it | |
 | Sweep | `down+r` | |
 
-She has no fireball in this version.
+The guide says she has no fireball in this version; she has (Kikoken).
 
 ### Zangief
 
 | Move | Input | Notes |
 | ---- | ----- | ----- |
-| Spinning clothesline | all three punches | Passes through fireballs. Cannot move during it. |
-| Spinning piledriver | close, a full circle on the D-Pad + punch | The throw that took 45 from Ryu in the game. |
+| Spinning Clothesline | all three punches | Tested. The guide: passes through fireballs. |
+| Super Double Lariat | all three kicks | Tested. Not in the guide. |
+| Spinning Pile Driver | close, a full circle on the D-Pad + punch | Not found in three tries (Tested). |
 | Body slam | close, `right` or `left` + `a` | |
 | Slam | close, `right` or `left` + `x` | |
 | Other throws | close, `down+l`, `down+x`, `right+l` | |
@@ -175,9 +216,9 @@ She has no fireball in this version.
 
 | Move | Input | Notes |
 | ---- | ----- | ----- |
-| Yoga Fire | `down`, `down+right`, `right` + punch | A projectile. |
-| Yoga Flame | `left`, `down+left`, `down`, `down+right`, `right` + punch | Short range, wide. |
-| Teleport | the guide's motion is unclear | Punch or kick chooses where he reappears. |
+| Yoga Fire | `down`, `down+right`, `right` + punch | Tested. A projectile. |
+| Yoga Flame | `left`, `down+left`, `down`, `down+right`, `right` + punch | Tested. Short range. |
+| Yoga Teleport | `right`, `down`, `down+right` + all three punches | Tested: he reappears behind the opponent. Other directions and the kicks not tried. |
 | Throw | close, `right` + `x` or `l` | |
 | Long punches and kicks | `right` + `l`, `right` + a kick | Reach most of the screen. |
 | Slide | `down` + kick | Heavier kick slides further. |
@@ -214,7 +255,7 @@ reach until the next round.
 ### Sagat
 
 The game's skills menu lists Tiger Shot, Ground Tiger Shot, Tiger
-Uppercut and Tiger Knee. He needs 4 frames a direction, not 3.
+Uppercut and Tiger Knee. Enter his motions the long way (Tested).
 
 | Move | Input | Notes |
 | ---- | ----- | ----- |

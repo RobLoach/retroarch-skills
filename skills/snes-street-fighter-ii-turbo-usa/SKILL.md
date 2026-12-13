@@ -21,8 +21,8 @@ What was played: the boot to a fight, every button, a whole match as Ryu
 against Zangief (won 2-0), a lost match and the continue screen, and
 V.S. Battle as a practice room, and a V.S. match against a person
 ([references/versus.md](references/versus.md)). Only Ryu's moves were
-measured; the special moves of Guile, Balrog, Vega, Sagat and M. Bison
-were tried in the practice room. Of the one-player ladder, the first two
+measured; every other fighter's special moves were tried in the practice
+room. Of the one-player ladder, the first two
 opponents were beaten and the third was not
 ([references/ladder.md](references/ladder.md)). The bonus stages were
 not reached and no boss was fought. The moves not tried are kept as
@@ -173,14 +173,25 @@ shrinks when the victim is nearly out of health.
 | Medium kick | `a` | 27 | 24 |
 | Heavy kick | `r` | 47 | 38 |
 | Sweep | `down+r` | about 40 | 28 to 30, and a knockdown. Hits at 58 pixels or less, misses at 70. |
-| Fireball | `press 1 down 3; press 1 down+right 3; press 1 right+y 3` | 48 | 22; 5 blocked. Crosses the screen. |
-| Dragon Punch | `press 1 right 2; press 1 down 2; press 1 down+right+l 3` | about 60 | 20 to 36. Hits a jumping opponent. |
-| Spinning kick | `press 1 down 3; press 1 down+left 3; press 1 left+b 3` | about 85 | 29. Carries Ryu 69 pixels forward. |
+| Fireball | `press 1 down 4; press 1 down+right 4; press 1 right 2; press 1 right+y 4` | 48 | 22; 5 blocked. Crosses the screen. |
+| Dragon Punch | `press 1 right 4; press 1 down 4; press 1 down+right 2; press 1 down+right+l 4` | about 60 | 20 to 36. Hits a jumping opponent. |
+| Spinning kick | `press 1 down 4; press 1 down+left 4; press 1 left 2; press 1 left+b 4` | about 85 | 29. Carries Ryu 69 pixels forward. |
 | Throw | touching the opponent, `press 1 right+x 4` | about 90 | 41, taken off when the opponent lands. |
 
+**Enter a motion at 4 frames a direction, the last direction 2 frames
+before the button.** The frames and damage above were measured with
+shorter lists, 3 frames a direction and the button on the last one
+(`press 1 down 3; press 1 down+right 3; press 1 right+y 3`). Those come
+out on some frames and not others: for Ken the same list threw a plain
+punch from one frame and a fireball started a frame later. The longer
+form came out started on each of three frames running, for the fireball,
+and on two for the Dragon Punch. It takes 5 to 7 frames longer to enter.
+
 **Other fighters.** The special moves of Guile, Balrog, Vega, Sagat and
-M. Bison were tried in the practice room, and all but Sagat's Tiger Knee
-came out: the lists and damage are in
+M. Bison, and then of the other six fighters, were tried in the practice
+room. All came out but three: Sagat's Tiger Knee, Zangief's Spinning
+Pile Driver, and Chun-Li's Air Spinning Bird Kick, which was not tried.
+The lists and damage are in
 [references/moves.md](references/moves.md#tested). Three things they
 taught, for any fighter:
 
@@ -189,19 +200,21 @@ taught, for any fighter:
   `press 1 down+left 60; press 1 right 2; press 1 right+l 4` is Guile's
   Sonic Boom. With the button on the first frame of the new direction he
   threw a plain punch. `down+left` charges without walking away.
-- **Sagat needs 4 frames a direction**; the 3-frame motions that work for
-  Ryu gave him plain attacks twice.
+- **A mashed move** (E. Honda's slaps, Blanka's electricity, Chun-Li's
+  Lightning Kick) came out on the ninth of `press 1 l 3; run 2` repeated.
 - **Where a list's one-frame gap between presses spoils a move**, hold
   the directions with `INPUT` instead, which has no gap. M. Bison's Head
-  Stomp never came out of a list and did this way: `INPUT set 1 down 1`,
+  Stomp and Chun-Li's Whirlwind Kick never came out of a list and did
+  this way: `INPUT set 1 down 1`,
   `run 90`, `INPUT release`, `INPUT set 1 up 1`, `run 1; press 1 r 4`,
   `INPUT release`.
 
 The other fighters' special moves and throws, and how blocking,
 dizziness and the ladder of opponents work, are in
-[references/moves.md](references/moves.md). They come from a player's
-guide and were not tested: confirm an input in the practice room the
-first time you rely on it. Ken's moves are Ryu's.
+[references/moves.md](references/moves.md). What comes from a player's
+guide there was not tested: confirm an input in the practice room the
+first time you rely on it. Ken's moves are Ryu's, tested as Ken, and his
+heavy Dragon Punch did 60 up close.
 
 ## Speed, difficulty and button codes
 
@@ -298,7 +311,7 @@ enough for a fireball. Sweeping twice without stepping back is how Ryu got
 grabbed.
 
 **Fireball first**, from 140 pixels or more: the same list with
-`press 1 down 3; press 1 down+right 3; press 1 right+y 3; until 503 == 0;`
+`press 1 down 4; press 1 down+right 4; press 1 right 2; press 1 right+y 4; until 503 == 0;`
 after the `checkpoint`. Only one fireball is out at a time. At about 105
 pixels Zangief jumped over one and hit Ryu while he was still recovering:
 at that range leave the fireball out. A fireball finishes an opponent
@@ -306,10 +319,11 @@ with 5 health or less even if he blocks.
 
 **Anti-air**, when a list stopped on the opponent jumping (`st2` is 4):
 
-`checkpoint; until 503 == 0; until 708:707 - 508:507 <= 75; press 1 right 2; press 1 down 2; press 1 down+right+l 3; run 20; until 503 == 0; stop 530 < <hp1 - 4>; stop 730 > 176`
+`checkpoint; until 503 == 0; until 708:707 - 508:507 <= 75; press 1 right 4; press 1 down 4; press 1 down+right 2; press 1 down+right+l 4; run 20; until 503 == 0; stop 530 < <hp1 - 4>; stop 730 > 176`
 
 At 75 the Dragon Punch met Zangief in the air four times out of four, for
-20 to 36. Once more he was already landing when Ryu came free of a
+20 to 36, entered the short way (7 frames, not 14): with the longer
+motion the distance may want to be a little more. Once more he was already landing when Ryu came free of a
 fireball, and blocked it. At 50 it hit him as he landed instead, and he
 threw Ryu on the way down.
 
