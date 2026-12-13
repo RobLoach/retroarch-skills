@@ -21,8 +21,10 @@ What was played: the boot to a fight, every button, a whole match as Ryu
 against Zangief (won 2-0), a lost match and the continue screen, and
 V.S. Battle as a practice room, and a V.S. match against a person
 ([references/versus.md](references/versus.md)). Only Ryu's moves were
-measured. The other
-eleven fighters, the bonus stages and the four bosses were not played;
+measured. Of the one-player ladder, the first two opponents were beaten
+and the third was not ([references/ladder.md](references/ladder.md)). The
+other eleven fighters, the bonus stages and the four bosses were not
+played;
 their moves are kept as untested leads in
 [references/moves.md](references/moves.md).
 
@@ -114,9 +116,10 @@ player select a Start after 100 frames was lost and one after 150 taken.
 - **Player select:** the cursor starts on Ryu. `left`, `right`, `up` and
   `down` move it, and `5d1` holds the fighter under it (Memory). `start`
   chooses.
-- **Opponents:** the first was Zangief all four times (three as Ryu, one
-  as E. Honda), and the second Dhalsim the once it was reached. Read `7d1`
-  once `c5` is `4`; on the player select it holds a stale value.
+- **Opponents:** Zangief first, five times out of five (four as Ryu, one
+  as E. Honda), then Dhalsim, then Ryu, both times they were reached.
+  Read `7d1` once `c5` is `4`; on the player select it holds a stale
+  value. [references/ladder.md](references/ladder.md) has what beat each.
 - **After a match** nothing needs pressing. Won: the win quote, then the
   next opponent, and `c6` turns `10` again about 1000 frames after the
   knockout. Lost: the continue screen (`c5` is `8`); `press 1 start 4`
@@ -195,6 +198,14 @@ stars don't change before it is open), then `press 1 left 4; run 20`
 until `1c88` is `0`, then Setup's second list. The menu was opened about
 950 frames after loading when this was tested.
 
+**Difficulty.** OPTION on the title menu (`down` twice, then `start`)
+opens on DIFFICULTY, eight stars from EASY to HARD, four to start with.
+`left` and `right` change it, and `1c6f` holds the stars less one: `3` to
+start with, `0` the easiest. `left` from one star wraps round to eight,
+the hardest, so read the byte. `start` leaves for the title screen, and
+the setting holds into the fight. On the easiest the first two opponents
+fell to one list (Playing); the third did not get much easier.
+
 The game's three button codes are each the same six presses, `down`, `r`,
 `up`, `l`, `y`, `b`, at a different moment. All three were entered and
 confirmed by the byte they set.
@@ -233,9 +244,10 @@ Player 2, or the computer's fighter, has the same bytes `200` higher:
 | `0x1C8B` | 21 | `Street Fighter2 Turbo`, the signature. |
 | `0x00C4` | 1 | `0` on the title screen and its menus, `2` from the player select on. |
 | `0x00C5` | 1 | `0` player select, `4` in a match, `8` continue screen, `12` player select after continuing. |
-| `0x00C6` | 1 | Stage of a match: `4` the VS screen, `6` and `8` the stage and "ROUND n", `10` the fighters can move (it stays `10` through the knockout), `12` the round's tally, `18` the win quote, `0` between. `16` showed twice after a round player 1 lost, once on time and once by knockout. |
+| `0x00C6` | 1 | Stage of a match: `4` the VS screen, `6` and `8` the stage and "ROUND n", `10` the fighters can move (it stays `10` through the knockout), `12` the round's tally, `18` the win quote, `0` between, and `16` for a moment between rounds. |
 | `0x00B3` | 1 | `4` while the title screen is up, `0` after. |
 | `0x1C88` | 1 | Turbo speed, two for each star on the title menu: `6` is the three stars it starts with, `0` none, `16` eight. |
+| `0x1C6F` | 1 | Difficulty, the Option screen's stars less one: `3` to start with, `0` easiest, `7` hardest. |
 | `0x1C87` | 1 | `32` once the Mega Turbo code is in, `0` before. |
 | `0x1C83` | 1 | `32` once the No Special Moves code is in, `0` before. |
 | `0x1F3D` | 1 | `10` once the V.S. Battle skills menu is open. |
@@ -250,6 +262,8 @@ Player 2, or the computer's fighter, has the same bytes `200` higher:
 | `0x058E` | 1 | Dizzy meter. A heavy punch added 15, and it emptied 63 frames after the hit. A second heavy punch inside that time made Ken dizzy. |
 | `0x059C` | 1 | `255` while held in a throw, from the frame the grab connects to the frame the fighter is let go (34 frames in Ryu's and Ken's throws); `0` otherwise. The thrower's own reads `1` for a moment. |
 | `0x05B3` | 1 | `1` while dizzy, `0` otherwise. Ken stood dizzy for about 195 frames with nothing pressed, in state `14`. |
+| `0x0950` | 1 | `1` while player 2's or the computer's fireball is out, `0` otherwise. Player 1's own is somewhere else, not found. |
+| `0x0957` | 2 | That fireball's X. It appears about 46 pixels in front of the thrower and moved about 2 pixels a frame. Stale when `950` is `0`. |
 | `0x05D0` | 1 | Rounds won in this match. Counted about 240 frames after the knockout, when `c6` turns `12`. |
 | `0x05D1` | 1 | The fighter: `0` Ryu, `1` E. Honda, `2` Blanka, `4` Ken, `5` Chun-Li, `6` Zangief, `7` Dhalsim. On the player select it follows the cursor. |
 
@@ -313,6 +327,19 @@ At 75 the Dragon Punch met Zangief in the air four times out of four, for
 20 to 36. Once more he was already landing when Ryu came free of a
 fireball, and blocked it. At 50 it hit him as he landed instead, and he
 threw Ryu on the way down.
+
+**Jump in and sweep**, from 80 to 105 pixels, which is where a round
+starts:
+
+`press 1 up+right 6; run 22; press 1 r 8; until 50a == 192; press 1 down+r 4; run 3; until 503 != 10; run 30`
+
+The heavy kick lands on the way down and the sweep as Ryu touches the
+floor, for about 63 together and a knockdown; the `run 30` lets the
+opponent get up. Four of these fit one call, and one call of four won a
+round against Zangief and against Dhalsim without Ryu being touched.
+From 125 to 155 pixels put `press 1 up+right 6; run 38;` first, a jump
+with no kick. It does not work on the computer's Ryu, who jumps to meet
+it ([references/ladder.md](references/ladder.md)).
 
 **Between rounds and matches**, press nothing:
 `until c6 == 10`, sent again while it answers `waiting`. Read `w1` and
