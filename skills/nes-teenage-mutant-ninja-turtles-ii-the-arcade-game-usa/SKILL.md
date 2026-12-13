@@ -329,13 +329,15 @@ nothing hurts him: walk in and chain.
 
 ### STEPS and WATCH
 
-- A `STEPS` or `RUN_UNTIL` request runs 540 frames at most (450 at 50fps);
-  send it again while the reply says `waiting`. A queued list
-  (`queue: on`) has no such limit, only each step.
-- A `STEPS` call takes 4 `stop`s at most. Each is checked after every frame,
-  wherever it sits in the list, and ends the whole call. One already true
-  ends it at once: write `stop becomes <condition>` to wait for it to start
-  holding.
+- A `STEPS` or `RUN_UNTIL` request runs 540 frames at most (450 at 50fps).
+  A list whose `run` and `press` frames add up to more is refused. One that
+  runs out inside an `until` answers `waiting` and the step it was on: send
+  the list again from that step. A queued list (`queue: on`) has no such
+  limit, only each step.
+- A `STEPS` call takes 32 steps and 4 `stop`s at most. Each stop is checked
+  after every frame, wherever it sits in the list, and ends the whole call.
+  One already true ends it at once: write `stop becomes <condition>` to wait
+  for it to start holding.
 - Put a `checkpoint` step first. Placed after an `until`, it may never run
   when a stop fires during the `until`, and `STATE rollback` then goes to an
   older checkpoint.
@@ -354,5 +356,9 @@ nothing hurts him: walk in and chain.
 Save and load only the AI Agent save slots, 990-999, and never touch any
 other slot.
 
-Ask before calling `RESET`, `CLOSE_CONTENT`, or `WRITE_CORE_MEMORY`. These can
-lose the user's progress.
+Ask before calling `RESET`, `CLOSE_CONTENT`, or `WRITE_CORE_MEMORY`, and
+before `LOAD_CONTENT` while a game runs. These can lose the user's progress.
+
+Ask before any `OPTION set`. The options are the user's settings:
+`recording` and `streaming` send the session out, and `cheevos_hardcore`
+shuts every tool out until the user turns it off.

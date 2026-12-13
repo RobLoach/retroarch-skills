@@ -62,6 +62,12 @@ Any core that publishes a memory map with <the RAM this skill reads> works.
   without a map, at offsets that need not match the addresses here), tell
   the user and suggest one of the cores above.
 
+<Where no core for the system publishes the console's addresses (space
+`core` only, as on the Mega Drive), rewrite the two bullets above, the
+paragraph before them, `compatibility` and the first lines of Memory to say
+what the skill needs instead: which region, from where, how long, and how an
+offset here converts to a published address.>
+
 <How to get from boot to gameplay: frames to wait, buttons to press, and the
 memory value that confirms play has started.>
 
@@ -85,6 +91,10 @@ Read these with `READ_CORE_MEMORY`. Addresses are system addresses, as listed by
 <Optional: structures that don't fit a table, such as a tile map, in a short
 paragraph.>
 
+<Only what you tested goes in the table. If you kept leads you did not test,
+such as the rest of a published RAM map, link the `references/` file that
+holds them here, and say they are not tested.>
+
 ## Playing
 
 <What to `WATCH` once, so every step answers with it, and the `STEPS` lists
@@ -101,13 +111,15 @@ frames at the game's frame rate.>
 
 ### STEPS and WATCH
 
-- A `STEPS` or `RUN_UNTIL` request runs 540 frames at most (450 at 50fps);
-  send it again while the reply says `waiting`. A queued list
-  (`queue: on`) has no such limit, only each step.
-- A `STEPS` call takes 4 `stop`s at most. Each is checked after every frame,
-  wherever it sits in the list, and ends the whole call. One already true
-  ends it at once: write `stop becomes <condition>` to wait for it to start
-  holding.
+- A `STEPS` or `RUN_UNTIL` request runs 540 frames at most (450 at 50fps).
+  A list whose `run` and `press` frames add up to more is refused. One that
+  runs out inside an `until` answers `waiting` and the step it was on: send
+  the list again from that step. A queued list (`queue: on`) has no such
+  limit, only each step.
+- A `STEPS` call takes 32 steps and 4 `stop`s at most. Each stop is checked
+  after every frame, wherever it sits in the list, and ends the whole call.
+  One already true ends it at once: write `stop becomes <condition>` to wait
+  for it to start holding.
 - Put a `checkpoint` step first. Placed after an `until`, it may never run
   when a stop fires during the `until`, and `STATE rollback` then goes to an
   older checkpoint.
@@ -126,5 +138,9 @@ frames at the game's frame rate.>
 Save and load only the AI Agent save slots, 990-999, and never touch any
 other slot.
 
-Ask before calling `RESET`, `CLOSE_CONTENT`, or `WRITE_CORE_MEMORY`. These can
-lose the user's progress.
+Ask before calling `RESET`, `CLOSE_CONTENT`, or `WRITE_CORE_MEMORY`, and
+before `LOAD_CONTENT` while a game runs. These can lose the user's progress.
+
+Ask before any `OPTION set`. The options are the user's settings:
+`recording` and `streaming` send the session out, and `cheevos_hardcore`
+shuts every tool out until the user turns it off.

@@ -10,7 +10,7 @@ for state such as lives or position, and how to play it well.
 For a game without a skill, ask the assistant to create one. The
 `create-game-skill` skill has it work these out by experiment and write a new
 skill. `use-retroarch` covers RetroArch itself: finding and loading games,
-options, and its menu.
+options, save states, its menu, and what to read when something fails.
 
 ## Games
 
@@ -31,9 +31,11 @@ options, and its menu.
 ## General
 
 - [Use RetroArch](skills/use-retroarch/SKILL.md): load games from playlists,
-  change options and settings, and move through the menu.
+  change options and settings, save and load states, move through the menu,
+  and read the log when a game won't load.
 - [Create a game skill](skills/create-game-skill/SKILL.md): work out a new
-  game's controls and memory by experiment, and write its skill.
+  game's controls and memory by experiment and write its skill, or add to
+  a skill a game already has.
 
 ## Requirements
 
@@ -150,6 +152,8 @@ skills/
     SKILL.md
     assets/
       template.md         the template every game skill follows
+    references/
+      systems.md          what each system's cores publish
   use-retroarch/
     SKILL.md
 scripts/

@@ -8,7 +8,9 @@ server. To add a game:
    has it work out the controls, memory addresses and a memory signature by
    experiment, then write `skills/<name>/SKILL.md` from its
    [template](skills/create-game-skill/assets/template.md). To write one by
-   hand instead, copy the template and fill it in.
+   hand instead, copy the template and fill it in. To add to a game's
+   skill - another stage, a boss, another core - ask the assistant to
+   improve it: the same skill covers that.
 2. Read what it wrote, and test it against the real game. Check anything the
    assistant says it didn't verify. Make sure the game is in the Games list
    in `README.md`, under its system.
@@ -49,7 +51,9 @@ must match its directory.
 
 General skills that aren't about one game, such as `create-game-skill`, have no
 `metadata` map. The validator checks their `name`, `description`, `license`,
-`compatibility` and `allowed-tools`, but not `metadata`.
+`compatibility` and `allowed-tools`, but not `metadata`. What a general
+skill says of a tool should be checked against the running server, as a
+game skill's addresses are against the game.
 
 ## Frontmatter
 
@@ -80,7 +84,10 @@ metadata:
   prompt while the skill is active, separated by spaces. Copy the template's
   list: reads, input, frame stepping, and `OPTION`. Never add a tool that can
   lose progress, such as `RESET`, `WRITE_CORE_MEMORY`, `LOAD_CONTENT` or
-  `STATE`; the validator rejects them.
+  `STATE`; the validator rejects them. `OPTION` is there for `OPTION show`.
+  Its `set` can start a recording or a stream and turn on achievements
+  hardcore mode, so the shared Ask first text has the assistant ask before
+  any `OPTION set`.
 - `metadata.game`: the exact No-Intro name.
 - `metadata.system`: the libretro-database system name, such as
   `Nintendo - Super Nintendo Entertainment System`.
@@ -111,6 +118,11 @@ Keep every value on one line. The validator does not parse multi-line YAML.
 - **Verify everything in the running game.** Test each memory address with
   `READ_CORE_MEMORY` or `WATCH`, and test each input sequence with `PRESS`,
   `INPUT` or `STEPS`. Don't copy RAM maps without checking them.
+- **Keep what you didn't test apart.** `SKILL.md` and its tables hold only
+  what was tested. Leads worth keeping, such as the rest of a published
+  RAM map or a walkthrough's tips, go in a `references/` file that says at
+  its top where they came from and that they are not tested. `SKILL.md`
+  links it, with a line to confirm a value the first time it is relied on.
 - **Play in lists.** `WATCH` the bytes a step needs once, and give the common
   moves as `STEPS` lists - approach, jump and land in one call, with a `stop`
   for a death - rather than a read and a press per call.
@@ -126,11 +138,16 @@ Keep every value on one line. The validator does not parse multi-line YAML.
 - **Test it as a newcomer.** Have an assistant with no other notes play a
   stretch from the skill alone. It finds the instructions that only made
   sense to whoever wrote them.
-- **Mark destructive steps.** `RESET`, `CLOSE_CONTENT`, and
-  `WRITE_CORE_MEMORY` can lose the player's progress. Tell the assistant to ask
-  first.
+- **Mark destructive steps.** `RESET`, `CLOSE_CONTENT`,
+  `WRITE_CORE_MEMORY`, and `LOAD_CONTENT` over a running game can lose the
+  player's progress. Tell the assistant to ask first, and to ask before
+  anything in the game that writes its battery save.
 - **Start with a Quick start.** The first calls, in order: confirm the game,
   reach play, `WATCH`, and the shape of a stretch of play.
+- **Start small.** A skill is ready to share once it confirms the game,
+  reaches play from a paused load, lists the controls and the memory an
+  assistant plays by, and plays a first stretch with a stop on a death.
+  Routes, bosses and later stages can follow, each in its own reference.
 - **Keep it short.** Keep `SKILL.md` under about 500 lines. Put long material
   used only sometimes, such as full level routes, in `references/` next to it
   and link to it; the assistant reads it only when it needs it. For a game

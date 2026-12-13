@@ -1,6 +1,6 @@
 ---
 name: create-game-skill
-description: Creates a new game skill by working out a game's controls and memory addresses through experiment in RetroArch's MCP server. Use only when the user explicitly asks to create or learn a skill for a game.
+description: Creates a new game skill, or adds to an existing one, by working out a game's controls and memory addresses through experiment in RetroArch's MCP server. Use only when the user explicitly asks to create, learn, improve or extend a skill for a game.
 license: MIT
 compatibility: Requires RetroArch with the MCP server enabled, added to the client as "retroarch", and a core that publishes a memory map.
 allowed-tools: mcp__retroarch__GET_STATUS mcp__retroarch__GET_MEMORY_MAP mcp__retroarch__READ_CORE_MEMORY mcp__retroarch__RUN_FRAMES mcp__retroarch__PRESS mcp__retroarch__INPUT mcp__retroarch__LIST_CORES mcp__retroarch__LIST_PLAYLISTS mcp__retroarch__GET_PLAYLIST mcp__retroarch__WATCH mcp__retroarch__RUN_UNTIL mcp__retroarch__STEPS mcp__retroarch__GET_FRAME mcp__retroarch__OPTION
@@ -9,39 +9,89 @@ allowed-tools: mcp__retroarch__GET_STATUS mcp__retroarch__GET_MEMORY_MAP mcp__re
 # Create a game skill
 
 Work out how to play the loaded game by experiment, then record what you
-verified as a new game skill.
+verified as a new game skill. The same method adds to a skill a game
+already has: read Extend a skill first.
 
 ## Before starting
 
-1. Call `GET_STATUS`. If a skill already covers the game, tell the user and
-   offer to improve it instead. If nothing is loaded, `LOAD_CONTENT` with
-   `paused` on, so nothing runs before the first step; RAM can read `FF`
-   until a frame has run.
-2. Save and load only the AI Agent save slots, 990-999, and never touch any
-   other slot. Keep a title-screen save in one of them, so you can return
-   without a reset. Ask before `RESET`, `CLOSE_CONTENT`, or `WRITE_CORE_MEMORY`.
-3. Call `GET_MEMORY_MAP`. Each region has `start` and `length`, plus `kind`
-   (`system`, `save` or `other`), `access` (`rw` or `ro`) and `space`.
+1. Call `GET_STATUS`. A game skill is named for its system and No-Intro
+   name (`nes-super-mario-bros-world`): if one covers this game, tell the
+   user and offer to add to it instead (Extend a skill). A skill for
+   another region or revision is a different skill, but its addresses are
+   leads worth testing first.
+2. If nothing is loaded, find the game with `GET_PLAYLIST` and `search`,
+   and `LOAD_CONTENT` with `paused` on, so nothing runs before the first
+   step; RAM can read `FF` until a frame has run.
+3. A game that was already running is the user's session, and the
+   experiments below end in rollbacks and loads that lose their place.
+   Before the first one, save it to an AI Agent slot and tell the user
+   which, or ask whether to start from a reset.
+4. Save and load only the AI Agent save slots, 990-999, and never touch any
+   other slot. Every session on this game and core shares them, and a save
+   replaces what an earlier one left. Each is a file,
+   `<content>.state<slot>` under `OPTION show savestate_directory` (in a
+   folder for the core, where the user sorts them so), with a `.png` of
+   the moment beside it where RetroArch kept one: if you can read files,
+   look before choosing a slot. Keep a title-screen save in one, so you
+   can return without a reset.
+5. Ask before `RESET`, `CLOSE_CONTENT` or `WRITE_CORE_MEMORY`, before any
+   `OPTION set`, and before `LOAD_CONTENT` while a game runs, which trying
+   another core is.
+6. Call `GET_MEMORY_MAP`. Each region has `start` and `length`, plus `kind`
+   (`system`, `save` or `other`), `access` (`rw` or `ro`), `order` and
+   `space`.
    - Regions with an empty `space` are the console's own addresses, the
      ones published RAM maps and cheat codes use. Prefer a core with these.
    - A core with no map lists the RAM it hands over in space `core`: system
      RAM from `0`, save RAM straight after. Reads work, but an address is an
      offset into that RAM, not the console's address, and can differ from
      another core's. Tell the user, and suggest a core from
-     `LIST_CORES <content path>` that publishes a map.
-   - Each region also has an `order`. On a console whose CPU is
-     big-endian, `little` there means the core keeps each 16-bit word in
-     the host's byte order, so the two bytes of every pair read swapped:
-     the byte a published map has at `$xxxx` is at `xxxx XOR 1`, and a word
-     at an even address has its high byte one above its low. The Mega Drive
-     cores (`genesis_plus_gx_libretro`, `picodrive_libretro`,
-     `blastem_libretro`) all do this, in space `core`. A known text marker
-     shows it at once: Sega games keep `init` at `$FFFC`, which reads
-     `6E 69 74 69`, "niti". Write the skill's addresses as the offsets that
-     read correctly, say how they convert, and give words as `high:low`.
+     `LIST_CORES <content path>` that publishes a map. Where no core for
+     the system has one, write the skill in those offsets and say so.
+   - `order` is the byte order the core keeps the RAM in. `little` on a
+     console whose CPU is big-endian means the two bytes of every pair
+     read swapped.
    - An error saying the core has no map and hands over no RAM means memory
-     can't be read at all with that core. Some cores `LIST_CORES` offers do
-     this (`jgenesis_libretro` for NES); suggest another.
+     can't be read at all with that core; suggest another.
+
+   [references/systems.md](references/systems.md) has what earlier skills
+   found on each system: which cores publish what, the Mega Drive's swapped
+   bytes, file headers. Read your system's part, and add to it.
+7. Start the skill's file now (Write as you go).
+
+## Write as you go
+
+Create the skill's directory and `SKILL.md` from the
+[template](assets/template.md) as soon as the game is confirmed, and add
+each address, timing and list when it passes its second test, not at the
+end. A session this long has its early turns summarized away, and an
+address that was only in the conversation goes with them. The file is what
+the rest of the session, and the next one, can rely on.
+
+Keep leads you have not tested out of its tables. They go in a
+`references/` file that says so (Write the skill) until they are tested.
+
+## How far to go
+
+A skill is ready to hand over once an assistant with nothing else can do
+all of these from it:
+
+- **Confirm the game:** a signature that held in every mode, and the CRC
+  where the file could be read.
+- **Reach play:** one list from a paused load, replayed from a fresh load.
+- **Controls:** every RetroPad button pressed, and what each did.
+- **Memory:** the player's position, the byte that tells in control from
+  hurt or dead, lives or health, and the mode that tells the title, play
+  and the screens between apart, each confirmed twice.
+- **Play a first stretch** (a level's opening, a first battle) from lists
+  with a stop on a death, and go back after one.
+
+Do that much first, replay it from the written skill alone (Write the
+skill), and tell the user where it stands. Then go on as far as the user
+asked - a whole level's route, a boss, the next stage - one stage at a
+time, each in its own reference file. `SKILL.md` stays under 500 lines:
+when a new section would pass that, move the one least often needed to
+`references/`.
 
 ## Gather leads
 
@@ -64,10 +114,23 @@ Treat these as guesses until tested in the game.
 
 ## Find state by experiment
 
-`STATE checkpoint`, read a small range, change one thing, read again,
-compare. `STATE rollback` to repeat; neither touches a save slot. `WATCH` the
-bytes you suspect, so every `RUN_FRAMES`, `PRESS` and `STEPS` answers with
-them.
+Checkpoint, read a small range, change one thing, read again, compare,
+and roll back to repeat. `WATCH` the bytes you suspect, so every
+`RUN_FRAMES`, `PRESS` and `STEPS` answers with them.
+
+**Going back.** None of these touches a save slot:
+
+- `STATE checkpoint` keeps one state in memory until the content closes,
+  and `STATE rollback` returns to it. A `checkpoint` step at the start of
+  a `STEPS` list is the same, without a call of its own. A new checkpoint
+  replaces the last.
+- With rewind on (`OPTION show rewind`), `STATE rewind <seconds>` undoes a
+  death. Don't turn rewind on yourself.
+
+Save to an AI Agent slot only for a point to come back to after the
+content closes, or in another session.
+
+**What to look for:**
 
 - **Position:** hold a direction for a known number of frames. X grows by about
   speed times frames, and a page byte nearby usually counts each 256.
@@ -89,12 +152,11 @@ them.
   Check how many cells the player collides with: Sonic in his special
   stage takes up 2 by 2, so a gap one cell wide is a wall to him.
 - **Video memory:** some cores also map the console's video memory, in
-  regions with a `space` such as `OAM` or `PPUOAM` (sprites), `NTARAM` or
-  `PPUNTA` (the NES tile map) and `PALRAM` or `PPUPAL`. The sprite table
-  gives on-screen positions, which helps find the matching bytes in RAM.
-  These addresses and names differ between cores (`fceumm_libretro` puts
-  the NES palette at `0x80003000`, `nestopia_libretro` at `0x80003F00`), so
-  use them as leads; a skill that relies on one must name the core.
+  regions with a `space` such as `OAM` (sprites). The sprite table gives
+  on-screen positions, which helps find the matching bytes in RAM. These
+  addresses and names differ between cores
+  ([systems.md](references/systems.md)), so use them as leads; a skill
+  that relies on one must name the core.
 - **Signature** for Confirm the game: bytes that are the same in every mode.
   Read all of RAM - a read runs on across regions, and says `truncated` where
   memory ends - soon after loading, on the title screen, in the demo, and in
@@ -102,15 +164,17 @@ them.
   Keep the bytes that never change and aren't `00` or `FF`. Prefer a warm-boot
   marker (Super Mario Bros. keeps `A5` at `0x07FF`) or code the game copies
   into RAM (Kirby's Adventure keeps a routine at `0x0029`). Skip sprite tables
-  and the stack, and check that another game's RAM doesn't match.
+  and the stack. A marker can belong to the publisher or the engine rather
+  than the game: Sonic The Hedgehog 2 keeps the first game's `init`, so
+  that skill also checks a byte of the sound driver. Pair such a marker
+  with a byte only this game sets, and read the same addresses in a
+  sequel, or another game from the same maker, if the playlists have one.
+  Say from when the bytes hold: many are still `00` or `FF` for the first
+  frames after loading.
 - **CRC** for the CRC check: if you can read the ROM file, compute its CRC32
-  after any header (16 bytes for `.nes`) and compare it with the No-Intro
-  entry in libretro-database, which settles the exact revision.
-
-- **Going back:** with rewind on (`OPTION show rewind`), `STATE rewind
-  <seconds>` undoes a death; don't turn it on yourself. Otherwise, and to
-  repeat an experiment from one exact point, `checkpoint` and
-  `STATE rollback`.
+  after any header ([systems.md](references/systems.md)) and compare it
+  with the No-Intro entry in libretro-database, which settles the exact
+  revision.
 
 Rules:
 
@@ -124,7 +188,9 @@ Rules:
   `STATE rollback` or load it still shows the screen from before, until a
   frame runs (`RUN_FRAMES 1`).
 - `WATCH` is cleared when content closes, which loading other content or
-  another core does. Set it again after.
+  another core does. Set it again after. A state load does not clear it:
+  labels from earlier in the session still count toward the 16 it takes,
+  so turn off the ones you no longer need (`<label> off`).
 - Save only when nothing is about to hit the player. A save taken mid-collision
   reloads straight into a death.
 
@@ -137,9 +203,13 @@ Rules:
 - Record the common moves as `STEPS` lists, such as approach, jump and land
   in one call, and how much momentum carries after a walk: a skill that
   plays in lists takes a fraction of the calls.
-- Measure in frames, and note the frame rate (60 NTSC, 50 PAL): a short versus
-  full jump, walk and run speed in pixels per frame, how far momentum carries
-  after release, and how long input is ignored after boot or a transition.
+- Measure in frames, and note the frame rate (60 NTSC, 50 PAL): walk and
+  run speed in pixels per frame, how far momentum carries after release,
+  and how long input is ignored after boot or a transition.
+- Measure the jump as a table, a row for each count of frames the button
+  is held: how high it rises, how long it is in the air, how far it
+  carries. Sonic's rises 39 pixels on 1 frame and 100 on 13 or more, and
+  the rows between are what clear a low ceiling or land short of a hazard.
 - For each common hazard, find a pattern that works and record the numbers,
   such as the gap to an enemy at which a jump clears it.
 - End a move on what the game reports, not a guess at frames:
@@ -151,8 +221,7 @@ Rules:
   first's value less the second's, signed. `until 485 - 47e <= 32` walks in
   until an enemy at `485` is 32 or less to the right of a player at `47e`,
   however both move. Record the common distances this way in the skill.
-- Start each experiment with a `checkpoint` step and `STATE rollback` to
-  repeat it; neither touches a save slot.
+- Start each experiment with a `checkpoint` step (Going back).
 - Once a stretch plays reliably, queue it (`queue: on`): the game plays on
   while the next list is written. The next reply says how a queued list
   ended (`previous`), and a queued call after a stop drops its own steps.
@@ -162,13 +231,21 @@ Rules:
 Learned the hard way while writing the TMNT II and Sonic skills; they apply to any
 game, so check a new skill's lists against them.
 
-- A `STEPS` call takes 4 `stop`s at most, and runs 540 frames at most in
-  total: a `run 300` and eight `press ... 10; run 30` pairs don't fit one
-  call.
-- A list cut short at 540 frames answers `waiting`, and whatever is sent
-  next then starts some frames early. Where timing matters, wait on what
-  the game reports (`until f781:f780 == 448`), not on a count of frames
-  (`run 440`), and give a long wait a call of its own.
+- A `STEPS` call takes 32 steps and 4 `stop`s at most, and runs 540 frames
+  at most in total (nine seconds: 450 at 50fps). `run` and `press` frames
+  that add up to more are refused outright: a `run 300` and eight
+  `press ... 10; run 30` pairs don't fit one call.
+- A list that runs out of frames inside an `until` answers `waiting` and
+  the step it was on (`STEP 4`); the steps after it did not run, so send
+  the list again from that one. Whatever is sent next then starts some
+  frames early. Where timing matters, wait on what the game reports
+  (`until f781:f780 == 448`), not on a count of frames (`run 440`), and
+  give a long wait a call of its own.
+- A queued list (`queue: on`) has no limit on the whole, but each step
+  keeps one: `run 600` is refused there too, so write `run 300; run 300`.
+  The queue holds 64 steps and stops.
+- `WATCH` takes 16 labels at most, and answers in decimal where the
+  skill's tables are in hex.
 - A `press` straight after a `press` lets go for a frame first, in a list
   or across two calls, so `press 1 right 22; press 1 right 10` is 33
   frames with a gap, not 32 held. To hold a button without a gap, give
@@ -202,14 +279,22 @@ game, so check a new skill's lists against them.
 
 ## Write the skill
 
-Follow the [template](assets/template.md), and in the repository also
-`CONTRIBUTING.md`: frontmatter with `name`, `description`, `license`,
-`compatibility` and `allowed-tools` (copy the last three from the template),
-and `metadata` (`game`, `system`, `cores`, optional `crc32`), then the
-sections Quick start, Confirm the game, Setup, Controls, Memory, Playing,
-Pitfalls and Ask first. Keep the template's shared text word for word: the
-Confirm the game bullets, Ask first, STEPS and WATCH, and Going back.
+Follow the [template](assets/template.md): frontmatter with `name`,
+`description`, `license`, `compatibility` and `allowed-tools` (copy the
+last three from the template), and `metadata` (`game`, `system`, `cores`,
+optional `crc32`), then the sections Quick start, Confirm the game, Setup,
+Controls, Memory, Playing, Pitfalls and Ask first. In the repository,
+`CONTRIBUTING.md` has the same rules at more length.
 
+- Keep the template's shared text word for word: the Confirm the game
+  bullets, Ask first, STEPS and WATCH, and Going back. A game skill is
+  used without this one loaded, so also copy into its Pitfalls the points
+  above that its own lists run into.
+- The template assumes a core that publishes the console's addresses.
+  Where none does, rewrite `compatibility`, Setup's "Check the memory" and
+  the first lines of Memory to say what the skill needs instead: which
+  region, in which space, and how an offset converts to a published
+  address. The Sonic The Hedgehog skill is the example.
 - Name the directory, and the `name` field, with the system's code, a `-`, and
   the slug of the game's No-Intro name, such as `nes-super-mario-bros-world`.
   Common codes: `nes`, `snes`, `n64`, `gb`, `gbc`, `gba`, `nds`, `md`, `sms`,
@@ -217,11 +302,24 @@ Confirm the game bullets, Ask first, STEPS and WATCH, and Going back.
   `scripts/validate.py`; add one for a new system. Write the skill to
   `skills/<name>/` when working in the repository, otherwise to
   `~/.claude/skills/<name>/`.
-- Include only what you verified. Tell the user what you didn't test, rather
-  than guessing in the skill.
-- Keep `SKILL.md` to what every session needs. Put long material used only
-  sometimes - a full level route, a warp table - in `references/` beside it
-  and link it; the assistant reads it only when it gets there.
+- `SKILL.md` holds only what you tested. Leads you did not get to - the
+  rest of a published RAM map, a walkthrough's tips - can be kept, but in
+  a `references/` file that says at its top where they came from and that
+  they are not tested, as the Sonic skill's `ram-map.md` does. Link it
+  from `SKILL.md` with a line to confirm a value the first time it is
+  relied on, move each one into the tables once it is, and tell the user
+  what you didn't test.
+- Give controls as RetroPad names (`a`, `b`, `start`, `right+a`), not the
+  console's own button labels, and timings in frames.
+- Keep `SKILL.md` to what every session needs, under 500 lines. Put long
+  material used only sometimes - a full level route, a warp table - in
+  `references/` beside it and link it; the assistant reads it only when
+  it gets there. For a game in stages, give each its own file, numbered
+  in the order they are played and named as the game calls them
+  (`references/zone-1.md`, `world-2.md`), covering all of that stage's
+  acts and its boss, with what was tested apart from what was only read
+  elsewhere. Every file in `references/` needs a link from `SKILL.md`.
+- Never include a ROM or a link to one.
 - In the repository, add the game to the Games list in `README.md`, under a
   `###` heading with its `metadata.system` name, in alphabetical order. Link
   the No-Intro name to the new `SKILL.md`.
@@ -232,9 +330,41 @@ Confirm the game bullets, Ask first, STEPS and WATCH, and Going back.
   Plus GX does, so a button code failed there until the game's held-button
   byte showed the mapping; boot takes a different number of frames; and a
   route's exact numbers held on one other core and not on the next. Save
-  states don't cross cores, so start each from a boot.
+  states don't cross cores, so start each from a boot, and ask before
+  loading another core over a game (Before starting).
 - Before calling it done, play a stretch following only the written skill,
   as an assistant without your notes would, and fix whatever it had you
   guess.
 - Tell the user how many screenshots you took, and which AI Agent save
-  slots hold your saves.
+  slots hold your saves and what each holds.
+
+## Extend a skill
+
+For a game that has a skill: a new stage, a boss, a better route, another
+core, or a correction.
+
+1. Read its `SKILL.md`, and the reference file for the part you are adding
+   to. Confirm the game by its own steps, on a core it names.
+2. Check before building on it. Replay its start list and one stretch it
+   covers. Where a number fails, find out why before changing it: another
+   core, another revision of the ROM, or a mistake. Fix a mistake; record
+   a difference between cores beside the number, naming the core.
+3. Work as for a new skill, from Find state by experiment on, and write
+   as you go. A skill's untested leads (a `references/` file marked not
+   tested) are the first things to try.
+4. Put each finding where it will be read:
+   - A new stage goes in its own reference file, or the one the stage
+     has.
+   - Something every session needs - a new address, a move, a pitfall -
+     goes in `SKILL.md`. If that would pass 500 lines, move its least
+     used section to `references/` and link it.
+   - A lead that is now tested moves out of the not-tested file and into
+     the tables.
+5. Update what the skill says of itself: the summary of what was played
+   and what was not, `metadata.cores` if you tested another, and the
+   links to any new file.
+6. Leave the shared text alone. To change it, change the template and
+   every game skill together, which the validator checks.
+7. Finish as for a new skill: replay the new part from the written skill
+   alone, run the validator, and tell the user what changed, what you
+   didn't test, and which save slots you used.

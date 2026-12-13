@@ -125,8 +125,6 @@ Watched values come back in decimal, while this table is in hex.
 | `0x0134` | 11 | ROM header title, `POKEMON RED` |
 | `0xFF80` | 10 | `3E C3 E0 46 3E 28 3D 20 FD C9`, a routine the game copies to HRAM about 600 frames after power-on and keeps |
 | `0xD35E` | 1 | Map: `00` Pallet Town, `0C` Route 1, `25` Red's house 1F, `26` Red's room, `28` Oak's lab |
-| `0xD368`, `0xD369` | 1, 1 | † Current map's height and width, in 2×2-tile blocks (twice that in tiles) |
-| `0xD700` | 1 | † `00` walking, `01` biking, `02` surfing. The 16 frames per tile are for walking |
 | `0xD361`, `0xD362` | 1, 1 | Player Y, X in tiles, within the current map |
 | `0xC109` | 1 | Facing: `00` down, `04` up, `08` left, `0C` right |
 | `0xCD6B` | 1 | Input ignored while nonzero (`FC`, `FF` in cutscenes and door transitions). Wait for `00` before walking |
@@ -135,8 +133,6 @@ Watched values come back in decimal, while this table is in hex.
 | `0xC4F2` | 1 | `EE` while a text box shows the ▼ "press A" arrow. Not every box has one: the last box of a conversation waits for A with no arrow |
 | `0xC3A0` | 1 | `79` while the main menu (or another box at the top left) is drawn |
 | `0xCC26` | 1 | Cursor in the current menu, 0 at the top. In the move list it starts at 1 |
-| `0xCC28` | 1 | † Index of the last item in the current menu |
-| `0xCC36` | 1 | † Scroll offset in the bag, PC and shop lists: the item under the cursor is `0xCC26` plus this |
 | `0xD355` | 1 | Options: low bits text speed (`01` fast, `03` medium, `05` slow), bit 7 battle animation off |
 | `0xD158` | 11 | Player name, `50`-terminated (`91 84 83 50` = RED) |
 | `0xD34A` | 11 | Rival name |
@@ -147,39 +143,13 @@ Watched values come back in decimal, while this table is in hex.
 | `0xD164` | 6 | Party species, `FF` after the last |
 | `0xD16B` | 44 each | Party Pokémon, 6 slots `0x2C` apart. Offsets: `+0x00` species, `+0x01` HP (2, big-endian), `+0x08` moves (4), `+0x0E` experience (3), `+0x1D` PP (4), `+0x21` level, `+0x22` max HP (2) |
 | `0xD2B5` | 11 each | Party nicknames |
-| `0xD16F` | 1 | † Party slot 1 status (`+0x04` in each slot): bits 0-2 sleep turns, bit 3 poison, bit 4 burn, bit 5 freeze, bit 6 paralysis. `00` is healthy |
-| `0xD170` | 2 | † Party slot 1 types (`+0x05`, `+0x06`) |
-| `0xD18F` | 8 | † Party slot 1 stats (`+0x24`), 2 bytes each, big-endian: Attack, Defense, Speed, Special |
-| `0xD356` | 1 | † Badges, one bit each from bit 0 (Boulder) to bit 7 (Earth) |
-| `0xD2F7`, `0xD30A` | 19, 19 | † Pokédex owned and seen, one bit per Pokédex number from bit 0 of the first byte |
-| `0xD0DB` | 1 | † Repel steps left |
-| `0xD53A` | 1 | † Number of items in the PC |
-| `0xDA80` | 1 | † Number of Pokémon in the current box |
-| `0xC204` + `0x10` × n | 2 | † Sprite n's Y, X on the grid plus 4 (`0xC204` - 4 = player Y). Sprite 0 is the player; use it to find NPCs on the map |
 | `0xD057` | 1 | Battle: `00` none, `01` wild, `02` trainer |
-| `0xD05A` | 1 | † Battle type: `00` normal, `01` Old Man's catching demo, `02` Safari Zone (no FIGHT) |
-| `0xCC2F` | 1 | † Party index (0-5) of your Pokémon in battle: read that slot's HP rather than `0xD015` |
 | `0xD014` | 1 | Your Pokémon in battle: species |
 | `0xD015` | 2 | Its HP, big-endian. Stale after the battle, even after healing; the party slot's HP updates live in battle too, so prefer it |
-| `0xD018` | 1 | † Its status, same bits as the party's |
 | `0xD01C` | 4 | Its moves |
-| `0xD022` | 1 | † Its level |
-| `0xD023` | 2 | † Its max HP, big-endian |
-| `0xD02D` | 4 | † Its PP |
-| `0xCD1A` | 6 | † Its stat stages: Attack, Defense, Speed, Special, Accuracy, Evasion. `07` is neutral, `01` to `0D` the range |
 | `0xCFE5` | 1 | Enemy species |
 | `0xCFE6` | 2 | Enemy HP, big-endian |
-| `0xCFF4` | 2 | † Enemy max HP, big-endian |
-| `0xCFE9` | 1 | † Enemy status, same bits as the party's |
-| `0xCFEA` | 2 | † Enemy types |
-| `0xCFED` | 4 | † Enemy moves |
 | `0xCFF3` | 1 | Enemy level |
-| `0xCFFE` | 4 | † Enemy PP |
-| `0xCD2E` | 6 | † Enemy stat stages, as at `0xCD1A` |
-| `0xD89C` | 1 | † Enemy trainer's party size; species follow at `0xD89D`, `FF` after the last |
-| `0xD8A4` | 44 each | † Enemy trainer's party, laid out like yours (same offsets) |
-| `0xD887` | 1 | † Wild encounter rate on this map, `00` for none |
-| `0xD888` | 2 each | † Wild encounter table: level and species, 10 slots, commonest first |
 | `0xC4C0` | 1 | `7C` while the battle menu (FIGHT, PKMN, ITEM, RUN) is up |
 | `0xC4C1`, `0xC4C7`, `0xC4E9`, `0xC4EF` | 1 each | `ED` where the battle menu cursor is: FIGHT, PKMN, ITEM, RUN |
 
@@ -194,10 +164,14 @@ Species and item numbers are the game's internal IDs, not Pokédex numbers:
 - [Maps](references/maps.md), with their sizes
 - [Types](references/types.md) and the type chart
 
-Rows marked † come from a community memory map and the pokered
-disassembly's symbols, and haven't
-been tested with this skill yet; check them against `GET_FRAME` before
-relying on them.
+**Not tested.** More addresses from a community memory map and the pokered
+disassembly's symbols - status, types, stats, PP, badges, the Pokédex, the
+enemy trainer's party, wild encounter tables - are in
+[references/untested.md](references/untested.md), with the menus this
+skill hasn't played through: catching, switching, items, the Pokémon
+Center and the Mart. None of it was checked in the game. Read it before
+doing any of those, check a value against `GET_FRAME` the first time you
+rely on it, and move it here once it holds.
 
 Two-byte values watch as `high:low`: `ehp cfe6:cfe7`, `hp d16c:d16d`.
 
@@ -272,49 +246,19 @@ new battle starts with the cursor on FIGHT.
   and a trainer's prize money come first. A level-up changes the party slot's
   level and max HP.
 
-**Choosing a move.** Read the enemy's types at `0xCFEA` and your moves at
-`0xD01C`, then look both up: [moves](references/moves.md) gives each move's
-type and power, [types](references/types.md) what it does against the
-enemy. Skip moves with 0 PP at `0xD02D`.
+**Choosing a move.** Read your moves at `0xD01C` and look them up:
+[moves](references/moves.md) gives each move's type and power, and
+[types](references/types.md) what it does against the enemy's types. The
+enemy's types (`0xCFEA`, 2 bytes) and your PP (`0xD02D`, 4 bytes, to skip
+a move with none left) are untested addresses from
+[untested.md](references/untested.md): check them against the screen the
+first time.
 
 **Checkpoints.** Start the call before a trainer or gym battle with a
 `checkpoint` step; after a loss, `STATE rollback`, heal and try again. Save
 to slots 990-999 after each badge.
 
-### Not yet tested (†)
-
-These follow the game's menus but haven't been played through with this
-skill. Check each step with `GET_FRAME` the first time.
-
-- **Battle menu.** FIGHT and PKMN are on the top row, ITEM and RUN below.
-  From FIGHT, `right` is PKMN and `down` is ITEM; the `0xC4C1` row above shows
-  where the cursor is.
-- **Catch.** Wild battles only. Weaken the enemy, ideally put it to sleep or
-  paralyse it, then ITEM, move to a Poké Ball (`04`) in the list, and A. The
-  item under the cursor is `0xCC26` plus `0xCC36`. Keep pressing A with
-  `stop d057 == 0`; `b` declines the nickname. A new species also shows its
-  Pokédex page. `0xD163` grows by one, or `0xDA80` when the party is full.
-- **Switch.** PKMN opens the party list with `0xCC26` on the party slot.
-  A, then A on SWITCH. The enemy then gets a free turn, and `0xCC2F` shows the
-  new slot.
-- **Heal with an item.** ITEM, the Potion, then the Pokémon in the party list.
-  Uses the turn.
-- **Pokémon Center.** Stand in front of the counter below the nurse, face up
-  and press A: the counter is between you. A again for YES, then keep pressing
-  A with `stop cfc4 == 0`. It heals the party and sets `0xD719`, where a loss
-  returns you.
-- **Mart.** Talk to the clerk across the counter: BUY, pick from the list,
-  `up` and `down` set the quantity, A, then YES. Money at `0xD347` drops.
-- **A loss.** When the whole party faints you lose half your money and wake
-  at the last Pokémon Center you used (`0xD719`), healed. `0xD057` goes to
-  `00` and `0xD35E` to that map.
-- **Oak's Parcel**, the next step after the rival battle. North on Route 1 to
-  Viridian City (`01`). The Viridian Mart (`2A`) clerk hands you Oak's Parcel
-  (item `46`) instead of serving you. Take it back to Oak in Pallet Town for
-  the Pokédex and Poké Balls; then Route 2 (`0D`) north is open, through
-  Viridian Forest to Pewter City and Brock.
-
-Tested route: from a new game, walk out of Red's house (`26` → `25` → `00`),
+**Tested route.** From a new game, walk out of Red's house (`26` → `25` → `00`),
 go right to X 10 and north: Oak stops you at Y 1 and leads you to the lab.
 In the lab the three balls are on the table at Y 3, X 6, 7 and 8; X 8 is
 Bulbasaur (the other two weren't checked). Stand below one (Y 4), face up and
@@ -348,13 +292,15 @@ Both are in Places above.
 
 ### STEPS and WATCH
 
-- A `STEPS` or `RUN_UNTIL` request runs 540 frames at most (450 at 50fps);
-  send it again while the reply says `waiting`. A queued list
-  (`queue: on`) has no such limit, only each step.
-- A `STEPS` call takes 4 `stop`s at most. Each is checked after every frame,
-  wherever it sits in the list, and ends the whole call. One already true
-  ends it at once: write `stop becomes <condition>` to wait for it to start
-  holding.
+- A `STEPS` or `RUN_UNTIL` request runs 540 frames at most (450 at 50fps).
+  A list whose `run` and `press` frames add up to more is refused. One that
+  runs out inside an `until` answers `waiting` and the step it was on: send
+  the list again from that step. A queued list (`queue: on`) has no such
+  limit, only each step.
+- A `STEPS` call takes 32 steps and 4 `stop`s at most. Each stop is checked
+  after every frame, wherever it sits in the list, and ends the whole call.
+  One already true ends it at once: write `stop becomes <condition>` to wait
+  for it to start holding.
 - Put a `checkpoint` step first. Placed after an `until`, it may never run
   when a stop fires during the `until`, and `STATE rollback` then goes to an
   older checkpoint.
@@ -374,7 +320,12 @@ Save and load only the AI Agent save slots, 990-999, and never touch any
 other slot.
 
 Don't choose SAVE in the start menu without asking: it overwrites the
-player's battery save. Changing OPTION settings also persists; ask first.
+player's battery save. Changing the game's own OPTION settings also
+persists; ask first.
 
-Ask before calling `RESET`, `CLOSE_CONTENT`, or `WRITE_CORE_MEMORY`. These can
-lose the user's progress.
+Ask before calling `RESET`, `CLOSE_CONTENT`, or `WRITE_CORE_MEMORY`, and
+before `LOAD_CONTENT` while a game runs. These can lose the user's progress.
+
+Ask before any `OPTION set`. The options are the user's settings:
+`recording` and `streaming` send the session out, and `cheevos_hardcore`
+shuts every tool out until the user turns it off.
