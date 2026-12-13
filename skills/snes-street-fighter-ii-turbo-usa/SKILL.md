@@ -2,7 +2,7 @@
 name: snes-street-fighter-ii-turbo-usa
 description: Plays Street Fighter II Turbo (USA) on the Super Nintendo Entertainment System through RetroArch's MCP server. Use when GET_STATUS reports Street Fighter II Turbo (USA) or the user asks to play Street Fighter II Turbo.
 license: MIT
-compatibility: Requires RetroArch with the MCP server enabled, added to the client as "retroarch", and the Snes9x core, which hands over the console's work RAM from offset 0.
+compatibility: Requires RetroArch with the MCP server enabled, added to the client as "retroarch", and the Snes9x core, which gives the first 8K of the console's work RAM at address 0.
 allowed-tools: mcp__retroarch__GET_STATUS mcp__retroarch__GET_MEMORY_MAP mcp__retroarch__READ_CORE_MEMORY mcp__retroarch__RUN_FRAMES mcp__retroarch__PRESS mcp__retroarch__INPUT mcp__retroarch__LIST_CORES mcp__retroarch__LIST_PLAYLISTS mcp__retroarch__GET_PLAYLIST mcp__retroarch__WATCH mcp__retroarch__RUN_UNTIL mcp__retroarch__STEPS mcp__retroarch__GET_FRAME mcp__retroarch__OPTION
 metadata:
   game: "Street Fighter II Turbo (USA)"
@@ -72,21 +72,30 @@ hack: go on, and tell the user that addresses may differ.
 
 ## Setup
 
-This skill was written and played on `snes9x_libretro` only. That core
-publishes no memory map: it hands over the console's 128K of work RAM in
-space `core`, from `0`. Every address here is an offset into that RAM, and
-the console's own address is the offset plus `$7E0000` (`530` is
-`$7E0530`, the address cheat codes use).
+This skill was written and played on `snes9x_libretro` only. Every
+address here is below `2000`, in the first 8K of the console's work RAM,
+which Snes9x gives at `0` whether or not its build publishes a memory map
+(Check the memory). The address cheat codes use is the same plus
+`$7E0000`: `530` is `$7E0530`.
 
 - **Nothing loaded:** `LIST_CORES <content path>` lists the installed cores
   that can run the content. `LOAD_CONTENT` with `snes9x_libretro`, and
   `paused` on.
-- **Check the memory:** `GET_MEMORY_MAP` must list one region in space
-  `core`, from `0`, at least `2000` long. `snes9x2010_libretro` publishes
-  the console's addresses instead (work RAM at `7e0000`, its first 8K also
-  at `0`), so the offsets here should read the same there, but nothing was
-  played on it. `bsnes_libretro` and `jgenesis_libretro` hand over no RAM
-  at all: tell the user and suggest Snes9x.
+- **Check the memory:** `GET_MEMORY_MAP` must list a region from `0`, at
+  least `2000` long. Snes9x gives one of two answers, and the boot lists
+  and a fight were played on both:
+  - No map (the released core, December 2026): one region in space
+    `core`, from `0`, `20000` long.
+  - A map (a build with
+    [libretro/snes9x#318](https://github.com/libretro/snes9x/pull/318)):
+    work RAM at `7e0000`, its first 8K again at `0`, both with an empty
+    `space`, and the sprite table in space `OAM` at `80010400`. `530` and
+    `7e0530` read the same byte there.
+
+  `snes9x2010_libretro` also publishes work RAM at `7e0000` and its first
+  8K at `0`, so the addresses here should read the same there, but
+  nothing was played on it. `bsnes_libretro` and `jgenesis_libretro` hand
+  over no RAM at all: tell the user and suggest Snes9x.
 
 From a paused load to the first fight, as Ryu on Turbo speed. Every menu
 on the way takes Start, and Ryu is under the cursor, so one Start a second
@@ -231,9 +240,9 @@ heavy Dragon Punch did 60 up close.
 
 ## Memory
 
-Read these with `READ_CORE_MEMORY`. Addresses are offsets into the work RAM
-that Snes9x hands over in space `core`; add `$7E0000` for the console's
-address. Two-byte values have the low byte first: watch X as `508:507`.
+Read these with `READ_CORE_MEMORY`. Addresses are in the first 8K of the
+work RAM, which Snes9x gives at `0`; add `$7E0000` for the address cheat
+codes use. Two-byte values have the low byte first: watch X as `508:507`.
 
 Player 2, or the computer's fighter, has the same bytes `200` higher:
 `730` is his health, `708:707` his X.
