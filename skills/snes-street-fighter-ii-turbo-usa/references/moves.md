@@ -43,15 +43,15 @@ Speed is how fast he walks and how high he jumps, going by the guide.
 | Ryu | `0` | fast | Japanese martial artist. Fireball, Dragon Punch, spinning kick. |
 | E. Honda | `1` | slow | Japanese sumo wrestler. Flying headbutt and rapid slaps. |
 | Blanka | `2` | medium | Brazilian beast-man. Rolling attacks and an electric shield. |
-| Guile | not read | medium | American soldier. Charge moves only: Sonic Boom and a flip kick. |
+| Guile | `3` | medium | American soldier. Charge moves only: Sonic Boom and a flip kick. |
 | Ken | `4` | fast | American martial artist. Ryu's moves. |
 | Chun-Li | `5` | fastest | Chinese policewoman. Rapid kicks, wall jump. |
 | Zangief | `6` | slow | Russian wrestler. Many throws, the spinning piledriver. |
 | Dhalsim | `7` | slowish | Indian yoga master. Limbs stretch across the screen; fire, teleport. |
-| Balrog | not read | slow | American boxer. No kicks: all six buttons punch. Boss. |
-| Vega | not read | medium | Spanish cage fighter with a claw. Wall leaps. Boss. |
-| Sagat | not read | slow | Thai kickboxer. High and low fireballs, Tiger Uppercut. Boss. |
-| M. Bison | not read | medium | The final boss. Charge moves that cross the screen. |
+| Balrog | `10` | slow | American boxer. No kicks: all six buttons punch. Boss. |
+| Vega | `11` | medium | Spanish cage fighter with a claw. Wall leaps. Boss. |
+| Sagat | `9` | slow | Thai kickboxer. High and low fireballs, Tiger Uppercut. Boss. |
+| M. Bison | `8` | medium | The final boss. Charge moves that cross the screen. |
 
 ## Special moves and throws
 
@@ -94,10 +94,13 @@ way to check the lists below.
 
 ### Guile
 
+The game's skills menu lists Sonic Boom and Flash Kick. Both tested: the
+inputs and damage are in SKILL.md.
+
 | Move | Input | Notes |
 | ---- | ----- | ----- |
-| Sonic Boom | charge `left`, `right` + punch | A projectile. |
-| Flip kick | charge `down`, `up` + kick | |
+| Sonic Boom | charge `left`, `right` + punch | Tested. A projectile. |
+| Flash Kick | charge `down`, `up` + kick | Tested. The guide calls it a flip kick. |
 | Throw | close, `right` + `l` | |
 | Sweep | `down+r` | Slow, but can be repeated. |
 | Knee | `right` + `a` | |
@@ -140,19 +143,25 @@ She has no fireball in this version.
 
 ### Balrog
 
+The game's skills menu lists Turn Punch, Dash Punch and Dash Uppercut.
+All three tested (SKILL.md).
+
 | Move | Input | Notes |
 | ---- | ----- | ----- |
-| Dash punch | charge `left`, `right` + punch | |
-| Leaping punch | charge `down`, `up` + punch | |
-| Turn punch | hold all three punches, then let go | Stronger the longer it is held. |
+| Dash Punch | charge `left`, `right` + punch | Tested. |
+| Dash Uppercut | charge `left`, `right` + kick | Tested. The guide instead gives a leaping punch on charge `down`, `up` + punch, which the game's list does not have; not tried. |
+| Turn Punch | hold all three punches, then let go | Tested at 90 frames held. The guide says longer is stronger. |
 | Headbutt hold | close, `right` + `x` or `l`; mash for more | |
 
 ### Vega
 
+The game's skills menu lists Rolling Claw, Claw Dive and Air Suplex.
+
 | Move | Input | Notes |
 | ---- | ----- | ----- |
-| Claw roll | charge `left`, `right` + punch | |
-| Wall leap | charge `down`, `up` + kick, then a direction + punch in the air | Dives from the wall; `right` + punch grabs. |
+| Rolling Claw | charge `left`, `right` + punch | Tested: 50, with a 90-frame charge. 60 frames gave a plain punch. |
+| Claw Dive | charge `down`, `up` + kick, then a direction + punch in the air | The leap came out (state `12`) on a 90-frame charge with `r`. `l` pressed four times after it, 30 to 60 frames in, hit nothing. |
+| Air Suplex | the same leap, then `right` + punch beside the opponent | Not tried. |
 | Throw | close, `right` + `x` or `l` | |
 | Slide | `down+r` | |
 | Wall jump | as Chun-Li's | |
@@ -162,19 +171,26 @@ reach until the next round.
 
 ### Sagat
 
+The game's skills menu lists Tiger Shot, Ground Tiger Shot, Tiger
+Uppercut and Tiger Knee. He needs 4 frames a direction, not 3 (SKILL.md).
+
 | Move | Input | Notes |
 | ---- | ----- | ----- |
-| Tiger Shot | `down`, `down+right`, `right` + punch (high) or kick (low) | A projectile. Jump the low one, crouch under the high one. |
-| Tiger Uppercut | `right`, `down`, `down+right` + punch | Slow to start, hits harder than the Dragon Punch. |
+| Tiger Shot | `down`, `down+right`, `right` + punch | Tested. A projectile. The guide: crouch under it. |
+| Ground Tiger Shot | `down`, `down+right`, `right` + kick | Tested with `b` and `a`. `r` gave a plain kick the once it was tried. The guide: jump it. |
+| Tiger Uppercut | `right`, `down`, `down+right` + punch | Tested: 44, against Ryu's Dragon Punch at 20 to 36. |
+| Tiger Knee | not found | In the game's skills menu, not in the guide. `down`, `down+right`, `up+right` + `a` gave a plain kick, and the same through `right` with `r` a plain jump. |
 | Throw | close, `right` + `x` or `l` | |
 
 ### M. Bison
 
+The game's skills menu lists Psycho Crusher, Scissor Kick and Head Stomp.
+
 | Move | Input | Notes |
 | ---- | ----- | ----- |
-| Psycho Crusher | charge `left`, `right` + punch | Flies across the stage. |
-| Scissor kick | charge `left`, `right` + kick | Two hits. |
-| Head stomp | charge `down`, `up` + kick | |
+| Psycho Crusher | charge `left`, `right` + punch | Tested: 33. He ends at the far wall, behind the opponent. |
+| Scissor Kick | charge `left`, `right` + kick | Tested: 54. |
+| Head Stomp | charge `down`, `up` + kick | Did not come out: three tries, charges of 90 and 120 frames, with `r`, `a` and `b`, gave a plain jump or a plain kick. |
 | Throw | close, `right` + `x` or `l` | |
 | Slide | `down+r` | |
 

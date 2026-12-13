@@ -21,12 +21,12 @@ What was played: the boot to a fight, every button, a whole match as Ryu
 against Zangief (won 2-0), a lost match and the continue screen, and
 V.S. Battle as a practice room, and a V.S. match against a person
 ([references/versus.md](references/versus.md)). Only Ryu's moves were
-measured. Of the one-player ladder, the first two opponents were beaten
-and the third was not ([references/ladder.md](references/ladder.md)). The
-other eleven fighters, the bonus stages and the four bosses were not
-played;
-their moves are kept as untested leads in
-[references/moves.md](references/moves.md).
+measured; the special moves of Guile, Balrog, Vega, Sagat and M. Bison
+were tried in the practice room. Of the one-player ladder, the first two
+opponents were beaten and the third was not
+([references/ladder.md](references/ladder.md)). The bonus stages were
+not reached and no boss was fought. The moves not tried are kept as
+untested leads in [references/moves.md](references/moves.md).
 
 ## Quick start
 
@@ -178,7 +178,37 @@ shrinks when the victim is nearly out of health.
 | Spinning kick | `press 1 down 3; press 1 down+left 3; press 1 left+b 3` | about 85 | 29. Carries Ryu 69 pixels forward. |
 | Throw | touching the opponent, `press 1 right+x 4` | about 90 | 41, taken off when the opponent lands. |
 
-The other eleven fighters' special moves and throws, and how blocking,
+**Other fighters.** Guile and the four bosses were each chosen in the
+practice room and their special moves tried against a standing Ken.
+These came out (state `12`) and hit:
+
+| Fighter | Move | Input | Damage |
+| ------- | ---- | ----- | ------ |
+| Guile | Sonic Boom | `press 1 down+left 60; press 1 right 2; press 1 right+l 4` | 20; a projectile |
+| Guile | Flash Kick | `press 1 down 60; press 1 up 2; press 1 up+r 4`, close | 41 |
+| Balrog | Dash Punch | `press 1 down+left 60; press 1 right 2; press 1 right+l 4` | 30 |
+| Balrog | Dash Uppercut | the same with `r` | 30 |
+| Balrog | Turn Punch | `press 1 y+x+l 90`, then let go | 26 |
+| Vega | Rolling Claw | `press 1 down+left 90; press 1 right 2; press 1 right+l 4` | 50 |
+| M. Bison | Psycho Crusher | `press 1 down+left 90; press 1 right 2; press 1 right+l 4` | 33; carries him to the far wall |
+| M. Bison | Scissor Kick | the same with `r` | 54 |
+| Sagat | Tiger Shot | `press 1 down 4; press 1 down+right 4; press 1 right+l 4` | 23; a projectile |
+| Sagat | Ground Tiger Shot | the same with `b` or `a` | 22 |
+| Sagat | Tiger Uppercut | `press 1 right 4; press 1 down 4; press 1 down+right+l 4`, close | 44 |
+
+- **A charge move** is the charge direction held, then the other
+  direction for 2 frames before the button joins it. With the button on
+  the first frame of the new direction, Guile threw a plain punch.
+  Charging `down+left` charges without walking away. 60 frames was enough
+  for Guile and Balrog and not for Vega, who needed 90; M. Bison was only
+  tried at 90.
+- **Sagat needs 4 frames a direction.** The 3-frame motions that work for
+  Ryu gave him plain attacks twice.
+- What did not come out is in [references/moves.md](references/moves.md):
+  Sagat's Tiger Knee, M. Bison's Head Stomp, and the punch that ends
+  Vega's Claw Dive.
+
+The other fighters' special moves and throws, and how blocking,
 dizziness and the ladder of opponents work, are in
 [references/moves.md](references/moves.md). They come from a player's
 guide and were not tested: confirm an input in the practice room the
@@ -224,7 +254,8 @@ confirmed by the byte they set.
 - **Skills menu**, in V.S. Battle on the stage select, on player 2's pad:
   `run 40; press 2 down 6; run 4; press 2 r 6; run 4; press 2 up 6; run 4; press 2 l 6; run 4; press 2 y 6; run 4; press 2 b 6`.
   `1f3d` turns `10` and each fighter's special moves are listed by name
-  with ON beside them. Each player's `up` and `down` choose a move and `y`
+  with ON beside them. Player 2's `start` goes back to the handicap
+  screen; player 1's does nothing there. Each player's `up` and `down` choose a move and `y`
   or `b` turns it off or on. Pressed 4 frames each with no wait, as soon
   as the screen opened, the code did not take. The menu is also the
   game's own list of a fighter's special moves: for Ryu and Ken it shows
@@ -265,12 +296,11 @@ Player 2, or the computer's fighter, has the same bytes `200` higher:
 | `0x0950` | 1 | `1` while player 2's or the computer's fireball is out, `0` otherwise. Player 1's own is somewhere else, not found. |
 | `0x0957` | 2 | That fireball's X. It appears about 46 pixels in front of the thrower and moved about 2 pixels a frame. Stale when `950` is `0`. |
 | `0x05D0` | 1 | Rounds won in this match. Counted about 240 frames after the knockout, when `c6` turns `12`. |
-| `0x05D1` | 1 | The fighter: `0` Ryu, `1` E. Honda, `2` Blanka, `4` Ken, `5` Chun-Li, `6` Zangief, `7` Dhalsim. On the player select it follows the cursor. |
+| `0x05D1` | 1 | The fighter: `0` Ryu, `1` E. Honda, `2` Blanka, `3` Guile, `4` Ken, `5` Chun-Li, `6` Zangief, `7` Dhalsim, `8` M. Bison, `9` Sagat, `10` Balrog, `11` Vega. On the player select it follows the cursor. |
 
-Guile's number and the four bosses' were not read as fighters. The stage
-numbers in [references/versus.md](references/versus.md) follow the same
-order, which makes Guile `3`, M. Bison `8`, Sagat `9`, Balrog `10` and
-Vega `11`, untested. The grab and dizzy bytes were found on player 2 in
+All twelve can be chosen on the player select, the four bosses too, and
+the stage numbers in [references/versus.md](references/versus.md) are
+the same twelve. The grab and dizzy bytes were found on player 2 in
 the practice room (`79c`, `78d`, `78e`, `7b3`) and the grab byte on both
 players. Cheat codes for this game name more bytes, not tested here:
 `18F8` (which opponent comes next) and `517` (a faster "hyper" mode).

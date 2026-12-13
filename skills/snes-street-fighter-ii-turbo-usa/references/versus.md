@@ -36,16 +36,19 @@ Before `select` is pressed, `up` and `down` do nothing, and `l`, `r`,
 nothing to the stage while player 1 was choosing it; whether player 2's
 `select` works the same was not checked.
 
-The stage cursor starts on player 1's fighter's stage. The flags, and the
-value of `188e` on each:
+The stage cursor starts on Ryu's stage whoever is fighting (it did for
+Sagat and for Guile). The flags, and the value of `188e` on each, which
+is that fighter's number at `5d1`:
 
 | | 1 | 2 | 3 | 4 | 5 | 6 |
 | --- | --- | --- | --- | --- | --- | --- |
 | Top row | Japan, Ryu `0` | Japan, E. Honda `1` | Brazil, Blanka `2` | U.S.A., Guile `3` | U.S.A., Balrog `10` | Spain, Vega `11` |
 | Bottom row | U.S.A., Ken `4` | China, Chun-Li `5` | U.S.S.R., Zangief `6` | India, Dhalsim `7` | Thailand, Sagat `9` | Thailand, M. Bison `8` |
 
-The names were read off the screen for Ryu, E. Honda, Ken and Sagat; the
-rest are from the flags and the order of the numbers. `up` and `down`
+The stage names were read off the screen for Ryu, E. Honda, Ken and
+Sagat. The player select lays the twelve portraits out in the same two
+rows, and there `5d1` read `3`, `10`, `11`, `8` and `9` on Guile, Balrog,
+Vega, M. Bison and Sagat. `up` and `down`
 switch rows and wrap. A stage is a background: the same lists played the
 same on Ryu's stage and on Zangief's, with the floor at 192 on both.
 
