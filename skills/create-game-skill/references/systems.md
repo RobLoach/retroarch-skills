@@ -113,6 +113,11 @@ that day, with the same results.
   2010 maps the ROM, which makes the cartridge's title a ready one: 21
   bytes at `ffc0`, there before any frame has run (`ALL_STARS + WORLD`,
   on a LoROM cartridge).
+- Some games copy the cartridge's title into RAM, which gives Snes9x a
+  signature after all: Street Fighter II Turbo (USA) keeps its 21 bytes,
+  `Street Fighter2 Turbo`, at offset `1c8b` from about 320 frames after
+  loading. Search a RAM dump for the title before settling for less. That
+  cartridge is HiROM: in the file the title is at offset `FFC0`.
 - The RetroPad's `b`, `y`, `select`, `start`, `a`, `x`, `l` and `r` are
   the console pad's buttons of the same names. Super Mario World's
   controller bytes showed each on Snes9x.
