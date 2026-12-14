@@ -57,6 +57,15 @@ the third is all Genesis Plus GX lists.
   (`0x80004000`).
 - The Super Mario Bros. skill found that `mesen_libretro` and
   `quicknes_libretro` publish the RAM too.
+- A RetroArch that lists `problem` marks FCEUmm's `NTARAM`, `PALRAM` and
+  `OAM` as `malformed: start has bits outside select`. All three read
+  correctly all the same, each answering with its own `region` and
+  `space`: on the Mario Bros. title screen `80004000` gave the cursor's
+  sprite. The mark is true of the map and not a reason to drop the core.
+- A small early game may keep nothing constant in RAM but its own
+  variables. Mario Bros. (World) has no text or code there, and FCEUmm
+  maps no ROM, so its signature is three bytes of variables, checked
+  against Super Mario Bros., with the CRC as the better proof.
 - `jgenesis_libretro` is offered by `LIST_CORES` for NES content, but has
   no map and hands over no RAM: nothing can be read with it.
 - After `LOAD_CONTENT` with `paused` on, RAM reads `FF` everywhere until a
