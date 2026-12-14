@@ -53,6 +53,12 @@ already has: read Extend a skill first.
      read swapped.
    - An error saying the core has no map and hands over no RAM means memory
      can't be read at all with that core; suggest another.
+   - A region with a `problem` is not to be trusted as listed, and neither
+     is an address read from it. `hidden: 80000000 reads region 0` means an
+     earlier region answers for that one's addresses; `malformed` means
+     RetroArch could not prepare it. Tell the user, name the core, and
+     keep such a region out of the skill. An older RetroArch lists no
+     `problem` at all, which says nothing either way.
 
    [references/systems.md](references/systems.md) has what earlier skills
    found on each system: which cores publish what, the Mega Drive's swapped
@@ -181,6 +187,15 @@ Rules:
 - Confirm each address with two different changes, including one where a
   coincidence could fool you, such as the same X on the title screen.
 - Read narrow ranges. Counting bytes in a large dump goes wrong.
+- Where a read answers with `region`, and `space` beside it, check them
+  the first time an address is read: they are the start and name of the
+  region the bytes came from, as `GET_MEMORY_MAP` lists it. A mirror can
+  answer for an address meant for another region, and the bytes alone
+  look like any others. `region: off` leaves them out once the address
+  is known.
+- In a read of several ranges, one that nothing maps answers
+  `-1 no descriptor for address` as its `bytes` and the rest still
+  answer; an older RetroArch fails the whole request instead.
 - Look at the screen only to check what the memory says. `GET_FRAME`, where
   RetroArch has it, writes nothing; each `SCREENSHOT` saves a file. A frame
   beside a suspected byte settles what it holds: Mario's X against where he
