@@ -21,6 +21,7 @@ options, save states, its menu, and what to read when something fails.
 ### Nintendo - Nintendo Entertainment System
 
 - [Kirby's Adventure (USA) (Rev 1)](skills/nes-kirbys-adventure-usa-rev-1/SKILL.md)
+- [Mario Bros. (World)](skills/nes-mario-bros-world/SKILL.md)
 - [Super Mario Bros. (World)](skills/nes-super-mario-bros-world/SKILL.md)
 - [Teenage Mutant Ninja Turtles II - The Arcade Game (USA)](skills/nes-teenage-mutant-ninja-turtles-ii-the-arcade-game-usa/SKILL.md)
 

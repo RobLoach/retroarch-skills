@@ -35,7 +35,8 @@ the third is all Genesis Plus GX lists.
   its bytes.
 - That RetroArch also names the region each range was read from
   (`region`, its start, and `space`), and adds `problem` to a region in
-  the map that an earlier one hides or that is malformed. Both were
+  the map whose own addresses an earlier one answers for (`hidden`) or
+  nothing does (`malformed`). Both were
   found the hard way: a Snes9x map under test had a mirror of the low
   work RAM whose select left out the high bits, so `80000000` and
   `80010000` read work RAM while looking like video memory. On a map of
@@ -57,6 +58,16 @@ the third is all Genesis Plus GX lists.
   (`0x80004000`).
 - The Super Mario Bros. skill found that `mesen_libretro` and
   `quicknes_libretro` publish the RAM too.
+- FCEUmm's `NTARAM`, `PALRAM` and `OAM` start at addresses with bits
+  outside their `select` (`80002000` under `80000000`), a map RetroArch
+  cannot prepare. All three read correctly all the same, each answering
+  with its own `region` and `space`: on the Mario Bros. title screen
+  `80004000` gave the cursor's sprite. RetroArch lists no `problem` for
+  them, since it marks only a region that misreads.
+- A small early game may keep nothing constant in RAM but its own
+  variables. Mario Bros. (World) has no text or code there, and FCEUmm
+  maps no ROM, so its signature is three bytes of variables, checked
+  against Super Mario Bros., with the CRC as the better proof.
 - `jgenesis_libretro` is offered by `LIST_CORES` for NES content, but has
   no map and hands over no RAM: nothing can be read with it.
 - After `LOAD_CONTENT` with `paused` on, RAM reads `FF` everywhere until a

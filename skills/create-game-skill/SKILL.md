@@ -53,12 +53,12 @@ already has: read Extend a skill first.
      read swapped.
    - An error saying the core has no map and hands over no RAM means memory
      can't be read at all with that core; suggest another.
-   - A region with a `problem` is not to be trusted as listed, and neither
-     is an address read from it. `hidden: 80000000 reads region 0` means an
-     earlier region answers for that one's addresses; `malformed` means
-     RetroArch could not prepare it. Tell the user, name the core, and
-     keep such a region out of the skill. An older RetroArch lists no
-     `problem` at all, which says nothing either way.
+   - A region with a `problem` does not read from its own addresses.
+     `hidden: 80000000 reads region 0` means an earlier region answers
+     for them; `malformed` means nothing does, or the region has no
+     length. Tell the user, name the core, and keep such a region out of
+     the skill. An older RetroArch lists no `problem` at all, which says
+     nothing either way.
 
    [references/systems.md](references/systems.md) has what earlier skills
    found on each system: which cores publish what, the Mega Drive's swapped
