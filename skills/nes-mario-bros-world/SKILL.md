@@ -145,6 +145,17 @@ Read these with `READ_CORE_MEMORY`. Addresses are system addresses, as listed by
 | `0x0070` | 1 | Uses left in the POW block, from `03` |
 | `0x0095` | 3 | Score, two decimal digits a byte: `00 08 10` is 000810 on the screen |
 | `0x000A` | 1 | `1E` in play, `0E` while paused |
+| `0x0019` | 1 | Pad 1 again, with `80` (A) set only on the frame it is pressed. `0x001A` and `0x001B` are the same pair for pad 2 |
+| `0x002A` | 1 | Counts down a frame at a time from `0A` and starts again |
+| `0x002E` | 1 | Counts down to the next enemy, one each time `2A` starts again (11 frames). The enemy leaves its pipe, and `44` goes up, as it passes zero |
+| `0x003A` | 1 | `00` in game A, `01` in game B |
+| `0x004C` | 1 | Luigi's lives in reserve |
+| `0x0071` | 1 | `0F` on the frame the POW block is hit, then down by one a frame to `00` |
+| `0x0091` | 3 | High score, as the score is kept |
+| `0x0099` | 3 | Luigi's score |
+| `0x04B0` | 1 | `02` while the bonus phase runs, `00` in any other |
+| `0x04B1` | 3 | The bonus clock: seconds as two decimal digits (`19`), tenths, and a count of the 6 frames in each tenth |
+| `0x04B6` | 1 | Coins Luigi has taken in the bonus phase |
 
 **Entities** are `0x20` bytes each, from `0x0300`: Mario at `300`, the
 enemies and coins from `360` (`380`, `3a0`, ...). `320` and `340` stayed
@@ -157,7 +168,10 @@ empty in a one-player game. In each:
 | `+08` | Y: 8 less than the top of what it stands on. Floor `208`, lower platforms `160`, middle `112`, side ledges `120`, top platforms `64` |
 | `+09` | X of its middle, 0 to 255. Mario and an enemy are each 16 wide |
 | `+0C` | What it is doing, for an enemy: `79` walking, `76` walking fast, `204`, `206`, `208`, `210` on its back, `58` or `73`-`74` in the air after a bump, `235` kicked. Mario's is `79` on his feet and `169` once hit |
-| `+0F` | Type: `01` Mario, `10` Shellcreeper, `40` coin |
+| `+02` | Frames an enemy takes over each pixel: `03` a Shellcreeper, `02` a Sidestepper, `01` the last enemy of a phase |
+| `+0F` | Type: `01` Mario, `02` Luigi, `10` Shellcreeper, `20` Sidestepper, `40` coin, `A0` fireball, `F0` a bonus phase coin |
+| `+10` | Mario's and Luigi's own buttons, as at `19` and `1B` |
+| `+14` | `00` on an enemy at its usual speed, `02` on the last enemy of a phase |
 
 **Two players.** From a paused load,
 `run 20; press 1 select 4; run 6; press 1 select 4; run 6; press 1 start 4; until 40 == 4`
