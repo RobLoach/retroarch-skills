@@ -21,7 +21,8 @@ away. A phase ends when every enemy is kicked.
 What was played: the boot, one-player game A, Phase 1 cleared without
 losing a life, the POW block, a lost life and the way back in, a game over,
 and a pause. Only Shellcreepers were met. Phase 2 on, the other enemies,
-the bonus phase, game B and two players were not played: what a guide says
+the bonus phase and game B were not played, and two players only as far
+as Phase 3 (Memory): what a guide says
 of them is in [references/guide.md](references/guide.md), not tested.
 
 ## Quick start
@@ -157,6 +158,72 @@ empty in a one-player game. In each:
 | `+09` | X of its middle, 0 to 255. Mario and an enemy are each 16 wide |
 | `+0C` | What it is doing, for an enemy: `79` walking, `76` walking fast, `204`, `206`, `208`, `210` on its back, `58` or `73`-`74` in the air after a bump, `235` kicked. Mario's is `79` on his feet and `169` once hit |
 | `+0F` | Type: `01` Mario, `10` Shellcreeper, `40` coin |
+
+**Two players.** From a paused load,
+`run 20; press 1 select 4; run 6; press 1 select 4; run 6; press 1 start 4; until 40 == 4`
+starts 2 PLAYER GAME A (`29` is `02`). Luigi is pad 2 and the entity at
+`320` (type `02`), starting at X 196 on the floor under the lower right
+platform, with his lives in reserve at `4c`. Everything under Playing
+works for him with `2` for the pad and `32x` for `30x`. Phase 1 was
+cleared with both pads driven from here, a call at a time with the game
+paused between and rollbacks after four hits. Phases 2 and 3 were then
+played the same way, Luigi alone after Mario lost his last life in
+Phase 2.
+
+- **Phase 2** puts five Shellcreepers out (`44` read `5`), in the slots
+  `360` to `3e0`; a slot is a coin (`+0F` `40`) once its enemy is
+  kicked. Cleared with about ten rollbacks.
+- **Phase 3** is the bonus phase, TEST YOUR SKILL: no enemies, coins of
+  type `F0` hanging in fixed places, and a clock of about 20 seconds.
+  It ends by itself and `41` turns `4`. Luigi slid a long way after each
+  press there (from X 36 round the side to 233), and took one coin, by
+  jumping from the floor under it. Coins hung under a platform were not
+  reached from the platform below.
+- **The last enemy** was bumped with `until 389 - 329 <= 12`, more lead
+  than the 5 the others take.
+- **A chain of presses jumps too**, without `INPUT`:
+  `press 2 left 9; press 2 left+a 4; press 2 left 26` cleared an enemy
+  30 pixels away on the floor. The same chain from 28 pixels on a
+  platform landed on the enemy.
+- **Do not wait blind.** A wait of 540 frames let Mario drop off the
+  respawn platform into an enemy, and brought a fireball.
+
+- **Not in real time.** Queued (`queue: on`) beside a person, Luigi lost
+  all three lives in Phase 1 without a kick. A call took 5 to 8 seconds to
+  answer, about as long as an enemy stays on its back, and the game
+  paused for 4 to 40 seconds whenever the queue ran dry.
+- **Slow motion** makes a queue watchable but did not make it playable.
+  It needs a RetroArch whose queued lists follow it; an older one
+  refuses `OPTION set slow_motion on` while paused and runs a queue at
+  full speed. At a ratio of 3 a poll came back about every 60 frames,
+  at 10 about every 18. Deciding what to do took longer than the calls:
+  one decision cost 84 frames at a ratio of 10 and Mario was hit
+  meanwhile. What cleared the phases was calls that wait, with the game
+  paused between them. Ask before turning it on or changing the ratio
+  (Settings, Frame Throttle, Slow-Motion Rate), and turn it off after.
+- **Walking speed grows with the run-up.** A press of 58 frames from a
+  standstill took Mario 100 pixels, and a jump at X 99 after a run from
+  X 2 carried Luigi clean over the POW block. The distances under
+  Controls hold for short runs only.
+- **Onto the POW block:** from a standstill at X 97, hold `right`,
+  `run 10; press 1 a 4; until 301 & 0xc0 == 0`, and release at once:
+  Mario landed on it at X 123. Jumped at X 99 after a 21 pixel run and
+  with `right` kept held, Luigi touched down on it and slid off the far
+  side.
+- **The climb needs `INPUT`.** With presses instead
+  (`press 2 right 8; press 2 right+a 4; press 2 right 40`) Luigi hit the
+  platform from below and stayed on the floor.
+- **Jump over a walking enemy** on the same level: when it is 30 pixels
+  away, hold the direction towards it with `INPUT`, then
+  `run 10; press 2 a 4; until 321 & 0xc0 == 0`. Done three times; with
+  `run 5` he landed on it.
+- **A fireball** is the entity at `420` (type `A0`, X at `429`, Y at
+  `428`). It came after a wait of 540 frames with nobody moving, crossed
+  the floor at about a pixel a frame, and later the lower right
+  platform. It killed Luigi on the floor and Mario on the POW block.
+  Jump over it the same way, `run 8` from 37 pixels.
+- After a lost life, press a direction away from the nearer pipe at
+  once: an enemy leaving it walks straight into the spot he lands on.
 
 More of a published RAM map, not tested, is in
 [references/ram-map.md](references/ram-map.md): confirm a value the first
