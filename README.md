@@ -24,6 +24,10 @@ options, save states, its menu, and what to read when something fails.
 - [Super Mario Bros. (World)](skills/nes-super-mario-bros-world/SKILL.md)
 - [Teenage Mutant Ninja Turtles II - The Arcade Game (USA)](skills/nes-teenage-mutant-ninja-turtles-ii-the-arcade-game-usa/SKILL.md)
 
+### Nintendo - Super Nintendo Entertainment System
+
+- [Street Fighter II Turbo (USA)](skills/snes-street-fighter-ii-turbo-usa/SKILL.md)
+
 ### Sega - Mega Drive - Genesis
 
 - [Sonic The Hedgehog (USA, Europe)](skills/md-sonic-the-hedgehog-usa-europe/SKILL.md)

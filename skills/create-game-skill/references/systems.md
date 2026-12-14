@@ -71,7 +71,10 @@ the third is all Genesis Plus GX lists.
 Tested in December 2026 with Super Mario All-Stars + Super Mario World
 (USA) on each core `LIST_CORES` offered, and Kirby's Dream Land 3 (USA)
 on Snes9x. Snes9x was tested twice, the second time built from its source
-that day, with the same results.
+that day, with the same results. A third build, with
+[libretro/snes9x#318](https://github.com/libretro/snes9x/pull/318), was
+tested with those two and Street Fighter II Turbo, Chrono Trigger, Donkey
+Kong Country and Kirby Super Star (all USA).
 
 - Work RAM is 128K, at `$7E0000`-`$7FFFFF` on the console, and its first
   8K is also at `$0000`-`$1FFF`. Published RAM maps use those addresses.
@@ -94,6 +97,29 @@ that day, with the same results.
 - So an address below `2000` is the same on both cores, and one above it
   differs by `7e0000`. Say in the skill which core its addresses are for
   and how they convert.
+- A Snes9x build with libretro/snes9x#318 (not merged when this was
+  written: `GET_MEMORY_MAP` tells which build is running) publishes a map
+  with an empty `space`, and space `core` is gone, so an offset of `2000`
+  or more from the older build no longer reads:
+  - Work RAM at `7e0000`, `20000` long, and its first 8K at `0`-`1fff` of
+    banks `00`-`3f` and `80`-`bf`. Street Fighter II Turbo's title read
+    the same at `1c8b`, `801c8b`, `bf1c8b` and `7e1c8b`; `2000` and
+    `401c8b` are not mapped.
+  - Cartridge RAM twice: at `1000000`, where RetroAchievements has it,
+    and where the console's CPU sees it. That is `700000` on a LoROM
+    cartridge (All-Stars: 32 bytes the same at both, and again at
+    `710000`), `206000` on a HiROM one, 8K a bank (Chrono Trigger and
+    Donkey Kong Country list it, but their RAM was still all `60`, so
+    the bytes proved nothing), and `400000` on an SA-1 one (Kirby Super
+    Star: the same at `1000000`, `400000` and `411f00` against
+    `1001f00`). An SA-1 game's Action Replay address, `$40xxxx`, reads
+    as written.
+  - An SA-1 cartridge's 2K of internal RAM at `1080000`.
+  - Video memory in spaces of its own: `VRAM` at `80000000` (`10000`
+    long), `CGRAM`, the palette, at `80010000` (`200`: 256 colours of two
+    bytes, low first), and `OAM`, the sprite table, at `80010400` (`220`:
+    128 sprites of X, Y, tile and attributes, then 32 bytes of their high
+    bits).
 - `bsnes_libretro` and `jgenesis_libretro` have no map and hand over no
   RAM: nothing can be read with them. jgenesis also reports the system as
   `multi`.
@@ -109,10 +135,15 @@ that day, with the same results.
 - After a paused load, work RAM reads `55` everywhere and cartridge RAM
   with no save file `60`, until the game writes them. Neither is a
   signature.
-- Snes9x hands over no ROM, so a signature has to come from RAM. Snes9x
+- Snes9x hands over no ROM, with or without the map, so a signature has to come from RAM. Snes9x
   2010 maps the ROM, which makes the cartridge's title a ready one: 21
   bytes at `ffc0`, there before any frame has run (`ALL_STARS + WORLD`,
   on a LoROM cartridge).
+- Some games copy the cartridge's title into RAM, which gives Snes9x a
+  signature after all: Street Fighter II Turbo (USA) keeps its 21 bytes,
+  `Street Fighter2 Turbo`, at offset `1c8b` from about 320 frames after
+  loading. Search a RAM dump for the title before settling for less. That
+  cartridge is HiROM: in the file the title is at offset `FFC0`.
 - The RetroPad's `b`, `y`, `select`, `start`, `a`, `x`, `l` and `r` are
   the console pad's buttons of the same names. Super Mario World's
   controller bytes showed each on Snes9x.
