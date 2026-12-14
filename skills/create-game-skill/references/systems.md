@@ -29,7 +29,20 @@ the third is all Genesis Plus GX lists.
 - An address at `0x80000000` or above with a named `space` is video
   memory, not something the console's CPU addresses.
 - A range that starts where nothing is mapped fails the whole request
-  (`no descriptor for address`), the other ranges with it.
+  (`no descriptor for address`), the other ranges with it. A RetroArch
+  with [libretro/RetroArch#20252](https://github.com/libretro/RetroArch/pull/20252)
+  answers the other ranges, and gives that one `-1` and the reason as
+  its bytes.
+- That RetroArch also names the region each range was read from
+  (`region`, its start, and `space`), and adds `problem` to a region in
+  the map that an earlier one hides or that is malformed. Both were
+  found the hard way: a Snes9x map under test had a mirror of the low
+  work RAM whose select left out the high bits, so `80000000` and
+  `80010000` read work RAM while looking like video memory. On a map of
+  that shape (RetroArch's own test builds one) a read of `80000000`
+  says `region: 0` and the map says `hidden: 80000000 reads region 0`.
+- It cuts `select` and `disconnect` to 32 bits (`fffe0000`); an older
+  one prints all 64 (`fffffffffffe0000`).
 
 ## Nintendo Entertainment System (`nes`)
 
@@ -108,9 +121,10 @@ Kong Country and Kirby Super Star (all USA).
   - Cartridge RAM twice: at `1000000`, where RetroAchievements has it,
     and where the console's CPU sees it. That is `700000` on a LoROM
     cartridge (All-Stars: 32 bytes the same at both, and again at
-    `710000`), `206000` on a HiROM one, 8K a bank (Chrono Trigger and
-    Donkey Kong Country list it, but their RAM was still all `60`, so
-    the bytes proved nothing), and `400000` on an SA-1 one (Kirby Super
+    `710000`), `206000` on a HiROM one, 8K a bank (Chrono Trigger's
+    RAM is all `60` until the game saves, so bytes were written at
+    `1000000`, `1000123` and `307fff` and read back the same at `206000`,
+    `306000`, `a06000`, `bf6000`, `3f6123`, `a07fff` and `1001fff`), and `400000` on an SA-1 one (Kirby Super
     Star: the same at `1000000`, `400000` and `411f00` against
     `1001f00`). An SA-1 game's Action Replay address, `$40xxxx`, reads
     as written.
