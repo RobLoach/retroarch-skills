@@ -82,10 +82,6 @@ RAM, but nothing was played on it.
   offsets that need not match the addresses here), tell the user and suggest
   one of the cores above.
 
-A newer RetroArch marks FCEUmm's three video regions (`NTARAM`, `PALRAM`,
-`OAM`) with `problem: malformed`. They still read correctly, each from its
-own region, and this skill needs none of them.
-
 After `LOAD_CONTENT` with `paused` on, one `STEPS` call starts one-player
 game A: `run 20; press 1 start 4; until 40 == 4` (about 300 frames). The
 title menu takes Start from 20 frames after loading. `40` turns `4` when
