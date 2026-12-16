@@ -150,12 +150,12 @@ user before turning it on.
   file (they belong in `OPTION show system_directory`), a file the core
   can't read, a core that failed to open. `LIST_CORES` with the content
   path names the other cores to try.
-- **`GET_LOG` answers `next` and no lines.** Some clients show only a
-  reply's structured part, which for the log is `next` alone: the lines
-  were sent and not shown. Then the log is out of reach unless RetroArch
-  also writes it to a file (Settings > Logging; the files go to `OPTION
-  show log_dir`) and you can read files. Say so to the user rather than
-  guess at the cause of a failure.
+- **`GET_LOG` answers `next` and no lines:** an older RetroArch, whose
+  log reply a client that shows only the structured part of a reply
+  shows none of. Then the log is out of reach unless RetroArch also
+  writes it to a file (Settings > Logging; the files go to `OPTION show
+  log_dir`) and you can read files. Say so to the user rather than guess
+  at the cause of a failure.
 - **Memory can't be read, or reads wrong.** `GET_MEMORY_MAP` lists what
   the running core publishes. An error means the core has no map and
   hands over no RAM. Rows with `space` `core` and nothing else are RAM
@@ -179,16 +179,17 @@ user before turning it on.
 ## Discs, pictures and the rest
 
 - `DISK eject` ejects or inserts the virtual disc, and `next` and `prev`
-  pick another disc image, for a game on several. Each presses RetroArch's
-  own key for it and answers only `pressed`, so check the result: Quick
-  Menu > Disc Control shows the disc's index, and "Insert Disc" while the
-  tray is open, "Eject Disc" while it is shut.
-- **`DISK` does nothing while the game is paused,** and still answers
-  `pressed`. `OPTION set pause off`, `DISK eject`, `OPTION set pause on`
-  ejected the disc; the same call paused, with frames run after it, did
-  not. The menu's own Eject Disc works paused. A core without disc control
-  answers `this core has no disk control`. `next` and `prev` were not
-  tested: no game on several discs was at hand.
+  pick another disc image, for a game on several. It answers with where
+  the disc is left: `DISK eject ejected` or `inserted`, `DISK next 2 of
+  3`. Quick Menu > Disc Control shows the same: the disc's index, and
+  "Insert Disc" while the tray is open, "Eject Disc" while it is shut.
+  A core without disc control answers `this core has no disk control`.
+  On a game of one disc `next` answered `1 of 1`; no game on several
+  discs was at hand to try a swap.
+- **A `DISK` that answers `pressed`** is an older RetroArch, where it
+  pressed a key that is not read while the game is paused, and did
+  nothing then. There, `OPTION set pause off`, `DISK eject`, `OPTION set
+  pause on` ejected the disc, and the menu's own Eject Disc works paused.
 - `SCREENSHOT` saves a picture to the user's screenshot directory and
   answers with its path. Use it when the user asks for one; to look
   yourself, `GET_FRAME`.
@@ -269,8 +270,6 @@ to write it.
   RetroArch, and they may be playing for hardcore achievements.
 - `MENU` acts on the menu's next frame. A second `MENU` sent before the
   first answers replaces it.
-- `DISK` while paused answers `pressed` and does nothing (Discs, pictures
-  and the rest).
 - A setting left changed outlasts the task. Say what it was before and
   what it is now, as with a Slow-Motion Rate raised for one game.
 
